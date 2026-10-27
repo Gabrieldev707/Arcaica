@@ -1,0 +1,7 @@
+import {readFile,writeFile,mkdir,readdir,cp,stat} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const out='review/alpha-final';try{await stat(`${out}/baseline.json`);throw new Error('Baseline already exists; never replace it');}catch(e){if(e.code!=='ENOENT')throw e;}await mkdir(`${out}/before`,{recursive:true});
+async function files(dir){const result=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=`${dir}/${e.name}`;if(e.name==='__pycache__')continue;if(e.isDirectory())result.push(...await files(p));else result.push(p);}return result;}
+const paths=[...await files('src'),...await files('public/assets/arcadia'),...await files('assets/blender')];const records=[];for(const path of paths){const b=await readFile(path);records.push({path,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')});}
+await cp('src',`${out}/before/src`,{recursive:true});await cp('review/alpha-consolidation/screenshots',`${out}/before/screenshots`,{recursive:true});for(const file of ['performance.json','interior-performance.json','effect-costs.json','capture.json','source-diff.json'])await cp(`review/alpha-consolidation/${file}`,`${out}/before/${file}`);await cp('review/runtime-final-art/approved-target.png',`${out}/approved-target.png`);
+await writeFile(`${out}/baseline.json`,JSON.stringify({createdAt:new Date().toISOString(),scope:'Current sources/assets; __pycache__ excluded. Historical evidence stays in original folders.',files:records},null,2));console.log(`Baseline: ${records.length} files. Old evidence preserved.`);

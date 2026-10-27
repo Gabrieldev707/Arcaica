@@ -1,0 +1,3237 @@
+{
+  "pipeline": "Blender → glTF 2.0 GLB → R3F",
+  "blender": "5.2.2 LTS",
+  "units": "metres",
+  "assets": [
+    {
+      "asset": "room-command",
+      "source": "assets/blender/room-command.blend",
+      "file": "/assets/arcadia/room-command.glb",
+      "reference": "04_NAVE_PRODUCTION/01_command_room.png",
+      "metresBlenderXYZ": [
+        [
+          -3.2070000171661377,
+          3.2070000171661377
+        ],
+        [
+          -3.2070000171661377,
+          3.2070000171661377
+        ],
+        [
+          0,
+          3.192000150680542
+        ]
+      ],
+      "meshObjects": 22,
+      "bytes": 10570728
+    },
+    {
+      "asset": "agent-canonical",
+      "source": "assets/blender/agent-canonical.blend",
+      "file": "/assets/arcadia/agent-canonical.glb",
+      "reference": "03_AGENT_CANONICAL/01_agent_base_turnaround.png",
+      "metresBlenderXYZ": [
+        [
+          -0.10399999469518661,
+          0.10400000214576721
+        ],
+        [
+          -0.08300000429153442,
+          0.08089521527290344
+        ],
+        [
+          0,
+          0.2800000011920929
+        ]
+      ],
+      "meshObjects": 21,
+      "bytes": 443860
+    },
+    {
+      "asset": "vessel-habitat",
+      "source": "assets/blender/vessel-habitat.blend",
+      "file": "/assets/arcadia/vessel-habitat.glb",
+      "reference": "04_NAVE_PRODUCTION/06_central_plaza_dome.png",
+      "metresBlenderXYZ": [
+        [
+          -12,
+          12
+        ],
+        [
+          -12,
+          12
+        ],
+        [
+          -0.26999998092651367,
+          9.185437202453613
+        ]
+      ],
+      "meshObjects": 14,
+      "bytes": 11899364
+    },
+    {
+      "asset": "nucleus-vessel",
+      "source": "assets/blender/nucleus-vessel.blend",
+      "file": "/assets/arcadia/nucleus-vessel.glb",
+      "reference": "04_NAVE_PRODUCTION/06_central_plaza_dome.png",
+      "metresBlenderXYZ": [
+        [
+          -8.064,
+          8.064
+        ],
+        [
+          -8.064,
+          8.064
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "meshObjects": 15,
+      "bytes": 6034140
+    },
+    {
+      "asset": "nucleus-campus",
+      "source": "assets/blender/nucleus-campus.blend",
+      "file": "/assets/arcadia/nucleus-campus.glb",
+      "reference": "05_CAMPUS_PRODUCTION/06_nucleus_tree_OFFICIAL.png",
+      "metresBlenderXYZ": [
+        [
+          -3.5999999046325684,
+          3.5999999046325684
+        ],
+        [
+          -3.5999999046325684,
+          3.5999999046325684
+        ],
+        [
+          0,
+          6.155707359313965
+        ]
+      ],
+      "meshObjects": 4,
+      "bytes": 672048
+    },
+    {
+      "asset": "vessel-hull",
+      "source": "assets/blender/vessel-hull.blend",
+      "file": "/assets/arcadia/vessel-hull.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -17.93400001525879,
+          17.93400001525879
+        ],
+        [
+          -17.93400001525879,
+          17.93400001525879
+        ],
+        [
+          -1.6200000047683716,
+          0.7639999985694885
+        ]
+      ],
+      "meshObjects": 7,
+      "bytes": 2413052
+    },
+    {
+      "asset": "vessel-access-kit",
+      "source": "assets/blender/vessel-access-kit.blend",
+      "file": "/assets/arcadia/vessel-access-kit.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -2.115000009536743,
+          2.115000009536743
+        ],
+        [
+          -0.6899999976158142,
+          0.6899999976158142
+        ],
+        [
+          -0.2199999988079071,
+          3.6620001792907715
+        ]
+      ],
+      "meshObjects": 6,
+      "bytes": 124252
+    },
+    {
+      "asset": "vessel-pressure-shell",
+      "source": "assets/blender/vessel-pressure-shell.blend",
+      "file": "/assets/arcadia/vessel-pressure-shell.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -18.315000534057617,
+          18.315000534057617
+        ],
+        [
+          -1.8519999980926514,
+          18.315000534057617
+        ],
+        [
+          -0.24000000953674316,
+          10.985879898071289
+        ]
+      ],
+      "meshObjects": 5,
+      "bytes": 628608
+    },
+    {
+      "asset": "vessel-dome-front",
+      "source": "assets/blender/vessel-dome-front.blend",
+      "file": "/assets/arcadia/vessel-dome-front.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -18.315000534057617,
+          18.315000534057617
+        ],
+        [
+          -18.11777114868164,
+          0.2150000035762787
+        ],
+        [
+          -0.24000000953674316,
+          10.985879898071289
+        ]
+      ],
+      "meshObjects": 4,
+      "bytes": 503176
+    },
+    {
+      "asset": "vessel-botanical-kit",
+      "source": "assets/blender/vessel-botanical-kit.blend",
+      "file": "/assets/arcadia/vessel-botanical-kit.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -0.4089568555355072,
+          0.520072340965271
+        ],
+        [
+          -0.5430507063865662,
+          0.47456198930740356
+        ],
+        [
+          0,
+          0.92658531665802
+        ]
+      ],
+      "meshObjects": 6,
+      "bytes": 112764
+    },
+    {
+      "asset": "alpha-landscape",
+      "source": "assets/blender/alpha-landscape.blend",
+      "file": "/assets/arcadia/alpha-landscape.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -13.949999809265137,
+          13.949999809265137
+        ],
+        [
+          -13.949999809265137,
+          13.949999809265137
+        ],
+        [
+          -0.18000000715255737,
+          0.9796500205993652
+        ]
+      ],
+      "meshObjects": 13,
+      "bytes": 4224276
+    },
+    {
+      "asset": "alpha-corridor",
+      "source": "assets/blender/alpha-corridor.blend",
+      "file": "/assets/arcadia/alpha-corridor.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -2.447499990463257,
+          2.447499990463257
+        ],
+        [
+          -6.355000019073486,
+          0.2999999523162842
+        ],
+        [
+          -0.7200000286102295,
+          3.611999988555908
+        ]
+      ],
+      "meshObjects": 6,
+      "bytes": 2921572
+    },
+    {
+      "asset": "alpha-door-leaf",
+      "source": "assets/blender/alpha-door-leaf.blend",
+      "file": "/assets/arcadia/alpha-door-leaf.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -0.7200000286102295,
+          0.7200000286102295
+        ],
+        [
+          -0.05000000074505806,
+          0.10999999940395355
+        ],
+        [
+          -0.07500004768371582,
+          2.875
+        ]
+      ],
+      "meshObjects": 4,
+      "bytes": 66540
+    },
+    {
+      "asset": "alpha-pressure-rear",
+      "source": "assets/blender/alpha-pressure-rear.blend",
+      "file": "/assets/arcadia/alpha-pressure-rear.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -18.260000228881836,
+          18.260000228881836
+        ],
+        [
+          -1.84499990940094,
+          18.270000457763672
+        ],
+        [
+          -0.10500000417232513,
+          10.945962905883789
+        ]
+      ],
+      "meshObjects": 5,
+      "bytes": 425000
+    },
+    {
+      "asset": "alpha-pressure-front",
+      "source": "assets/blender/alpha-pressure-front.blend",
+      "file": "/assets/arcadia/alpha-pressure-front.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -18.260000228881836,
+          18.260000228881836
+        ],
+        [
+          -18.11199951171875,
+          0.17000000178813934
+        ],
+        [
+          -0.10500000417232513,
+          10.945962905883789
+        ]
+      ],
+      "meshObjects": 4,
+      "bytes": 306676
+    },
+    {
+      "asset": "alpha-nucleus-frame",
+      "source": "assets/blender/alpha-nucleus-frame.blend",
+      "file": "/assets/arcadia/alpha-nucleus-frame.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -2.1465036869049072,
+          2.1482110023498535
+        ],
+        [
+          -1.5112392902374268,
+          1.5141870975494385
+        ],
+        [
+          0,
+          3.2150001525878906
+        ]
+      ],
+      "meshObjects": 4,
+      "bytes": 361736
+    },
+    {
+      "asset": "alpha-botanical-broad",
+      "source": "assets/blender/alpha-botanical-broad.blend",
+      "file": "/assets/arcadia/alpha-botanical-broad.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -0.43830472230911255,
+          0.6006367802619934
+        ],
+        [
+          -0.5196530222892761,
+          0.35363152623176575
+        ],
+        [
+          0,
+          1.1271098852157593
+        ]
+      ],
+      "meshObjects": 6,
+      "bytes": 112788
+    },
+    {
+      "asset": "alpha-botanical-fern",
+      "source": "assets/blender/alpha-botanical-fern.blend",
+      "file": "/assets/arcadia/alpha-botanical-fern.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -0.3595859706401825,
+          0.569997251033783
+        ],
+        [
+          -0.5157379508018494,
+          0.40054455399513245
+        ],
+        [
+          0,
+          0.9955774545669556
+        ]
+      ],
+      "meshObjects": 6,
+      "bytes": 96144
+    },
+    {
+      "asset": "alpha-botanical-canopy",
+      "source": "assets/blender/alpha-botanical-canopy.blend",
+      "file": "/assets/arcadia/alpha-botanical-canopy.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -0.5474168658256531,
+          0.5065112709999084
+        ],
+        [
+          -0.5488373041152954,
+          0.5219780802726746
+        ],
+        [
+          0,
+          1.4294651746749878
+        ]
+      ],
+      "meshObjects": 5,
+      "bytes": 104996
+    },
+    {
+      "asset": "alpha-finish-room-shell",
+      "source": "assets/blender/alpha-finish-room-shell.blend",
+      "file": "/assets/arcadia/alpha-finish-room-shell.glb",
+      "reference": "ARCADIA_UI_HANDOFF_v0.2/ARCADIA_UI_HANDOFF_v0.2/04_NAVE_PRODUCTION/02_laboratory.png",
+      "metresBlenderXYZ": [
+        [
+          -2.6500000953674316,
+          2.6500000953674316
+        ],
+        [
+          -2.6500000953674316,
+          2.6500000953674316
+        ],
+        [
+          -0.14499999582767487,
+          2.4749999046325684
+        ]
+      ],
+      "meshObjects": 9,
+      "bytes": 2815960
+    },
+    {
+      "asset": "alpha-finish-landscape",
+      "source": "assets/blender/alpha-finish-landscape.blend",
+      "file": "/assets/arcadia/alpha-finish-landscape.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -13.971927642822266,
+          13.971927642822266
+        ],
+        [
+          -13.972000122070312,
+          13.971709251403809
+        ],
+        [
+          -0.15000000596046448,
+          1.1573376655578613
+        ]
+      ],
+      "meshObjects": 15,
+      "bytes": 2578888
+    },
+    {
+      "asset": "alpha-finish-corridor",
+      "source": "assets/blender/alpha-finish-corridor.blend",
+      "file": "/assets/arcadia/alpha-finish-corridor.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -2.2149760723114014,
+          2.2149760723114014
+        ],
+        [
+          -6.25,
+          0.15000009536743164
+        ],
+        [
+          -0.3500000238418579,
+          3.4250001907348633
+        ]
+      ],
+      "meshObjects": 8,
+      "bytes": 867820
+    },
+    {
+      "asset": "alpha-finish-door-leaf",
+      "source": "assets/blender/alpha-finish-door-leaf.blend",
+      "file": "/assets/arcadia/alpha-finish-door-leaf.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -0.7200000286102295,
+          0.7200000286102295
+        ],
+        [
+          -0.04149999842047691,
+          0.07999999821186066
+        ],
+        [
+          -0.009999990463256836,
+          2.809999942779541
+        ]
+      ],
+      "meshObjects": 5,
+      "bytes": 347760
+    },
+    {
+      "asset": "alpha-finish-nucleus-frame",
+      "source": "assets/blender/alpha-finish-nucleus-frame.blend",
+      "file": "/assets/arcadia/alpha-finish-nucleus-frame.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -2.0963008403778076,
+          2.0979909896850586
+        ],
+        [
+          -1.6100000143051147,
+          1.6100000143051147
+        ],
+        [
+          0,
+          3.7200000286102295
+        ]
+      ],
+      "meshObjects": 6,
+      "bytes": 972208
+    },
+    {
+      "asset": "alpha-finish-botanical-broad",
+      "source": "assets/blender/alpha-finish-botanical-broad.blend",
+      "file": "/assets/arcadia/alpha-finish-botanical-broad.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -0.38048163056373596,
+          0.3543434143066406
+        ],
+        [
+          -0.36053231358528137,
+          0.4385479688644409
+        ],
+        [
+          0,
+          1.610546588897705
+        ]
+      ],
+      "meshObjects": 6,
+      "bytes": 67664
+    },
+    {
+      "asset": "alpha-finish-botanical-fern",
+      "source": "assets/blender/alpha-finish-botanical-fern.blend",
+      "file": "/assets/arcadia/alpha-finish-botanical-fern.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -0.5914541482925415,
+          0.46673306822776794
+        ],
+        [
+          -0.560444712638855,
+          0.5195780992507935
+        ],
+        [
+          0,
+          1.0258359909057617
+        ]
+      ],
+      "meshObjects": 6,
+      "bytes": 200764
+    },
+    {
+      "asset": "alpha-finish-botanical-canopy",
+      "source": "assets/blender/alpha-finish-botanical-canopy.blend",
+      "file": "/assets/arcadia/alpha-finish-botanical-canopy.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -0.5396108627319336,
+          0.5068831443786621
+        ],
+        [
+          -0.5378720164299011,
+          0.4484649896621704
+        ],
+        [
+          0,
+          1.8747543096542358
+        ]
+      ],
+      "meshObjects": 6,
+      "bytes": 154116
+    },
+    {
+      "asset": "alpha-finish-hull-detail",
+      "source": "assets/blender/alpha-finish-hull-detail.blend",
+      "file": "/assets/arcadia/alpha-finish-hull-detail.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -18.334999084472656,
+          18.12406349182129
+        ],
+        [
+          -19.1090145111084,
+          19.12934112548828
+        ],
+        [
+          -1.5410000085830688,
+          3.315000057220459
+        ]
+      ],
+      "meshObjects": 7,
+      "bytes": 2667620
+    },
+    {
+      "asset": "alpha-consolidation-plaza",
+      "source": "assets/blender/alpha-consolidation-plaza.blend",
+      "file": "/assets/arcadia/alpha-consolidation-plaza.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -13.971927642822266,
+          13.971927642822266
+        ],
+        [
+          -13.972000122070312,
+          13.971709251403809
+        ],
+        [
+          -0.15000000596046448,
+          0.9200000166893005
+        ]
+      ],
+      "meshObjects": 20,
+      "bytes": 2672408
+    },
+    {
+      "asset": "alpha-consolidation-hover-dock",
+      "source": "assets/blender/alpha-consolidation-hover-dock.blend",
+      "file": "/assets/arcadia/alpha-consolidation-hover-dock.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -0.38999998569488525,
+          0.38999998569488525
+        ],
+        [
+          -0.38999998569488525,
+          0.38999998569488525
+        ],
+        [
+          0,
+          0.12600000202655792
+        ]
+      ],
+      "meshObjects": 5,
+      "bytes": 67604
+    },
+    {
+      "asset": "alpha-consolidation-wayfinding",
+      "source": "assets/blender/alpha-consolidation-wayfinding.blend",
+      "file": "/assets/arcadia/alpha-consolidation-wayfinding.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -0.23999999463558197,
+          0.23999999463558197
+        ],
+        [
+          -0.1850000023841858,
+          0.1850000023841858
+        ],
+        [
+          0,
+          1.159999966621399
+        ]
+      ],
+      "meshObjects": 5,
+      "bytes": 78200
+    },
+    {
+      "asset": "alpha-consolidation-access-union",
+      "source": "assets/blender/alpha-consolidation-access-union.blend",
+      "file": "/assets/arcadia/alpha-consolidation-access-union.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -2.244999885559082,
+          2.244999885559082
+        ],
+        [
+          -0.14402779936790466,
+          0.6850000023841858
+        ],
+        [
+          -0.1784999966621399,
+          3.376999855041504
+        ]
+      ],
+      "meshObjects": 6,
+      "bytes": 132132
+    },
+    {
+      "asset": "alpha-consolidation-academy",
+      "source": "assets/blender/alpha-consolidation-academy.blend",
+      "file": "/assets/arcadia/alpha-consolidation-academy.glb",
+      "reference": "ARCADIA_UI_HANDOFF_v0.2/ARCADIA_UI_HANDOFF_v0.2/04_NAVE_PRODUCTION/04_academy.png",
+      "metresBlenderXYZ": [
+        [
+          -2.1100001335144043,
+          2.1100001335144043
+        ],
+        [
+          -1.5299999713897705,
+          2.056999921798706
+        ],
+        [
+          0.3499999940395355,
+          2.1549999713897705
+        ]
+      ],
+      "meshObjects": 7,
+      "bytes": 2822228
+    },
+    {
+      "asset": "alpha-consolidation-workshop",
+      "source": "assets/blender/alpha-consolidation-workshop.blend",
+      "file": "/assets/arcadia/alpha-consolidation-workshop.glb",
+      "reference": "ARCADIA_UI_HANDOFF_v0.2/ARCADIA_UI_HANDOFF_v0.2/04_NAVE_PRODUCTION/03_workshop.png",
+      "metresBlenderXYZ": [
+        [
+          -2,
+          1.8450000286102295
+        ],
+        [
+          -0.47999998927116394,
+          2.056999921798706
+        ],
+        [
+          0.3499999940395355,
+          2.0950000286102295
+        ]
+      ],
+      "meshObjects": 9,
+      "bytes": 3277256
+    },
+    {
+      "asset": "alpha-consolidation-corridor",
+      "source": "assets/blender/alpha-consolidation-corridor.blend",
+      "file": "/assets/arcadia/alpha-consolidation-corridor.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -2.2149760723114014,
+          2.2149760723114014
+        ],
+        [
+          -6.25,
+          0.15000009536743164
+        ],
+        [
+          -0.3500000238418579,
+          3.3490700721740723
+        ]
+      ],
+      "meshObjects": 11,
+      "bytes": 1151072
+    },
+    {
+      "asset": "alpha-consolidation-command",
+      "source": "assets/blender/alpha-consolidation-command.blend",
+      "file": "/assets/arcadia/alpha-consolidation-command.glb",
+      "reference": "04_NAVE_PRODUCTION/01_command_room.png",
+      "metresBlenderXYZ": [
+        [
+          -3.2070000171661377,
+          3.2070000171661377
+        ],
+        [
+          -3.2070000171661377,
+          3.2070000171661377
+        ],
+        [
+          0,
+          3.192000150680542
+        ]
+      ],
+      "meshObjects": 22,
+      "bytes": 10129124
+    },
+    {
+      "asset": "alpha-final-plaza",
+      "source": "assets/blender/alpha-final-plaza.blend",
+      "file": "/assets/arcadia/alpha-final-plaza.glb",
+      "reference": "review/alpha-final/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -18.059776306152344,
+          18.059776306152344
+        ],
+        [
+          -18.059999465942383,
+          18.059999465942383
+        ],
+        [
+          -0.15600000321865082,
+          0.8999999761581421
+        ]
+      ],
+      "meshObjects": 13,
+      "bytes": 2363496
+    },
+    {
+      "asset": "alpha-final-access",
+      "source": "assets/blender/alpha-final-access.blend",
+      "file": "/assets/arcadia/alpha-final-access.glb",
+      "reference": "review/alpha-final/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -2.0999999046325684,
+          2.0999999046325684
+        ],
+        [
+          -6.289999961853027,
+          0.1700000762939453
+        ],
+        [
+          -0.343999981880188,
+          3.1114084720611572
+        ]
+      ],
+      "meshObjects": 8,
+      "bytes": 804456
+    },
+    {
+      "asset": "alpha-final-orbital-hull",
+      "source": "assets/blender/alpha-final-orbital-hull.blend",
+      "file": "/assets/arcadia/alpha-final-orbital-hull.glb",
+      "reference": "review/alpha-final/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -24.864999771118164,
+          24.864999771118164
+        ],
+        [
+          -24.8649959564209,
+          24.864999771118164
+        ],
+        [
+          -1.4299999475479126,
+          3.1539998054504395
+        ]
+      ],
+      "meshObjects": 10,
+      "bytes": 1936588
+    },
+    {
+      "asset": "alpha-final-pressure-joints-rear",
+      "source": "assets/blender/alpha-final-pressure-joints-rear.blend",
+      "file": "/assets/arcadia/alpha-final-pressure-joints-rear.glb",
+      "reference": "review/alpha-final/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -18.315000534057617,
+          18.315000534057617
+        ],
+        [
+          -1.869999885559082,
+          18.315000534057617
+        ],
+        [
+          0,
+          10.903714179992676
+        ]
+      ],
+      "meshObjects": 5,
+      "bytes": 979432
+    },
+    {
+      "asset": "alpha-final-pressure-joints-front",
+      "source": "assets/blender/alpha-final-pressure-joints-front.blend",
+      "file": "/assets/arcadia/alpha-final-pressure-joints-front.glb",
+      "reference": "review/alpha-final/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -18.315000534057617,
+          18.315000534057617
+        ],
+        [
+          -17.09086036682129,
+          0.21000000834465027
+        ],
+        [
+          0,
+          9.792586326599121
+        ]
+      ],
+      "meshObjects": 4,
+      "bytes": 446004
+    },
+    {
+      "asset": "alpha-final-plaza-technology",
+      "source": "assets/blender/alpha-final-plaza-technology.blend",
+      "file": "/assets/arcadia/alpha-final-plaza-technology.glb",
+      "reference": "review/alpha-final/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -5.101810932159424,
+          4.93219518661499
+        ],
+        [
+          1.0148651599884033,
+          4.986085414886475
+        ],
+        [
+          0.0429999977350235,
+          1.3769941329956055
+        ]
+      ],
+      "meshObjects": 7,
+      "bytes": 546240
+    },
+    {
+      "asset": "alpha-final-plaza-v2",
+      "source": "assets/blender/alpha-final-plaza-v2.blend",
+      "file": "/assets/arcadia/alpha-final-plaza-v2.glb",
+      "reference": "review/alpha-final/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -18.043943405151367,
+          18.043943405151367
+        ],
+        [
+          -18.04400062561035,
+          18.04377555847168
+        ],
+        [
+          -0.15600000321865082,
+          1.0068390369415283
+        ]
+      ],
+      "meshObjects": 20,
+      "bytes": 3026244
+    },
+    {
+      "asset": "alpha-final-access-v2",
+      "source": "assets/blender/alpha-final-access-v2.blend",
+      "file": "/assets/arcadia/alpha-final-access-v2.glb",
+      "reference": "review/alpha-final/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -2.0999999046325684,
+          2.0999999046325684
+        ],
+        [
+          -6.289999961853027,
+          0.1700000762939453
+        ],
+        [
+          -0.343999981880188,
+          3.1114120483398438
+        ]
+      ],
+      "meshObjects": 9,
+      "bytes": 822304
+    },
+    {
+      "asset": "alpha-final-orbital-hull-v2",
+      "source": "assets/blender/alpha-final-orbital-hull-v2.blend",
+      "file": "/assets/arcadia/alpha-final-orbital-hull-v2.glb",
+      "reference": "review/alpha-final/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -24.864999771118164,
+          24.864999771118164
+        ],
+        [
+          -24.8649959564209,
+          24.864999771118164
+        ],
+        [
+          -1.4299999475479126,
+          3.1539998054504395
+        ]
+      ],
+      "meshObjects": 10,
+      "bytes": 1952012
+    },
+    {
+      "asset": "alpha-final-academy",
+      "source": "assets/blender/alpha-final-academy.blend",
+      "file": "/assets/arcadia/alpha-final-academy.glb",
+      "reference": "ARCADIA_UI_HANDOFF_v0.2/ARCADIA_UI_HANDOFF_v0.2/04_NAVE_PRODUCTION/04_academy.png",
+      "metresBlenderXYZ": [
+        [
+          -2.1100001335144043,
+          2.1100001335144043
+        ],
+        [
+          -1.5299999713897705,
+          2.240499973297119
+        ],
+        [
+          0.3499999940395355,
+          2.1549999713897705
+        ]
+      ],
+      "meshObjects": 8,
+      "bytes": 441744
+    },
+    {
+      "asset": "alpha-final-workshop",
+      "source": "assets/blender/alpha-final-workshop.blend",
+      "file": "/assets/arcadia/alpha-final-workshop.glb",
+      "reference": "ARCADIA_UI_HANDOFF_v0.2/ARCADIA_UI_HANDOFF_v0.2/04_NAVE_PRODUCTION/03_workshop.png",
+      "metresBlenderXYZ": [
+        [
+          -2,
+          1.8450000286102295
+        ],
+        [
+          -0.47999998927116394,
+          2.056999921798706
+        ],
+        [
+          0.3499999940395355,
+          2.109999895095825
+        ]
+      ],
+      "meshObjects": 12,
+      "bytes": 629032
+    },
+    {
+      "asset": "alpha-final-nucleus-frame",
+      "source": "assets/blender/alpha-final-nucleus-frame.blend",
+      "file": "/assets/arcadia/alpha-final-nucleus-frame.glb",
+      "reference": "review/runtime-final-art/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -1.649999976158142,
+          1.649999976158142
+        ],
+        [
+          -1.649999976158142,
+          1.649999976158142
+        ],
+        [
+          0.012000000104308128,
+          3.7200000286102295
+        ]
+      ],
+      "meshObjects": 6,
+      "bytes": 940712
+    },
+    {
+      "asset": "alpha-final-plaza-v3",
+      "source": "assets/blender/alpha-final-plaza-v3.blend",
+      "file": "/assets/arcadia/alpha-final-plaza-v3.glb",
+      "reference": "review/alpha-final/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -18.043943405151367,
+          18.043943405151367
+        ],
+        [
+          -18.04400062561035,
+          18.04377555847168
+        ],
+        [
+          -0.15600000321865082,
+          1.0068390369415283
+        ]
+      ],
+      "meshObjects": 20,
+      "bytes": 3026240
+    },
+    {
+      "asset": "alpha-final-access-v3",
+      "source": "assets/blender/alpha-final-access-v3.blend",
+      "file": "/assets/arcadia/alpha-final-access-v3.glb",
+      "reference": "review/alpha-final/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -2.0999999046325684,
+          2.0999999046325684
+        ],
+        [
+          -6.289999961853027,
+          0.1700000762939453
+        ],
+        [
+          -0.343999981880188,
+          3.1114120483398438
+        ]
+      ],
+      "meshObjects": 9,
+      "bytes": 822304
+    },
+    {
+      "asset": "alpha-final-orbital-hull-v3",
+      "source": "assets/blender/alpha-final-orbital-hull-v3.blend",
+      "file": "/assets/arcadia/alpha-final-orbital-hull-v3.glb",
+      "reference": "review/alpha-final/approved-target.png",
+      "metresBlenderXYZ": [
+        [
+          -24.864999771118164,
+          24.864999771118164
+        ],
+        [
+          -24.8649959564209,
+          24.864999771118164
+        ],
+        [
+          -1.4299999475479126,
+          3.1539998054504395
+        ]
+      ],
+      "meshObjects": 10,
+      "bytes": 1952008
+    },
+    {
+      "asset": "alpha-refinement-agent",
+      "source": "assets/blender/alpha-refinement-agent.blend",
+      "file": "/assets/arcadia/alpha-refinement-agent.glb",
+      "reference": "ARCADIA_UI_HANDOFF_v0.2 + approved Alpha benchmark",
+      "bytes": 702272,
+      "meshObjects": 29,
+      "materialCount": 9,
+      "textureCount": 0,
+      "trianglesAllStoredFaces": 26366,
+      "stage": "Alpha refinement / local presentation; historical assets preserved"
+    },
+    {
+      "asset": "alpha-refinement-agent-bay",
+      "source": "assets/blender/alpha-refinement-agent-bay.blend",
+      "file": "/assets/arcadia/alpha-refinement-agent-bay.glb",
+      "reference": "ARCADIA_UI_HANDOFF_v0.2 + approved Alpha benchmark",
+      "bytes": 814948,
+      "meshObjects": 7,
+      "materialCount": 7,
+      "textureCount": 0,
+      "trianglesAllStoredFaces": 16872,
+      "stage": "Alpha refinement / local presentation; historical assets preserved"
+    },
+    {
+      "asset": "alpha-refinement-nucleus-frame",
+      "source": "assets/blender/alpha-refinement-nucleus-frame.blend",
+      "file": "/assets/arcadia/alpha-refinement-nucleus-frame.glb",
+      "reference": "ARCADIA_UI_HANDOFF_v0.2 + approved Alpha benchmark",
+      "bytes": 1188444,
+      "meshObjects": 10,
+      "materialCount": 10,
+      "textureCount": 1,
+      "trianglesAllStoredFaces": 25052,
+      "stage": "Alpha refinement / local presentation; historical assets preserved"
+    },
+    {
+      "asset": "alpha-refinement-access",
+      "source": "assets/blender/alpha-refinement-access.blend",
+      "file": "/assets/arcadia/alpha-refinement-access.glb",
+      "reference": "ARCADIA_UI_HANDOFF_v0.2 + approved Alpha benchmark",
+      "bytes": 1071808,
+      "meshObjects": 9,
+      "materialCount": 9,
+      "textureCount": 3,
+      "trianglesAllStoredFaces": 12560,
+      "stage": "Alpha refinement / local presentation; historical assets preserved"
+    },
+    {
+      "asset": "alpha-refinement-academy",
+      "source": "assets/blender/alpha-refinement-academy.blend",
+      "file": "/assets/arcadia/alpha-refinement-academy.glb",
+      "reference": "ARCADIA_UI_HANDOFF_v0.2 + approved Alpha benchmark",
+      "bytes": 524372,
+      "meshObjects": 8,
+      "materialCount": 8,
+      "textureCount": 0,
+      "trianglesAllStoredFaces": 13226,
+      "stage": "Alpha refinement / local presentation; historical assets preserved"
+    },
+    {
+      "asset": "alpha-refinement-workshop",
+      "source": "assets/blender/alpha-refinement-workshop.blend",
+      "file": "/assets/arcadia/alpha-refinement-workshop.glb",
+      "reference": "ARCADIA_UI_HANDOFF_v0.2 + approved Alpha benchmark",
+      "bytes": 838316,
+      "meshObjects": 12,
+      "materialCount": 12,
+      "textureCount": 0,
+      "trianglesAllStoredFaces": 19368,
+      "stage": "Alpha refinement / local presentation; historical assets preserved"
+    },
+    {
+      "asset": "support-git",
+      "source": "assets/blender/support-git.blend",
+      "file": "/assets/arcadia/support-git.glb",
+      "reference": "review/support-bots/approved-target.png",
+      "bytes": 923080,
+      "meshObjects": 33,
+      "materialCount": 7,
+      "textureCount": 0,
+      "trianglesAllStoredFaces": 30596,
+      "stage": "Alpha refinement / local presentation; historical assets preserved"
+    },
+    {
+      "asset": "support-maintenance",
+      "source": "assets/blender/support-maintenance.blend",
+      "file": "/assets/arcadia/support-maintenance.glb",
+      "reference": "review/support-bots/approved-target.png",
+      "bytes": 1233964,
+      "meshObjects": 41,
+      "materialCount": 8,
+      "textureCount": 0,
+      "trianglesAllStoredFaces": 38776,
+      "stage": "Alpha refinement / local presentation; historical assets preserved"
+    },
+    {
+      "asset": "support-drone",
+      "source": "assets/blender/support-drone.blend",
+      "file": "/assets/arcadia/support-drone.glb",
+      "reference": "review/support-bots/approved-target.png",
+      "bytes": 506808,
+      "meshObjects": 25,
+      "materialCount": 6,
+      "textureCount": 0,
+      "trianglesAllStoredFaces": 18336,
+      "stage": "Alpha refinement / local presentation; historical assets preserved"
+    },
+    {
+      "asset": "support-almofadas",
+      "source": "assets/blender/support-almofadas.blend",
+      "file": "/assets/arcadia/support-almofadas.glb",
+      "reference": "review/support-bots/approved-target.png",
+      "bytes": 647100,
+      "meshObjects": 29,
+      "materialCount": 6,
+      "textureCount": 0,
+      "trianglesAllStoredFaces": 25056,
+      "stage": "Alpha refinement / local presentation; historical assets preserved"
+    },
+    {
+      "asset": "room-final-command",
+      "source": "assets/blender/room-final-command.blend",
+      "file": "/assets/arcadia/room-final-command.glb",
+      "reference": "04_NAVE_PRODUCTION/01_command_room.png",
+      "metresBlenderXYZ": [
+        [
+          -3.2070000171661377,
+          3.2070000171661377
+        ],
+        [
+          -3.2070000171661377,
+          3.2070000171661377
+        ],
+        [
+          0,
+          3.192000150680542
+        ]
+      ],
+      "meshObjects": 35,
+      "bytes": 11326640
+    },
+    {
+      "asset": "room-final-lab",
+      "source": "assets/blender/room-final-lab.blend",
+      "file": "/assets/arcadia/room-final-lab.glb",
+      "reference": "04_NAVE_PRODUCTION/02_laboratory.png",
+      "metresBlenderXYZ": [
+        [
+          -2.5199999809265137,
+          2.5199999809265137
+        ],
+        [
+          -2.5199999809265137,
+          2.5199999809265137
+        ],
+        [
+          0.000499999150633812,
+          2.319999933242798
+        ]
+      ],
+      "meshObjects": 7,
+      "bytes": 765608
+    },
+    {
+      "asset": "room-final-workshop",
+      "source": "assets/blender/room-final-workshop.blend",
+      "file": "/assets/arcadia/room-final-workshop.glb",
+      "reference": "approved alpha refinement source; visual-only finalization derivative"
+    },
+    {
+      "asset": "room-final-academy",
+      "source": "assets/blender/room-final-academy.blend",
+      "file": "/assets/arcadia/room-final-academy.glb",
+      "reference": "approved alpha refinement source; visual-only finalization derivative"
+    },
+    {
+      "asset": "room-final-atelier",
+      "source": "assets/blender/room-final-atelier.blend",
+      "file": "/assets/arcadia/room-final-atelier.glb",
+      "reference": "Atelie Artistico identity preserved; Blender/R3F local art derivative"
+    },
+    {
+      "asset": "corrective-command",
+      "file": "/assets/arcadia/corrective-command.glb",
+      "source": "assets/blender/corrective-command.blend",
+      "bytes": 9476744,
+      "meshes": 22,
+      "triangles": 118777,
+      "materials": [
+        "ArchitecturalCoating",
+        "BotanicalLeaf",
+        "FaceGlass",
+        "FloorSurface",
+        "FurniturePolymer",
+        "Glass",
+        "Joint",
+        "LeafDark",
+        "Metal",
+        "OperatorDisplay_front",
+        "OperatorDisplay_left",
+        "OperatorDisplay_right",
+        "PolishedMetal",
+        "PresenceLED",
+        "Shell",
+        "Soil",
+        "Upholstery",
+        "WarmLight",
+        "WindowGasket",
+        "HologramMap",
+        "CommandDisplay",
+        "StrategyDisplay"
+      ],
+      "bounds": [
+        [
+          -3.2070000171661377,
+          0,
+          -3.2070000171661377
+        ],
+        [
+          3.2070000171661377,
+          3.192000150680542,
+          3.2070000171661377
+        ]
+      ],
+      "reference": "Approved Arcadia identities; corrective visual derivative 2026-10-05"
+    },
+    {
+      "asset": "corrective-workshop",
+      "file": "/assets/arcadia/corrective-workshop.glb",
+      "source": "assets/blender/corrective-workshop.blend",
+      "bytes": 981092,
+      "meshes": 17,
+      "triangles": 22220,
+      "materials": [
+        "MachinedMetal",
+        "Rubber",
+        "Ceramic",
+        "FinalRoomCircuitBoard",
+        "FinalRoomCopper",
+        "Graphite",
+        "Polymer",
+        "FinalRoomServiceWarm",
+        "Polymer.001",
+        "OperationalAccentLED",
+        "Accent",
+        "OperationalScreenGlass",
+        "OperationalScannerGlass"
+      ],
+      "bounds": [
+        [
+          -2.182500153629132,
+          0.3500000238418579,
+          -2.056999921798706
+        ],
+        [
+          1.8725000144913793,
+          2.1749999821186066,
+          0.47200000286102295
+        ]
+      ],
+      "reference": "Approved Arcadia identities; corrective visual derivative 2026-10-05"
+    },
+    {
+      "asset": "corrective-academy",
+      "file": "/assets/arcadia/corrective-academy.glb",
+      "source": "assets/blender/corrective-academy.blend",
+      "bytes": 784024,
+      "meshes": 19,
+      "triangles": 21962,
+      "materials": [
+        "AcademyTacticalLED",
+        "MachinedMetal",
+        "Ceramic",
+        "Graphite",
+        "Polymer",
+        "Rubber",
+        "OperationalAccentLED",
+        "Accent",
+        "OperationalScreenGlass"
+      ],
+      "bounds": [
+        [
+          -2.290000058710575,
+          0.3500000238418579,
+          -2.240499973297119
+        ],
+        [
+          2.290000058710575,
+          2.3389999866485596,
+          1.5299999713897705
+        ]
+      ],
+      "reference": "Approved Arcadia identities; corrective visual derivative 2026-10-05"
+    },
+    {
+      "asset": "corrective-agent-bay",
+      "file": "/assets/arcadia/corrective-agent-bay.glb",
+      "source": "assets/blender/corrective-agent-bay.blend",
+      "bytes": 954648,
+      "meshes": 37,
+      "triangles": 20932,
+      "materials": [
+        "AlphaFinishBayWarm",
+        "BayTechnicalFloor",
+        "AlphaFinishBayCyan",
+        "BayCableGasket",
+        "BayMachinedMetal",
+        "BayGraphite",
+        "BaySatinShell"
+      ],
+      "bounds": [
+        [
+          -6.800000190734863,
+          -0.07999999821186066,
+          -6.800000190734863
+        ],
+        [
+          6.800000190734863,
+          3.799999952316284,
+          6.800000190734863
+        ]
+      ],
+      "reference": "Approved Arcadia identities; corrective visual derivative 2026-10-05"
+    },
+    {
+      "asset": "corrective-agent",
+      "file": "/assets/arcadia/corrective-agent.glb",
+      "source": "assets/blender/corrective-agent.blend",
+      "bytes": 734144,
+      "meshes": 31,
+      "triangles": 27630,
+      "materials": [
+        "Joint",
+        "PresenceLED",
+        "Shell",
+        "AgentGasket",
+        "AgentMachined",
+        "PresenceLEDOptical",
+        "FaceGlass",
+        "Metal",
+        "AgentOpticalRim"
+      ],
+      "bounds": [
+        [
+          -0.10399999469518661,
+          -0.003412435529753566,
+          -0.08255000412464142
+        ],
+        [
+          0.10400000214576721,
+          0.2799999937415123,
+          0.08300000429153442
+        ]
+      ],
+      "reference": "Approved Arcadia identities; corrective visual derivative 2026-10-05"
+    },
+    {
+      "asset": "corrective-git",
+      "file": "/assets/arcadia/corrective-git.glb",
+      "source": "assets/blender/corrective-git.blend",
+      "bytes": 923336,
+      "meshes": 33,
+      "triangles": 30596,
+      "materials": [
+        "SupportElastomer",
+        "SupportMachined",
+        "SupportCeramic",
+        "SupportOpticGlass",
+        "PresenceLED",
+        "PresenceLEDOptical",
+        "SupportFaceGlass"
+      ],
+      "bounds": [
+        [
+          -0.09319895561854008,
+          -0.001500006301206766,
+          -0.07519953697919846
+        ],
+        [
+          0.09319895929012946,
+          0.30000000447034836,
+          0.07769544422626495
+        ]
+      ],
+      "reference": "Approved Arcadia identities; corrective visual derivative 2026-10-05"
+    },
+    {
+      "asset": "corrective-maintenance",
+      "file": "/assets/arcadia/corrective-maintenance.glb",
+      "source": "assets/blender/corrective-maintenance.blend",
+      "bytes": 1234268,
+      "meshes": 41,
+      "triangles": 38776,
+      "materials": [
+        "SupportElastomer",
+        "SupportMachined",
+        "SupportCeramic",
+        "SupportOpticGlass",
+        "PresenceLED",
+        "SupportServiceAmber",
+        "PresenceLEDOptical",
+        "SupportFaceGlass"
+      ],
+      "bounds": [
+        [
+          -0.09599998965859413,
+          -0.001500006435565894,
+          -0.10955250276484527
+        ],
+        [
+          0.09599999524652958,
+          0.3369999825954437,
+          0.07845263107322188
+        ]
+      ],
+      "reference": "Approved Arcadia identities; corrective visual derivative 2026-10-05"
+    },
+    {
+      "asset": "corrective-drone",
+      "file": "/assets/arcadia/corrective-drone.glb",
+      "source": "assets/blender/corrective-drone.blend",
+      "bytes": 532576,
+      "meshes": 26,
+      "triangles": 19360,
+      "materials": [
+        "SupportElastomer",
+        "SupportMachined",
+        "PresenceLED",
+        "SupportCeramic",
+        "PresenceLEDOptical",
+        "SupportFaceGlass"
+      ],
+      "bounds": [
+        [
+          -0.16900000721216202,
+          0.007000000216066837,
+          -0.0741996243596077
+        ],
+        [
+          0.16900000721216202,
+          0.2204641094431281,
+          0.0776258334517479
+        ]
+      ],
+      "reference": "Approved Arcadia identities; corrective visual derivative 2026-10-05"
+    },
+    {
+      "asset": "corrective-almofadas",
+      "file": "/assets/arcadia/corrective-almofadas.glb",
+      "source": "assets/blender/corrective-almofadas.blend",
+      "bytes": 647116,
+      "meshes": 29,
+      "triangles": 25056,
+      "materials": [
+        "SupportCeramic",
+        "SupportElastomer",
+        "PresenceLED",
+        "SupportMachined",
+        "PresenceLEDOptical",
+        "SupportFaceGlass"
+      ],
+      "bounds": [
+        [
+          -0.12800000049173832,
+          0,
+          -0.06741840951144695
+        ],
+        [
+          0.08312583714723587,
+          0.28172652423381805,
+          0.0709999892860651
+        ]
+      ],
+      "reference": "Approved Arcadia identities; corrective visual derivative 2026-10-05"
+    },
+    {
+      "asset": "polish2-command",
+      "file": "/assets/arcadia/polish2-command.glb",
+      "source": "assets/blender/polish2-command.blend",
+      "bytes": 7338160,
+      "meshes": 22,
+      "triangles": 136560,
+      "materials": [
+        "HologramMap",
+        "CommandDisplay",
+        "ArchitecturalCoating",
+        "BotanicalLeaf",
+        "FaceGlass",
+        "FloorSurface",
+        "FurniturePolymer",
+        "Glass",
+        "Joint",
+        "LeafDark",
+        "Metal",
+        "OperatorDisplay_front",
+        "OperatorDisplay_left",
+        "OperatorDisplay_right",
+        "PolishedMetal",
+        "PresenceLED",
+        "Shell",
+        "Soil",
+        "Upholstery",
+        "WarmLight",
+        "WindowGasket",
+        "StrategyDisplay"
+      ],
+      "bounds": [
+        [
+          -3.2070000171661377,
+          0,
+          -3.2070000171661377
+        ],
+        [
+          3.2070000171661377,
+          3.192000150680542,
+          3.2070000171661377
+        ]
+      ],
+      "visualOnly": true,
+      "reference": "Corrective Pass 2 - approved identity, additive industrial refinement"
+    },
+    {
+      "asset": "polish2-lab",
+      "file": "/assets/arcadia/polish2-lab.glb",
+      "source": "assets/blender/polish2-lab.blend",
+      "bytes": 923672,
+      "meshes": 12,
+      "triangles": 14112,
+      "materials": [
+        "PolishRubber",
+        "Rubber",
+        "PolishBrushedMetal",
+        "PolishGraphite",
+        "PolishMachinedRim",
+        "PolishOpticCyan",
+        "Accent",
+        "Ceramic",
+        "FunctionalGlass",
+        "Graphite",
+        "MachinedMetal",
+        "Polymer"
+      ],
+      "bounds": [
+        [
+          -2.5199999809265137,
+          0.000499999150633812,
+          -2.5199999809265137
+        ],
+        [
+          2.5199999809265137,
+          2.319999933242798,
+          2.5199999809265137
+        ]
+      ],
+      "visualOnly": true,
+      "reference": "Corrective Pass 2 - approved identity, additive industrial refinement"
+    },
+    {
+      "asset": "polish2-workshop",
+      "file": "/assets/arcadia/polish2-workshop.glb",
+      "source": "assets/blender/polish2-workshop.blend",
+      "bytes": 1049620,
+      "meshes": 30,
+      "triangles": 24336,
+      "materials": [
+        "OperationalScannerGlass",
+        "FinalRoomBrushed",
+        "FinalRoomCeramic",
+        "FinalRoomCircuitBoard",
+        "FinalRoomCopper",
+        "FinalRoomGraphite",
+        "FinalRoomSatin",
+        "FinalRoomServiceWarm",
+        "FinalRoomTitanium",
+        "FinalRoomWorkSurface",
+        "OperationalAccentLED",
+        "OperationalScreenGlass"
+      ],
+      "bounds": [
+        [
+          -2.060999870300293,
+          0.3500000238418579,
+          -2.056999921798706
+        ],
+        [
+          2.095550060272217,
+          2.109999895095825,
+          0.4650000035762787
+        ]
+      ],
+      "visualOnly": true,
+      "reference": "Corrective Pass 2 - approved identity, additive industrial refinement"
+    },
+    {
+      "asset": "polish2-academy",
+      "file": "/assets/arcadia/polish2-academy.glb",
+      "source": "assets/blender/polish2-academy.blend",
+      "bytes": 883944,
+      "meshes": 8,
+      "triangles": 25258,
+      "materials": [
+        "AcademyTacticalLED",
+        "FinalRoomBrushed",
+        "FinalRoomCeramic",
+        "FinalRoomGraphite",
+        "FinalRoomTitanium",
+        "FinalRoomWorkSurface",
+        "OperationalAccentLED",
+        "OperationalScreenGlass"
+      ],
+      "bounds": [
+        [
+          -2.299999952316284,
+          0.3500000238418579,
+          -2.240499973297119
+        ],
+        [
+          2.299999952316284,
+          2.388201951980591,
+          1.5299999713897705
+        ]
+      ],
+      "visualOnly": true,
+      "reference": "Corrective Pass 2 - approved identity, additive industrial refinement"
+    },
+    {
+      "asset": "polish2-atelier",
+      "file": "/assets/arcadia/polish2-atelier.glb",
+      "source": "assets/blender/polish2-atelier.blend",
+      "bytes": 474988,
+      "meshes": 11,
+      "triangles": 7472,
+      "materials": [
+        "Rubber",
+        "PolishAtelierTimber",
+        "PolishBrushedMetal",
+        "PolishSatinCeramic",
+        "PolishTaskWarm",
+        "Accent",
+        "AtelierWarmAccent",
+        "Ceramic",
+        "Graphite",
+        "MachinedMetal",
+        "Polymer"
+      ],
+      "bounds": [
+        [
+          -1.5399999618530273,
+          0.06000000238418579,
+          -2.055000066757202
+        ],
+        [
+          1.8849999904632568,
+          2.310499906539917,
+          0.75
+        ]
+      ],
+      "visualOnly": true,
+      "reference": "Corrective Pass 2 - approved identity, additive industrial refinement"
+    },
+    {
+      "asset": "polish2-agent-bay",
+      "file": "/assets/arcadia/polish2-agent-bay.glb",
+      "source": "assets/blender/polish2-agent-bay.blend",
+      "bytes": 1473684,
+      "meshes": 12,
+      "triangles": 37796,
+      "materials": [
+        "BayTechnicalFloor",
+        "AlphaFinishBayCyan",
+        "AlphaFinishBayWarm",
+        "BayCableGasket",
+        "BayGraphite",
+        "BayMachinedMetal",
+        "BaySatinShell",
+        "PolishBrushedMetal",
+        "PolishGraphite",
+        "PolishOpticCyan",
+        "PolishRubber",
+        "PolishSatinCeramic"
+      ],
+      "bounds": [
+        [
+          -6.800000190734863,
+          -0.07999999821186066,
+          -6.800000190734863
+        ],
+        [
+          6.800000190734863,
+          3.799999952316284,
+          6.800000190734863
+        ]
+      ],
+      "visualOnly": true,
+      "reference": "Corrective Pass 2 - approved identity, additive industrial refinement"
+    },
+    {
+      "asset": "polish2-agent",
+      "file": "/assets/arcadia/polish2-agent.glb",
+      "source": "assets/blender/polish2-agent.blend",
+      "bytes": 816384,
+      "meshes": 30,
+      "triangles": 31118,
+      "materials": [
+        "Joint",
+        "Shell",
+        "AgentGasket",
+        "AgentMachined",
+        "PresenceLED",
+        "PresenceLEDOptical",
+        "FaceGlass",
+        "Metal",
+        "AgentOpticalRim"
+      ],
+      "bounds": [
+        [
+          -0.10399999469518661,
+          -0.0034124357625842094,
+          -0.08255000412464142
+        ],
+        [
+          0.10400000214576721,
+          0.2799999937415123,
+          0.08300000429153442
+        ]
+      ],
+      "visualOnly": true,
+      "reference": "Corrective Pass 2 - approved identity, additive industrial refinement"
+    },
+    {
+      "asset": "polish2-git",
+      "file": "/assets/arcadia/polish2-git.glb",
+      "source": "assets/blender/polish2-git.blend",
+      "bytes": 923336,
+      "meshes": 33,
+      "triangles": 30596,
+      "materials": [
+        "SupportElastomer",
+        "SupportMachined",
+        "SupportCeramic",
+        "SupportOpticGlass",
+        "PresenceLED",
+        "PresenceLEDOptical",
+        "SupportFaceGlass"
+      ],
+      "bounds": [
+        [
+          -0.09319895561854008,
+          -0.001500006301206766,
+          -0.07519953697919846
+        ],
+        [
+          0.09319895929012946,
+          0.30000000447034836,
+          0.07769544422626495
+        ]
+      ],
+      "visualOnly": true,
+      "reference": "Corrective Pass 2 - approved identity, additive industrial refinement"
+    },
+    {
+      "asset": "decor-command",
+      "file": "/assets/arcadia/decor-command.glb",
+      "source": "assets/blender/decor-command.blend",
+      "bytes": 6794500,
+      "meshes": 25,
+      "triangles": 120864,
+      "materials": [
+        "DecorCanvas",
+        "ArchitecturalCoating",
+        "BotanicalLeaf",
+        "DecorRubber",
+        "DecorTeal",
+        "FaceGlass",
+        "FloorSurface",
+        "FurniturePolymer",
+        "Glass",
+        "Joint",
+        "LeafDark",
+        "Metal",
+        "OperatorDisplay_left",
+        "OperatorDisplay_right",
+        "PolishedMetal",
+        "PresenceLED",
+        "Shell",
+        "Soil",
+        "Upholstery",
+        "WarmLight",
+        "WindowGasket",
+        "HologramMap",
+        "CommandDisplay",
+        "StrategyDisplay",
+        "DecorAnodized"
+      ],
+      "bounds": [
+        [
+          -3.2070000171661377,
+          0,
+          -3.2070000171661377
+        ],
+        [
+          3.2070000171661377,
+          3.192000150680542,
+          3.2070000171661377
+        ]
+      ],
+      "scope": "visual-only room decoration; preserves original rooms and contracts"
+    },
+    {
+      "asset": "decor-lab",
+      "file": "/assets/arcadia/decor-lab.glb",
+      "source": "assets/blender/decor-lab.blend",
+      "bytes": 1189340,
+      "meshes": 23,
+      "triangles": 20776,
+      "materials": [
+        "PolishRubber",
+        "DecorSoil",
+        "DecorAnodized",
+        "DecorLeafDark",
+        "DecorLeafLight",
+        "DecorLivingLeaf",
+        "DecorPorcelain",
+        "DecorTeal",
+        "DecorTimber",
+        "Rubber",
+        "DecorInstrumentLED",
+        "DecorRubber",
+        "PolishBrushedMetal",
+        "PolishGraphite",
+        "PolishMachinedRim",
+        "PolishOpticCyan",
+        "DecorTaskLight",
+        "Accent",
+        "Ceramic",
+        "FunctionalGlass",
+        "Graphite",
+        "MachinedMetal",
+        "Polymer"
+      ],
+      "bounds": [
+        [
+          -2.5199999809265137,
+          0.000499999150633812,
+          -2.5199999809265137
+        ],
+        [
+          2.5199999809265137,
+          2.319999933242798,
+          2.5199999809265137
+        ]
+      ],
+      "scope": "visual-only room decoration; preserves original rooms and contracts"
+    },
+    {
+      "asset": "decor-workshop",
+      "file": "/assets/arcadia/decor-workshop.glb",
+      "source": "assets/blender/decor-workshop.blend",
+      "bytes": 1474780,
+      "meshes": 39,
+      "triangles": 38496,
+      "materials": [
+        "DecorSoil",
+        "DecorAnodized",
+        "DecorLeafDark",
+        "DecorLeafLight",
+        "DecorLivingLeaf",
+        "DecorMachined",
+        "DecorPorcelain",
+        "DecorRubber",
+        "DecorTeal",
+        "OperationalScannerGlass",
+        "FinalRoomBrushed",
+        "FinalRoomCeramic",
+        "FinalRoomCircuitBoard",
+        "FinalRoomCopper",
+        "FinalRoomGraphite",
+        "FinalRoomSatin",
+        "FinalRoomServiceWarm",
+        "FinalRoomTitanium",
+        "FinalRoomWorkSurface",
+        "OperationalAccentLED",
+        "OperationalScreenGlass"
+      ],
+      "bounds": [
+        [
+          -2.060999870300293,
+          0.3500000238418579,
+          -2.056999921798706
+        ],
+        [
+          2.162806272506714,
+          2.109999895095825,
+          0.4946209192276001
+        ]
+      ],
+      "scope": "visual-only room decoration; preserves original rooms and contracts"
+    },
+    {
+      "asset": "decor-academy",
+      "file": "/assets/arcadia/decor-academy.glb",
+      "source": "assets/blender/decor-academy.blend",
+      "bytes": 1210712,
+      "meshes": 16,
+      "triangles": 34662,
+      "materials": [
+        "DecorSoil",
+        "DecorAnodized",
+        "DecorLeafDark",
+        "DecorLeafLight",
+        "DecorLivingLeaf",
+        "DecorMachined",
+        "DecorPorcelain",
+        "DecorRubber",
+        "AcademyTacticalLED",
+        "FinalRoomBrushed",
+        "FinalRoomCeramic",
+        "FinalRoomGraphite",
+        "FinalRoomTitanium",
+        "FinalRoomWorkSurface",
+        "OperationalAccentLED",
+        "OperationalScreenGlass"
+      ],
+      "bounds": [
+        [
+          -2.299999952316284,
+          0.3499999940395355,
+          -2.240499973297119
+        ],
+        [
+          2.299999952316284,
+          2.388201951980591,
+          1.5299999713897705
+        ]
+      ],
+      "scope": "visual-only room decoration; preserves original rooms and contracts"
+    },
+    {
+      "asset": "decor-atelier",
+      "file": "/assets/arcadia/decor-atelier.glb",
+      "source": "assets/blender/decor-atelier.blend",
+      "bytes": 926212,
+      "meshes": 23,
+      "triangles": 18944,
+      "materials": [
+        "Rubber",
+        "DecorSoil",
+        "DecorAnodized",
+        "DecorCanvas",
+        "DecorClay",
+        "DecorCoral",
+        "DecorLeafDark",
+        "DecorLeafLight",
+        "DecorLivingLeaf",
+        "DecorMachined",
+        "DecorPorcelain",
+        "DecorTeal",
+        "DecorTimber",
+        "PolishAtelierTimber",
+        "PolishBrushedMetal",
+        "PolishSatinCeramic",
+        "PolishTaskWarm",
+        "Accent",
+        "AtelierWarmAccent",
+        "Ceramic",
+        "Graphite",
+        "MachinedMetal",
+        "Polymer"
+      ],
+      "bounds": [
+        [
+          -2.1451759338378906,
+          0.06000000238418579,
+          -2.055000066757202
+        ],
+        [
+          1.8849999904632568,
+          2.310499906539917,
+          0.75
+        ]
+      ],
+      "scope": "visual-only room decoration; preserves original rooms and contracts"
+    },
+    {
+      "asset": "decor-access",
+      "file": "/assets/arcadia/decor-access.glb",
+      "source": "assets/blender/decor-access.blend",
+      "bytes": 132728,
+      "meshes": 8,
+      "triangles": 3356,
+      "materials": [
+        "DecorInstrumentLED",
+        "DecorSoil",
+        "DecorAnodized",
+        "DecorLeafDark",
+        "DecorLeafLight",
+        "DecorLivingLeaf",
+        "DecorPorcelain",
+        "DecorTaskLight"
+      ],
+      "bounds": [
+        [
+          -0.574999988079071,
+          0.3479999899864197,
+          2.5999999046325684
+        ],
+        [
+          1.409999966621399,
+          0.959108829498291,
+          3.187791347503662
+        ]
+      ],
+      "scope": "visual-only immediate threshold, shared by five existing rooms"
+    },
+    {
+      "asset": "decor-v2-command",
+      "file": "/assets/arcadia/decor-v2-command.glb",
+      "source": "assets/blender/decor-v2-command.blend",
+      "bytes": 6794500,
+      "meshes": 25,
+      "triangles": 120864,
+      "materials": [
+        "DecorCanvas",
+        "ArchitecturalCoating",
+        "BotanicalLeaf",
+        "DecorRubber",
+        "DecorTeal",
+        "FaceGlass",
+        "FloorSurface",
+        "FurniturePolymer",
+        "Glass",
+        "Joint",
+        "LeafDark",
+        "Metal",
+        "OperatorDisplay_left",
+        "OperatorDisplay_right",
+        "PolishedMetal",
+        "PresenceLED",
+        "Shell",
+        "Soil",
+        "Upholstery",
+        "WarmLight",
+        "WindowGasket",
+        "HologramMap",
+        "CommandDisplay",
+        "StrategyDisplay",
+        "DecorAnodized"
+      ],
+      "bounds": [
+        [
+          -3.2070000171661377,
+          0,
+          -3.2070000171661377
+        ],
+        [
+          3.2070000171661377,
+          3.192000150680542,
+          3.2070000171661377
+        ]
+      ]
+    },
+    {
+      "asset": "decor-v2-lab",
+      "file": "/assets/arcadia/decor-v2-lab.glb",
+      "source": "assets/blender/decor-v2-lab.blend",
+      "bytes": 1604140,
+      "meshes": 22,
+      "triangles": 21704,
+      "materials": [
+        "PolishRubber",
+        "BotanicalLeaf",
+        "DecorAnodized",
+        "DecorPorcelain",
+        "DecorTeal",
+        "FurniturePolymer",
+        "LeafDark",
+        "Rubber",
+        "DecorTaskLight",
+        "DecorInstrumentLED",
+        "DecorRubber",
+        "PolishBrushedMetal",
+        "PolishGraphite",
+        "PolishMachinedRim",
+        "PolishOpticCyan",
+        "Soil",
+        "Accent",
+        "Ceramic",
+        "FunctionalGlass",
+        "Graphite",
+        "MachinedMetal",
+        "Polymer"
+      ],
+      "bounds": [
+        [
+          -2.5199999809265137,
+          0.000499999150633812,
+          -2.5199999809265137
+        ],
+        [
+          2.5199999809265137,
+          2.319999933242798,
+          2.5199999809265137
+        ]
+      ]
+    },
+    {
+      "asset": "decor-v2-workshop",
+      "file": "/assets/arcadia/decor-v2-workshop.glb",
+      "source": "assets/blender/decor-v2-workshop.blend",
+      "bytes": 1912348,
+      "meshes": 39,
+      "triangles": 39832,
+      "materials": [
+        "BotanicalLeaf",
+        "DecorAnodized",
+        "DecorMachined",
+        "DecorRubber",
+        "DecorTeal",
+        "FurniturePolymer",
+        "LeafDark",
+        "OperationalScannerGlass",
+        "FinalRoomBrushed",
+        "FinalRoomCeramic",
+        "FinalRoomCircuitBoard",
+        "FinalRoomCopper",
+        "FinalRoomGraphite",
+        "FinalRoomSatin",
+        "FinalRoomServiceWarm",
+        "FinalRoomTitanium",
+        "FinalRoomWorkSurface",
+        "OperationalAccentLED",
+        "OperationalScreenGlass",
+        "Soil",
+        "DecorPorcelain"
+      ],
+      "bounds": [
+        [
+          -2.060999870300293,
+          0.3499999940395355,
+          -2.056999921798706
+        ],
+        [
+          2.275125741958618,
+          2.109999895095825,
+          0.6379332542419434
+        ]
+      ]
+    },
+    {
+      "asset": "decor-v2-academy",
+      "file": "/assets/arcadia/decor-v2-academy.glb",
+      "source": "assets/blender/decor-v2-academy.blend",
+      "bytes": 1640616,
+      "meshes": 16,
+      "triangles": 35990,
+      "materials": [
+        "BotanicalLeaf",
+        "DecorAnodized",
+        "DecorMachined",
+        "DecorPorcelain",
+        "DecorRubber",
+        "FurniturePolymer",
+        "LeafDark",
+        "AcademyTacticalLED",
+        "FinalRoomBrushed",
+        "FinalRoomCeramic",
+        "FinalRoomGraphite",
+        "FinalRoomTitanium",
+        "FinalRoomWorkSurface",
+        "OperationalAccentLED",
+        "OperationalScreenGlass",
+        "Soil"
+      ],
+      "bounds": [
+        [
+          -2.306171417236328,
+          0.3499999940395355,
+          -2.240499973297119
+        ],
+        [
+          2.299999952316284,
+          2.388201951980591,
+          1.5299999713897705
+        ]
+      ]
+    },
+    {
+      "asset": "decor-v2-atelier",
+      "file": "/assets/arcadia/decor-v2-atelier.glb",
+      "source": "assets/blender/decor-v2-atelier.blend",
+      "bytes": 1235788,
+      "meshes": 22,
+      "triangles": 16348,
+      "materials": [
+        "DecorClay",
+        "Rubber",
+        "BotanicalLeaf",
+        "DecorAnodized",
+        "DecorCanvas",
+        "DecorCoral",
+        "DecorMachined",
+        "DecorTeal",
+        "DecorTimber",
+        "FurniturePolymer",
+        "LeafDark",
+        "PolishAtelierTimber",
+        "PolishBrushedMetal",
+        "PolishSatinCeramic",
+        "PolishTaskWarm",
+        "Soil",
+        "Accent",
+        "AtelierWarmAccent",
+        "Ceramic",
+        "Graphite",
+        "MachinedMetal",
+        "Polymer"
+      ],
+      "bounds": [
+        [
+          -2.2298879623413086,
+          0.06000000238418579,
+          -2.055000066757202
+        ],
+        [
+          1.8849999904632568,
+          2.310499906539917,
+          0.75
+        ]
+      ]
+    },
+    {
+      "asset": "decor-v2-access",
+      "file": "/assets/arcadia/decor-v2-access.glb",
+      "source": "assets/blender/decor-v2-access.blend",
+      "bytes": 527760,
+      "meshes": 7,
+      "triangles": 3940,
+      "materials": [
+        "DecorInstrumentLED",
+        "BotanicalLeaf",
+        "DecorAnodized",
+        "DecorTaskLight",
+        "FurniturePolymer",
+        "LeafDark",
+        "Soil"
+      ],
+      "bounds": [
+        [
+          -0.574999988079071,
+          0.3479999899864197,
+          2.5999999046325684
+        ],
+        [
+          1.409999966621399,
+          1.1054219007492065,
+          3.2646055221557617
+        ]
+      ]
+    },
+    {
+      "asset": "decor-agent",
+      "file": "/assets/arcadia/decor-agent.glb",
+      "source": "assets/blender/decor-agent.blend",
+      "bytes": 849948,
+      "meshes": 30,
+      "triangles": 32510,
+      "materials": [
+        "Joint",
+        "Shell",
+        "AgentGasket",
+        "AgentMachined",
+        "PresenceLED",
+        "RecessedShellSeam",
+        "PresenceLEDOptical",
+        "FaceGlass",
+        "AgentOpticalRim"
+      ],
+      "bounds": [
+        [
+          -0.10399999469518661,
+          -0.0034124357625842094,
+          -0.08255000412464142
+        ],
+        [
+          0.10400000214576721,
+          0.2799999937415123,
+          0.08300000429153442
+        ]
+      ],
+      "seamErrorMetres": 0.0010025645431620198,
+      "animations": [
+        "AgentRoot"
+      ]
+    },
+    {
+      "asset": "decor-git",
+      "file": "/assets/arcadia/decor-git.glb",
+      "source": "assets/blender/decor-git.blend",
+      "bytes": 963996,
+      "meshes": 34,
+      "triangles": 31990,
+      "materials": [
+        "SupportElastomer",
+        "SupportMachined",
+        "SupportCeramic",
+        "SupportOpticGlass",
+        "GitHubOfficialMark",
+        "PresenceLED",
+        "RecessedShellSeam",
+        "PresenceLEDOptical",
+        "SupportFaceGlass"
+      ],
+      "bounds": [
+        [
+          -0.09319895561854008,
+          -0.001500006301206766,
+          -0.07454990595579147
+        ],
+        [
+          0.09319895929012946,
+          0.30000000447034836,
+          0.07769544422626495
+        ]
+      ],
+      "seamErrorMetres": 0.001106402445070629,
+      "animations": []
+    },
+    {
+      "asset": "decor-maintenance",
+      "file": "/assets/arcadia/decor-maintenance.glb",
+      "source": "assets/blender/decor-maintenance.blend",
+      "bytes": 1268848,
+      "meshes": 42,
+      "triangles": 40168,
+      "materials": [
+        "SupportElastomer",
+        "SupportMachined",
+        "SupportCeramic",
+        "SupportOpticGlass",
+        "PresenceLED",
+        "SupportServiceAmber",
+        "RecessedShellSeam",
+        "PresenceLEDOptical",
+        "SupportFaceGlass"
+      ],
+      "bounds": [
+        [
+          -0.09599998965859413,
+          -0.001500006435565894,
+          -0.10955250276484527
+        ],
+        [
+          0.09599999524652958,
+          0.3369999825954437,
+          0.07845263107322188
+        ]
+      ],
+      "seamErrorMetres": 0.0010256602697037848,
+      "animations": []
+    },
+    {
+      "asset": "decor-drone",
+      "file": "/assets/arcadia/decor-drone.glb",
+      "source": "assets/blender/decor-drone.blend",
+      "bytes": 566300,
+      "meshes": 26,
+      "triangles": 20752,
+      "materials": [
+        "SupportElastomer",
+        "SupportMachined",
+        "PresenceLED",
+        "SupportCeramic",
+        "RecessedShellSeam",
+        "PresenceLEDOptical",
+        "SupportFaceGlass"
+      ],
+      "bounds": [
+        [
+          -0.16900000721216202,
+          0.007000000216066837,
+          -0.07354991137981415
+        ],
+        [
+          0.16900000721216202,
+          0.2204641094431281,
+          0.0776258334517479
+        ]
+      ],
+      "seamErrorMetres": 0.001007807516453834,
+      "animations": []
+    },
+    {
+      "asset": "decor-almofadas",
+      "file": "/assets/arcadia/decor-almofadas.glb",
+      "source": "assets/blender/decor-almofadas.blend",
+      "bytes": 681688,
+      "meshes": 30,
+      "triangles": 26448,
+      "materials": [
+        "SupportCeramic",
+        "SupportElastomer",
+        "PresenceLED",
+        "SupportMachined",
+        "RecessedShellSeam",
+        "PresenceLEDOptical",
+        "SupportFaceGlass"
+      ],
+      "bounds": [
+        [
+          -0.12800000049173832,
+          0,
+          -0.06741840951144695
+        ],
+        [
+          0.08312583714723587,
+          0.28172652423381805,
+          0.0709999892860651
+        ]
+      ],
+      "seamErrorMetres": 0.0010132637373613494,
+      "animations": []
+    },
+    {
+      "asset": "identity-git",
+      "file": "/assets/arcadia/identity-git.glb",
+      "source": "assets/blender/identity-git.blend",
+      "bytes": 1070152,
+      "meshes": 40,
+      "triangles": 36126,
+      "materials": [
+        "SupportElastomer",
+        "SupportMachined",
+        "SupportCeramic",
+        "GitHubOfficialMark",
+        "PresenceLED",
+        "RecessedShellSeam",
+        "PresenceLEDOptical",
+        "SupportFaceGlass"
+      ],
+      "bounds": [
+        [
+          -0.09319895561854008,
+          -0.001500006301206766,
+          -0.07454990595579147
+        ],
+        [
+          0.09319895929012946,
+          0.30000000447034836,
+          0.07769544422626495
+        ]
+      ],
+      "seamErrorMetres": 0.001106402445070629,
+      "animations": []
+    },
+    {
+      "asset": "identity-maintenance",
+      "file": "/assets/arcadia/identity-maintenance.glb",
+      "source": "assets/blender/identity-maintenance.blend",
+      "bytes": 1382248,
+      "meshes": 49,
+      "triangles": 44941,
+      "materials": [
+        "SupportElastomer",
+        "SupportMachined",
+        "SupportCeramic",
+        "SupportOpticGlass",
+        "PresenceLED",
+        "SupportServiceAmber",
+        "ServiceInsigniaInk",
+        "RecessedShellSeam",
+        "PresenceLEDOptical",
+        "SupportFaceGlass"
+      ],
+      "bounds": [
+        [
+          -0.09599998965859413,
+          -0.001500006435565894,
+          -0.10955250276484527
+        ],
+        [
+          0.09599999524652958,
+          0.3369999825954437,
+          0.07837129384279251
+        ]
+      ],
+      "seamErrorMetres": 0.0010256602697037848,
+      "animations": []
+    },
+    {
+      "asset": "identity-user-git",
+      "file": "/assets/arcadia/identity-user-git.glb",
+      "source": "assets/blender/identity-user-git.blend",
+      "bytes": 915632,
+      "meshes": 40,
+      "triangles": 32158,
+      "materials": [
+        "SupportElastomer",
+        "SupportMachined",
+        "SupportCeramic",
+        "GitHubOfficialMark",
+        "PresenceLED",
+        "RecessedShellSeam",
+        "PresenceLEDOptical",
+        "SupportFaceGlass"
+      ],
+      "bounds": [
+        [
+          -0.09319895561854008,
+          -0.001500006301206766,
+          -0.07454990595579147
+        ],
+        [
+          0.09319895929012946,
+          0.30000000447034836,
+          0.07769544422626495
+        ]
+      ],
+      "seamErrorMetres": 0.001106402445070629,
+      "animations": []
+    },
+    {
+      "asset": "identity-v4-maintenance",
+      "file": "/assets/arcadia/identity-v4-maintenance.glb",
+      "source": "assets/blender/identity-v4-maintenance.blend",
+      "bytes": 1234732,
+      "meshes": 49,
+      "triangles": 41288,
+      "materials": [
+        "SupportElastomer",
+        "SupportMachined",
+        "SupportCeramic",
+        "SupportOpticGlass",
+        "PresenceLED",
+        "SupportServiceAmber",
+        "ServiceInsigniaInk",
+        "RecessedShellSeam",
+        "PresenceLEDOptical",
+        "SupportFaceGlass"
+      ],
+      "bounds": [
+        [
+          -0.09599998965859413,
+          -0.001500006435565894,
+          -0.10955250276484527
+        ],
+        [
+          0.09599999524652958,
+          0.3369999825954437,
+          0.07837129384279251
+        ]
+      ],
+      "seamErrorMetres": 0.0010256602697037848,
+      "animations": []
+    },
+    {
+      "asset": "identity-user-v2-git",
+      "file": "/assets/arcadia/identity-user-v2-git.glb",
+      "source": "assets/blender/identity-user-v2-git.blend",
+      "bytes": 942548,
+      "meshes": 40,
+      "triangles": 33308,
+      "materials": [
+        "SupportElastomer",
+        "SupportMachined",
+        "SupportCeramic",
+        "GitHubOfficialMark",
+        "PresenceLED",
+        "RecessedShellSeam",
+        "PresenceLEDOptical",
+        "SupportFaceGlass"
+      ],
+      "bounds": [
+        [
+          -0.09319895561854008,
+          -0.001500006301206766,
+          -0.07454990595579147
+        ],
+        [
+          0.09319895929012946,
+          0.30000000447034836,
+          0.07769544422626495
+        ]
+      ],
+      "seamErrorMetres": 0.001106402445070629,
+      "animations": []
+    },
+    {
+      "asset": "completion-v1-atelier",
+      "source": "assets/blender/completion-v1-atelier.blend",
+      "file": "/assets/arcadia/completion-v1-atelier.glb",
+      "reference": "04_NAVE_PRODUCTION/05_art_atelier.png",
+      "sha256": "dcecc0fe9999ba4cca6ad104ae7eae0ac99279d1e0dc75f4be9658b6da421b59",
+      "bytes": 985504,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v2-atelier",
+      "source": "assets/blender/completion-v2-atelier.blend",
+      "file": "/assets/arcadia/completion-v2-atelier.glb",
+      "reference": "04_NAVE_PRODUCTION/05_art_atelier.png",
+      "sha256": "4c4d6095a24ca1d37362881dee0446e20d3fe054acad9830dc2c6d892832d08f",
+      "bytes": 1077120,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v3-atelier",
+      "source": "assets/blender/completion-v3-atelier.blend",
+      "file": "/assets/arcadia/completion-v3-atelier.glb",
+      "reference": "04_NAVE_PRODUCTION/05_art_atelier.png",
+      "sha256": "cb88fa0887453ccf082edbfb933d5c0527000fd1aa126ddee5e263cf8c8a913a",
+      "bytes": 1056028,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v1-lab",
+      "source": "assets/blender/completion-v1-lab.blend",
+      "file": "/assets/arcadia/completion-v1-lab.glb",
+      "reference": "04_NAVE_PRODUCTION/02_laboratory.png",
+      "sha256": "6e18d76c26f48f5b39ff0a09820ed430ed653b0d0219d54def88f2259ed0b8f1",
+      "bytes": 740392,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v2-lab",
+      "source": "assets/blender/completion-v2-lab.blend",
+      "file": "/assets/arcadia/completion-v2-lab.glb",
+      "reference": "04_NAVE_PRODUCTION/02_laboratory.png",
+      "sha256": "8889ab65b99caf8d275f08701d0b1af57669ffffdbfe649c26cfb3b30afe4f36",
+      "bytes": 864440,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v1-academy",
+      "source": "assets/blender/completion-v1-academy.blend",
+      "file": "/assets/arcadia/completion-v1-academy.glb",
+      "reference": "04_NAVE_PRODUCTION/04_academy.png",
+      "sha256": "0808d192da9cc8f20999a66b74fcb09bbc340ea43657820d21122d3a90ea6e4b",
+      "bytes": 750336,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v2-academy",
+      "source": "assets/blender/completion-v2-academy.blend",
+      "file": "/assets/arcadia/completion-v2-academy.glb",
+      "reference": "04_NAVE_PRODUCTION/04_academy.png",
+      "sha256": "77c0ca7533fca8234fa71a38efa3e6c65fd673e9b7f389357c3e20421a72fa8f",
+      "bytes": 800464,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v1-workshop",
+      "source": "assets/blender/completion-v1-workshop.blend",
+      "file": "/assets/arcadia/completion-v1-workshop.glb",
+      "reference": "04_NAVE_PRODUCTION/03_workshop.png",
+      "sha256": "19278c0ce88ba1b5dc0c084093316c9351c1a22cf9984a378f840d0fdb93b5de",
+      "bytes": 739008,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v4-atelier",
+      "source": "assets/blender/completion-v4-atelier.blend",
+      "file": "/assets/arcadia/completion-v4-atelier.glb",
+      "reference": "04_NAVE_PRODUCTION/05_art_atelier.png",
+      "sha256": "d772d260ed39ee0f3a9ddebe84a6c2cabf87c7afd81899be1d5b68803716f80f",
+      "bytes": 1173004,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v3-lab",
+      "source": "assets/blender/completion-v3-lab.blend",
+      "file": "/assets/arcadia/completion-v3-lab.glb",
+      "reference": "04_NAVE_PRODUCTION/02_laboratory.png",
+      "sha256": "5b7f0bca00914cbb04d0e46b41716fc809a96ba4be12da22c8b38e78bf8f1104",
+      "bytes": 980404,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v3-academy",
+      "source": "assets/blender/completion-v3-academy.blend",
+      "file": "/assets/arcadia/completion-v3-academy.glb",
+      "reference": "04_NAVE_PRODUCTION/04_academy.png",
+      "sha256": "dc1f6083c141e97874b569e0bc09f529fb209b35781922432bc223a85712f5b2",
+      "bytes": 916428,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v2-workshop",
+      "source": "assets/blender/completion-v2-workshop.blend",
+      "file": "/assets/arcadia/completion-v2-workshop.glb",
+      "reference": "04_NAVE_PRODUCTION/03_workshop.png",
+      "sha256": "6054db992bae17832eb041d904992011a7f9d971e0a4e23a737610f2ce2c97a0",
+      "bytes": 854968,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v1-command",
+      "source": "assets/blender/completion-v1-command.blend",
+      "file": "/assets/arcadia/completion-v1-command.glb",
+      "reference": "04_NAVE_PRODUCTION/01_command_room.png",
+      "sha256": "573500adb360510d6c7246e2eca68e2ac1f1ae93458cff68d8645b33e6c445ef",
+      "bytes": 6702188,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v1-access",
+      "source": "assets/blender/completion-v1-access.blend",
+      "file": "/assets/arcadia/completion-v1-access.glb",
+      "reference": "04_NAVE_PRODUCTION/06_central_plaza_dome.png",
+      "sha256": "602ca14bb6cf5c98a778c862e1e1b769edb139a6a525081d5533c2171c783e6a",
+      "bytes": 613136,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v1-plaza",
+      "source": "assets/blender/completion-v1-plaza.blend",
+      "file": "/assets/arcadia/completion-v1-plaza.glb",
+      "reference": "04_NAVE_PRODUCTION/06_central_plaza_dome.png",
+      "sha256": "09a7c56e37f8565d9c78a22f4fd2c9817fd9ffe77363dd9fecb05d7a17d6735a",
+      "bytes": 110796,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v1-git-chassis",
+      "source": "assets/blender/completion-v1-git-chassis.blend",
+      "file": "/assets/arcadia/completion-v1-git-chassis.glb",
+      "reference": "review/frontend-completion-2026-10-06/references/approved_support_bots.png",
+      "sha256": "58d6d99a83f5d494ea2ea20f5e7ba72d8cd4436cbaf66104c2e970b6f23ba405",
+      "bytes": 769320,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v1-maintenance-chassis",
+      "source": "assets/blender/completion-v1-maintenance-chassis.blend",
+      "file": "/assets/arcadia/completion-v1-maintenance-chassis.glb",
+      "reference": "review/frontend-completion-2026-10-06/references/approved_support_bots.png",
+      "sha256": "cdf870cc43becd97b0c3111e571483f6ddecff8ba295368130657144ee6768f4",
+      "bytes": 1137072,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v4-lab",
+      "source": "assets/blender/completion-v4-lab.blend",
+      "file": "/assets/arcadia/completion-v4-lab.glb",
+      "reference": "04_NAVE_PRODUCTION/02_laboratory.png",
+      "sha256": "02795263077dfa4eba154c31a68edc8cecb13ed53233e5553528817e6afd38b3",
+      "bytes": 968900,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v5-atelier",
+      "source": "assets/blender/completion-v5-atelier.blend",
+      "file": "/assets/arcadia/completion-v5-atelier.glb",
+      "reference": "04_NAVE_PRODUCTION/05_art_atelier.png",
+      "sha256": "011a055967bf06922ada6c090de730f332095baee4c37f433f15d6b0635657e7",
+      "bytes": 1163948,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v2-command",
+      "source": "assets/blender/completion-v2-command.blend",
+      "file": "/assets/arcadia/completion-v2-command.glb",
+      "reference": "04_NAVE_PRODUCTION/01_command_room.png",
+      "sha256": "d7659df51436373c24c7c709ce2c5777747df6ad1927727ee112ffe50bcd8afe",
+      "bytes": 6702200,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v3-command",
+      "source": "assets/blender/completion-v3-command.blend",
+      "file": "/assets/arcadia/completion-v3-command.glb",
+      "reference": "04_NAVE_PRODUCTION/01_command_room.png",
+      "sha256": "e24fbc58a37025225fb0d8af80671e5468a80bc44ca9d653883fee7319a74c7e",
+      "bytes": 6703084,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v6-atelier",
+      "source": "assets/blender/completion-v6-atelier.blend",
+      "file": "/assets/arcadia/completion-v6-atelier.glb",
+      "reference": "04_NAVE_PRODUCTION/05_art_atelier.png",
+      "sha256": "ac872cabd7ae6a0163bf2fe7873f4f9b94e268dffd2f9ed001b6d2bcf64391cf",
+      "bytes": 2056256,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v7-atelier",
+      "source": "assets/blender/completion-v7-atelier.blend",
+      "file": "/assets/arcadia/completion-v7-atelier.glb",
+      "reference": "04_NAVE_PRODUCTION/05_art_atelier.png",
+      "sha256": "bcdb22e6c19a566d2122dc4fdf8695bf95f758aaea4c2ae563363b6b81320c01",
+      "bytes": 2056256,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v1-envelope",
+      "source": "assets/blender/completion-v1-envelope.blend",
+      "file": "/assets/arcadia/completion-v1-envelope.glb",
+      "reference": "04_NAVE_PRODUCTION/06_central_plaza_dome.png",
+      "sha256": "9b8a319133346a60d0492fe19813ba254048b480af09357e60e7687a6098a0cc",
+      "bytes": 2864416,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v8-atelier",
+      "source": "assets/blender/completion-v8-atelier.blend",
+      "file": "/assets/arcadia/completion-v8-atelier.glb",
+      "reference": "04_NAVE_PRODUCTION/05_art_atelier.png",
+      "sha256": "464d80b09abfeafbdf7c18a4231721c124fe62e49182691a157b8106f4f70e05",
+      "bytes": 2672440,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v5-lab",
+      "source": "assets/blender/completion-v5-lab.blend",
+      "file": "/assets/arcadia/completion-v5-lab.glb",
+      "reference": "04_NAVE_PRODUCTION/02_laboratory.png",
+      "sha256": "74ab1f65ab371d53fed277b12dfc0e3be2b993aead968140504d421315f03394",
+      "bytes": 1810608,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v4-academy",
+      "source": "assets/blender/completion-v4-academy.blend",
+      "file": "/assets/arcadia/completion-v4-academy.glb",
+      "reference": "04_NAVE_PRODUCTION/04_academy.png",
+      "sha256": "638bedcadbf04f4840dd4ad1b624a78917956d45089cb79cc4fabababed0ce4b",
+      "bytes": 1276080,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v3-workshop",
+      "source": "assets/blender/completion-v3-workshop.blend",
+      "file": "/assets/arcadia/completion-v3-workshop.glb",
+      "reference": "04_NAVE_PRODUCTION/03_workshop.png",
+      "sha256": "be521296c1d72e12dfda0d02111942b289994dd1baef1bd051b2c029cffeefaf",
+      "bytes": 1408792,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v9-atelier",
+      "source": "assets/blender/completion-v9-atelier.blend",
+      "file": "/assets/arcadia/completion-v9-atelier.glb",
+      "reference": "04_NAVE_PRODUCTION/05_art_atelier.png",
+      "sha256": "c068c624303a9064e35d67e168f6e9d87e772e563ca996226b6288ec60eff22e",
+      "bytes": 2814884,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v6-lab",
+      "source": "assets/blender/completion-v6-lab.blend",
+      "file": "/assets/arcadia/completion-v6-lab.glb",
+      "reference": "04_NAVE_PRODUCTION/02_laboratory.png",
+      "sha256": "8ed1bf28aabf92bc67acb9939ddc7887f8cbd2678ef59d9e7df3515b75f01b5d",
+      "bytes": 1811908,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v5-academy",
+      "source": "assets/blender/completion-v5-academy.blend",
+      "file": "/assets/arcadia/completion-v5-academy.glb",
+      "reference": "04_NAVE_PRODUCTION/04_academy.png",
+      "sha256": "d579cabe28cb26fc06b4c62eb99c374ec0c443d665d38de0d10ad8f5a7f38153",
+      "bytes": 1277356,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v4-workshop",
+      "source": "assets/blender/completion-v4-workshop.blend",
+      "file": "/assets/arcadia/completion-v4-workshop.glb",
+      "reference": "04_NAVE_PRODUCTION/03_workshop.png",
+      "sha256": "e89ea488ca0c038b9db20e08b041b885244d52c9031b8ae80fda0e644eaf0081",
+      "bytes": 1408792,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v10-atelier",
+      "source": "assets/blender/completion-v10-atelier.blend",
+      "file": "/assets/arcadia/completion-v10-atelier.glb",
+      "reference": "04_NAVE_PRODUCTION/05_art_atelier.png",
+      "sha256": "173c84799f4bd44de89a93043bf8522849b7284a17e25ff8582dfb3ac3d32754",
+      "bytes": 2530140,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v7-lab",
+      "source": "assets/blender/completion-v7-lab.blend",
+      "file": "/assets/arcadia/completion-v7-lab.glb",
+      "reference": "04_NAVE_PRODUCTION/02_laboratory.png",
+      "sha256": "9fa652ffa6e5b26b6413a73c270ac1f15aebe012bba8fa4bb147e924919e5d31",
+      "bytes": 2470704,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v6-academy",
+      "source": "assets/blender/completion-v6-academy.blend",
+      "file": "/assets/arcadia/completion-v6-academy.glb",
+      "reference": "04_NAVE_PRODUCTION/04_academy.png",
+      "sha256": "f8a9c4ab6d2febed5d5e08b29a58b0eb512b0f1c9b57c0cfba9b421f04909388",
+      "bytes": 1394872,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v5-workshop",
+      "source": "assets/blender/completion-v5-workshop.blend",
+      "file": "/assets/arcadia/completion-v5-workshop.glb",
+      "reference": "04_NAVE_PRODUCTION/03_workshop.png",
+      "sha256": "d84dc93f189054bc9cbee97a1ba1a2bb81c266f292081b46f3e3d4065ae3fd48",
+      "bytes": 1625884,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v11-atelier",
+      "source": "assets/blender/completion-v11-atelier.blend",
+      "file": "/assets/arcadia/completion-v11-atelier.glb",
+      "reference": "04_NAVE_PRODUCTION/05_art_atelier.png",
+      "sha256": "59d4edd2e37b1fa3014419ebacc55cce87de89dca75e8322789f02c737db2772",
+      "bytes": 2522700,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v8-lab",
+      "source": "assets/blender/completion-v8-lab.blend",
+      "file": "/assets/arcadia/completion-v8-lab.glb",
+      "reference": "04_NAVE_PRODUCTION/02_laboratory.png",
+      "sha256": "07df22ffa086b91c4ae3bcf0d7e3c7c37adedc8fd1fb9dd4a1923c1d91a4f981",
+      "bytes": 2463696,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v7-academy",
+      "source": "assets/blender/completion-v7-academy.blend",
+      "file": "/assets/arcadia/completion-v7-academy.glb",
+      "reference": "04_NAVE_PRODUCTION/04_academy.png",
+      "sha256": "20b5b109571e97fc2dac532dc5eb0f58ddad709a86d1ecca814c85cfc503f7c4",
+      "bytes": 1402176,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "completion-v6-workshop",
+      "source": "assets/blender/completion-v6-workshop.blend",
+      "file": "/assets/arcadia/completion-v6-workshop.glb",
+      "reference": "04_NAVE_PRODUCTION/03_workshop.png",
+      "sha256": "0408e49e42a0ab4751102011fc2f6da0f966fbb928cd5bf254f840309a789d69",
+      "bytes": 1632756,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "character-life-v1-drone",
+      "source": "assets/blender/character-life-v1-drone.blend",
+      "file": "/assets/arcadia/character-life-v1-drone.glb",
+      "reference": "Approved auxiliary bot board; decor-drone preserved",
+      "sha256": "995dc0038ef7412c03d4884e6ae69a10aae617f1b3f02e524ebbbd786094aeb3",
+      "bytes": 565608,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "character-life-walls-v1-studio",
+      "source": "assets/blender/character-life-walls-v1-studio.blend",
+      "file": "/assets/arcadia/character-life-walls-v1-studio.glb",
+      "reference": "04_NAVE_PRODUCTION/05_art_atelier.png",
+      "sha256": "4b17028946b52519e31368b8bdab150f959afa63f8175e740bd2535d39de1863",
+      "bytes": 3110992,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "character-life-walls-v2-studio",
+      "source": "assets/blender/character-life-walls-v2-studio.blend",
+      "file": "/assets/arcadia/character-life-walls-v2-studio.glb",
+      "reference": "04_NAVE_PRODUCTION/05_art_atelier.png",
+      "sha256": "58c9855d14634ba838a068a6ca799ceb9fee013b3ad7cb25c381daa42badf66b",
+      "bytes": 3188756,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "character-life-walls-v1-lab",
+      "source": "assets/blender/character-life-walls-v1-lab.blend",
+      "file": "/assets/arcadia/character-life-walls-v1-lab.glb",
+      "reference": "04_NAVE_PRODUCTION/02_laboratory.png",
+      "sha256": "93f311e7da06a32011a352f8f1fae4a0c421c1e76daadc30e5b5616b1d6867a6",
+      "bytes": 2981100,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "character-life-walls-v1-academy",
+      "source": "assets/blender/character-life-walls-v1-academy.blend",
+      "file": "/assets/arcadia/character-life-walls-v1-academy.glb",
+      "reference": "04_NAVE_PRODUCTION/04_academy.png",
+      "sha256": "fabaed5d505cd660e74b56c97f65033ebdb3d87dba31eae4eb4353c62cd47aca",
+      "bytes": 2981108,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "character-life-walls-v1-workshop",
+      "source": "assets/blender/character-life-walls-v1-workshop.blend",
+      "file": "/assets/arcadia/character-life-walls-v1-workshop.glb",
+      "reference": "04_NAVE_PRODUCTION/03_workshop.png",
+      "sha256": "6b86e0295f965f69b6b1d35c058348dae3b2fc9749a2604943c4d7a62ca84d29",
+      "bytes": 2981092,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "character-life-interior-v1-lab",
+      "source": "assets/blender/character-life-interior-v1-lab.blend",
+      "file": "/assets/arcadia/character-life-interior-v1-lab.glb",
+      "reference": "04_NAVE_PRODUCTION/02_laboratory.png",
+      "sha256": "c6988ecb75d63ba03faa98eb66a467ca2d05ab578e6e29f010f8dd7da554f9c0",
+      "bytes": 2452124,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "character-life-interior-v1-academy",
+      "source": "assets/blender/character-life-interior-v1-academy.blend",
+      "file": "/assets/arcadia/character-life-interior-v1-academy.glb",
+      "reference": "04_NAVE_PRODUCTION/04_academy.png",
+      "sha256": "12a5961d79eef4a27c3b64c06ec9b27b45341bac06ad487a1130eb587d151a2d",
+      "bytes": 1390608,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "character-life-interior-v1-workshop",
+      "source": "assets/blender/character-life-interior-v1-workshop.blend",
+      "file": "/assets/arcadia/character-life-interior-v1-workshop.glb",
+      "reference": "04_NAVE_PRODUCTION/03_workshop.png",
+      "sha256": "65876061f49e9c4ac2fa1ca74e163e2bd2e8d50ef8e071d0ff543ac15d4d7ef1",
+      "bytes": 1621184,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "character-life-v1-almofadas",
+      "source": "assets/blender/character-life-v1-almofadas.blend",
+      "file": "/assets/arcadia/character-life-v1-almofadas.glb",
+      "reference": "Approved support board — canonical Almofadas unchanged",
+      "sha256": "43d658a40856a3a2f91552eb9fe18dc2921e8bbd3d60b18e1fcd0b95fd61147b",
+      "bytes": 678128,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    },
+    {
+      "asset": "character-life-v1-lab",
+      "source": "assets/blender/character-life-v1-lab.blend",
+      "file": "/assets/arcadia/character-life-v1-lab.glb",
+      "reference": "04_NAVE_PRODUCTION/02_lab.png",
+      "sha256": "aff515e2e356f9cd237506962d49d0de1d488b68c9cf03cd5a84cebc4c50d462",
+      "bytes": 2541208,
+      "visualStatus": "WAITING_FOR_GABRIEL_REVIEW",
+      "visualOnly": true
+    }
+  ],
+  "alphaPass": {
+    "date": "2026-10-04",
+    "scope": "Presentation-only Alpha habitat, no new Rooms/routes",
+    "originalFinalArt": "Preserved",
+    "domeRadius": 18.1
+  },
+  "alphaFinish": {
+    "date": "2026-10-04",
+    "scope": "Visual integration only; existing Rooms and Agents",
+    "protected": "Original and previous alpha assets retained"
+  }
+}

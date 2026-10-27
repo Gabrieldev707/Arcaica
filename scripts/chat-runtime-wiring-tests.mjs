@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
+test('production chat dispatches the bounded permissioned turn, not the legacy text-only generator',async()=>{const s=await readFile('src-tauri/src/ipc/chat.rs','utf8'),service=await readFile('src-tauri/src/services/model_turn_runtime.rs','utf8');assert.match(s,/agent_turn::drive/);assert.match(service,/build_for_model/);assert.match(s,/ModelTurnService::begin/);assert.doesNotMatch(s,/ModelRouter::stream_prepared/);assert.match(s,/get_agent_turn/)});

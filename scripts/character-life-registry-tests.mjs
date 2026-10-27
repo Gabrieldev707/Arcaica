@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {stat} from 'node:fs/promises';import {loadLifeModules} from './character-life-test-loader.mjs';
+let r;try{await stat('src/world/characterLife/lifeRegistry.ts');({lifeRegistry:r}=await loadLifeModules(['src/world/characterLife/lifeRegistry.ts']));}catch(e){if(e.code!=='ENOENT')throw e;}
+test('life registry exists',()=>assert.ok(r,'Life registry missing'));
+test('one owner, retained remount time, separate Canvas, retirement', {skip:!r},()=>{
+ const canvas={},otherCanvas={},owner=Symbol('world'),other=Symbol('preview');const first=r.claimLife(canvas,'agent-existing',7,owner);first.life.time=4;first.routeTime=3;assert.throws(()=>r.claimLife(canvas,'agent-existing',7,other));r.releaseLife(canvas,'agent-existing',other);assert.throws(()=>r.claimLife(canvas,'agent-existing',7,other));r.releaseLife(canvas,'agent-existing',owner);const again=r.claimLife(canvas,'agent-existing',7,other);assert.equal(again.life,first.life);assert.equal(again.life.time,4);assert.equal(again.routeTime,3);assert.equal(r.claimLife(otherCanvas,'agent-existing',7,owner).life.time,0);r.releaseLife(canvas,'agent-existing',other);r.pruneLife(canvas,new Set());assert.equal(r.claimLife(canvas,'agent-existing',7,owner).life.time,0);
+});

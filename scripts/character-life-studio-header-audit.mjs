@@ -1,0 +1,1 @@
+import {loadGLB,furnitureBounds} from './frontend-completion-geometry.mjs';const scene=await loadGLB('public/assets/arcadia/completion-v11-atelier.glb');console.log(JSON.stringify(furnitureBounds(scene).filter(p=>p.box.min.y>2.65&&p.box.max.x-p.box.min.x>2).map(p=>({name:p.name,island:p.island,min:p.box.min.toArray(),max:p.box.max.toArray()})),null,2));

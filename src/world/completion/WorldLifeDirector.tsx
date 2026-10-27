@@ -1,0 +1,20 @@
+import {useRef,useEffect,useMemo,Suspense} from 'react';import {useFrame,useThree} from '@react-three/fiber';import {Vector3,Object3D} from 'three';
+import {useArcadia} from '../../core/store';import {useQuietMotion} from '../HabitatLife';
+import {createWorldLifeState,stepWorldLife,defaultAmbientMask} from './worldLifePresentation';import type {VisualObstacle} from './worldLifePresentation';
+import {ambientPopulation} from './ambientPopulation';import {createAmbientLife,stepAmbientActor} from '../characterLife/ambientLife';import type {Family} from '../characterLife/types';
+import {AmbientActorInstances} from './AmbientActorInstances';import {AmbientMeteor} from './AmbientMeteor';import {installCompletionQA,publishIllustrativeFrame} from './qaBridge';
+const makeLives=(seed:number)=>new Map(ambientPopulation.map((a,i)=>[a.key,createAmbientLife((seed+1)^((i+1)*7919))]));
+const family=(kind:string):Family=>kind==='GIT_CHASSIS'?'GIT':kind==='MAINTENANCE_CHASSIS'?'MAINTENANCE':kind as Family;
+/** Stable Canvas presentation owner. Reads projected bodies, never drives them. */
+export function WorldLifeDirector({active}:{active:boolean}){
+ const lives=useMemo(()=>({current:makeLives(10403)}),[]),excluded=useRef(new Set<string>());
+ const {command}=useArcadia(),quiet=useQuietMotion(),scene=useThree(s=>s.scene),state=useRef(createWorldLifeState(10403)),mask=useRef({...defaultAmbientMask}),frame=useRef(state.current.frame),poses=useRef(state.current.frame.actors),nodes=useRef<Object3D[]>([]),obstacles=useRef<VisualObstacle[]>([]),point=useRef(new Vector3());
+ useEffect(()=>{const scan=()=>{const list:Object3D[]=[];scene.traverse(o=>{if(/^(?:CommandRoutine-|RoomRoutine-|Circulation-|Support-support-)/.test(o.name))list.push(o);});nodes.current=list;};scan();const timer=setInterval(scan,1000);return()=>{clearInterval(timer);nodes.current=[];};},[scene]);
+ useEffect(()=>installCompletionQA({setMask:patch=>{Object.assign(mask.current,patch);},getSnapshot:()=>structuredClone(state.current.frame),resetSessionForMeasurement:seed=>{state.current=createWorldLifeState(seed);lives.current=makeLives(seed);excluded.current.clear();},setActorVisibility:(key,visible)=>{if(!lives.current.has(key))throw Error('Unknown environmental key');if(visible)excluded.current.delete(key);else excluded.current.add(key);},getLifeSnapshot:()=>[...lives.current].map(([key,r])=>({key,time:r.life.time,seed:r.life.seed,speed:r.motion.speed,distance:r.motion.distance,drive:{...r.drive},delta:r.delta,scope:'VISUAL_ONLY'}))}),[lives]);
+ useEffect(()=>()=>publishIllustrativeFrame(null),[]);
+ useFrame((_,delta)=>{
+  let count=0;for(const node of nodes.current){let visible=true;for(let p:Object3D|null=node;p;p=p.parent)visible&&=p.visible;if(!visible||node.userData.presence==='OFFLINE')continue;node.getWorldPosition(point.current);const o=obstacles.current[count]??{x:0,y:0,z:0,radius:.55};o.x=point.current.x;o.y=point.current.y;o.z=point.current.z;o.radius=node.userData.kind==='DRONE'?.7:.55;obstacles.current[count++]=o;}obstacles.current.length=count;
+  frame.current=stepWorldLife(state.current,delta,{active,paused:command.emergency!=='CLEAR',reducedMotion:quiet,mask:mask.current,obstacles:obstacles.current});poses.current=frame.current.actors;for(let i=0;i<ambientPopulation.length;i++){const actor=ambientPopulation[i],pose=poses.current[i],record=lives.current.get(actor.key)!;pose.visible=pose.visible&&!excluded.current.has(actor.key);stepAmbientActor(record,family(actor.kind),pose.position,delta,pose.visible&&active,command.emergency!=='CLEAR',quiet);if(record.delta>0&&actor.kind==='MAINTENANCE_CHASSIS'){const arm=record.life.resolved.rightArm!,angle=.04+1.43*pose.inspection;arm.priority=pose.inspection>.01?'CONTEXT_ACTION':'IDLE';arm.pose.quaternion[2]=Math.sin(angle/2);arm.pose.quaternion[3]=Math.cos(angle/2);}}publishIllustrativeFrame(frame.current);
+ },-2);
+ return <group name="WorldLifeDirector" visible={active} userData={{visualOnly:true}}>{active&&<Suspense fallback={null}><AmbientActorInstances poses={poses} lives={lives}/><AmbientMeteor frame={frame}/></Suspense>}</group>;
+}

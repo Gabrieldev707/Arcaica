@@ -1,0 +1,149 @@
+[
+  {
+    "file": "02_UI_APPROVED/01_home_world_reference.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "sha256": "42bd9b9d228240771ee85559ed70a7f93678e07a12961189142b764623b25424"
+  },
+  {
+    "file": "02_UI_APPROVED/02_notifications.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "sha256": "772dd52097b70a53226b2a75c7ebd77329aa98ec5178425ed97ec40a319c2ed1"
+  },
+  {
+    "file": "02_UI_APPROVED/03_agent_customization.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "sha256": "d8e64bb45dcb11cbbe4cce216d03276abe420a3708c344c8392d3cc6ec61781b"
+  },
+  {
+    "file": "02_UI_APPROVED/04_room_focus_drawer_reference.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "sha256": "1b03c77f7ef860b6b0ea08d0cb983db71ceb96834276df1c86cab9678d56ce9c"
+  },
+  {
+    "file": "03_AGENT_CANONICAL/01_agent_base_turnaround.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "sha256": "e932e6938f74d77a46e4289805ffa1c4186c40e3bce13243fae78c13372925ab"
+  },
+  {
+    "file": "03_AGENT_CANONICAL/02_agent_expressions.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "sha256": "6c59e9ff25553ab6e53f3ef6879a58cc7cc8c29cc45859cfb9cd02aa2752ca77"
+  },
+  {
+    "file": "03_AGENT_CANONICAL/03_agent_poses.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "sha256": "f2ccfa9a9c68edca455bd1f584ec2e18b680a85089d1b08ba65b478650633584"
+  },
+  {
+    "file": "03_AGENT_CANONICAL/04_agent_color_variants.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "sha256": "453b8b1ca6075442e39a5e207dff3ab2e2b4accb58925d58bc464751f0ab7285"
+  },
+  {
+    "file": "04_NAVE_PRODUCTION/01_command_room.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "sha256": "6c480c4bf2130d71a262449e2ace58e56ad255fac994e0c8b351abfafdbde3cf"
+  },
+  {
+    "file": "04_NAVE_PRODUCTION/02_laboratory.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "sha256": "5ad355d13b2a8f46f8e6f6d1bb9527d39c05d66d302dd7b72ad7b44589a9087d"
+  },
+  {
+    "file": "04_NAVE_PRODUCTION/03_workshop.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "sha256": "83ea483024fb1f55075f3592ec8f7a4a9b543f8fc0899f194ac851f22d8c5b47"
+  },
+  {
+    "file": "04_NAVE_PRODUCTION/04_academy.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "sha256": "3de14ab0ee18060820e55a99fc53f4a0c2f66e8a09f8cd95701047688f296b31"
+  },
+  {
+    "file": "04_NAVE_PRODUCTION/05_art_atelier.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "sha256": "68157b5e1d04263e778132a63bb0bc5fdbf19ca60cc91dd4ef44256a58b27b4d"
+  },
+  {
+    "file": "04_NAVE_PRODUCTION/06_central_plaza_dome.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "sha256": "dfc77744a1b3ef8aecb44b5d0228f9569f4693e7aec4af7189a39ea454f7b080"
+  },
+  {
+    "file": "05_CAMPUS_PRODUCTION/01_council_hall.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "sha256": "56ed0bc367e1070c71eac0782e964bfa489d26279c2eafc78f1f22a5dbfb5483"
+  },
+  {
+    "file": "05_CAMPUS_PRODUCTION/02_research_tower.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "sha256": "ab7fa031efbde78ff3d6b41e1275195f529c803889958df3ea6968ec71ca891b"
+  },
+  {
+    "file": "05_CAMPUS_PRODUCTION/03_forge_workshop.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "sha256": "8b596cf908fa2f69422aa662f317933381e35f21f4b326b78ee88cdef991ef9b"
+  },
+  {
+    "file": "05_CAMPUS_PRODUCTION/04_training_duel_field.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "sha256": "1e4805546ee2b0f33f67eea122650f795ddbab0f5bfa804ed30d3c6a5f39e6ef"
+  },
+  {
+    "file": "05_CAMPUS_PRODUCTION/05_art_atelier.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "sha256": "4ceee963c26b773faf131e83325472a00dc7dd76d3e3e7f53c6a7a29dce0e418"
+  },
+  {
+    "file": "05_CAMPUS_PRODUCTION/06_nucleus_tree_OFFICIAL.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "sha256": "1aee13820b016f15c46aae5814e9170685e2893067d67b572b70a24b60cb0ccb"
+  },
+  {
+    "file": "06_CONCEPT_REFERENCE/01_gallery_visual_reference_NON_CANONICAL_FOR_BLENDER.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "sha256": "29f4ecd0a96e018aa610fcfa6379e74bfaeb949e5ac1ccc08bc93fdf10fea8da"
+  }
+]

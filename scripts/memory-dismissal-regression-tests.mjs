@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import ts from 'typescript';
+const handlers={},cleanups=[];globalThis.window={addEventListener(){}};globalThis.document={addEventListener:(key,fn)=>{handlers[key]=fn}};globalThis.Element=class {constructor(){this.attached=true}closest(){return this.attached?this:null}};globalThis.__memoryEffect=fn=>{const cleanup=fn();if(cleanup)cleanups.push(cleanup)};
+const raw=await readFile('src/usability/dismissal.ts','utf8');const url=new URL('../src/usability/dismissalModel.mjs',import.meta.url).href;
+const code=ts.transpileModule(raw,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText.replace(/import \{ useEffect, useRef \} from ['"]react['"];?/, 'const useEffect=globalThis.__memoryEffect,useRef=value=>({current:value});').replace(/from ['"]\.\/dismissalModel\.mjs['"]/,`from '${url}'`);
+const {useDismissLayer}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const pointer=(target,x=0,y=0)=>({target,button:0,clientX:x,clientY:y});
+function layer(){let closed=0;useDismissLayer({priority:1,selector:'.content-panel',close:()=>closed++});return {closed:()=>closed,cleanup:()=>cleanups.pop()()}}
+test('removing an inline Cancel or Close button does not dismiss its containing surface',()=>{const l=layer(),button=new Element();handlers.pointerdown(pointer(button));button.attached=false;handlers.click(pointer(button));assert.equal(l.closed(),0);l.cleanup()});
+test('an actual outside click still dismisses the surface, while dragging does not',()=>{const l=layer(),outside=new Element();outside.attached=false;handlers.pointerdown(pointer(outside));handlers.pointermove(pointer(outside,20,0));handlers.click(pointer(outside,20,0));assert.equal(l.closed(),0);handlers.pointerdown(pointer(outside));handlers.click(pointer(outside));assert.equal(l.closed(),1);l.cleanup()});

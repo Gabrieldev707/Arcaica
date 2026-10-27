@@ -1,0 +1,12 @@
+/* Functional UI only: canvas artwork and the Companion's pixel display keep their own type. */
+.app.foundation{--ui-font:'Segoe UI',system-ui,sans-serif;--ui-body:14px;--ui-control:14px;--ui-meta:12px;font-family:var(--ui-font);font-size:var(--ui-body);line-height:1.45}
+.app.foundation :is(.topbar,.sidebar,.quick-dock,.content-panel) button{font-family:inherit;line-height:1.4}
+.app.foundation :is(.content-panel,.rp-drawer,.room-drawer) :is(p,textarea,input,select){font-size:var(--ui-body);line-height:1.5}
+.app.foundation :is(.content-panel,.rp-drawer,.room-drawer) small{font-size:var(--ui-meta);line-height:1.4}
+.app.foundation :is(.nav-item,.search-button,.quick-action-trigger){font-size:13px}
+.app.foundation :is(.online,.g-tooltip,.room-tag small,.world-kicker,.hud-title,.hud-foot,.settings-note,.build-label){font-size:var(--ui-meta)}
+.app.foundation .content-panel h1{font-size:26px;line-height:1.2;font-weight:600}
+.app.foundation .cortex-workspace{font-size:14px;line-height:1.45}
+.app.foundation .cortex-workspace :is(button,input){font-size:14px}
+.app.foundation .cortex-workspace :is(small,.cortex-caption,.cortex-id){font-size:12px;line-height:1.4}
+.app.foundation .cortex-workspace h1{font-size:32px;font-weight:600;line-height:1.2}

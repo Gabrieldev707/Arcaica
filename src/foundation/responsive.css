@@ -1,0 +1,38 @@
+/* Layout polish: alignment and responsive behaviour of the shell (sidebar, top bar, dock, HUD).
+   Loaded after styles.css / glass.css / motion.css. */
+
+/* Sidebar: scroll vertically only when the window is short; the hover "pop" of the icons must never spawn a
+   horizontal scrollbar, and the scrollbar itself stays invisible. */
+:root .sidebar nav{overflow-x:hidden;overflow-y:auto;padding:2px 3px;margin:0 -3px;scrollbar-width:none;align-items:center}
+:root .sidebar nav::-webkit-scrollbar{display:none}
+:root .sidebar .g-tooltip-anchor{display:flex;justify-content:center;width:100%}
+:root .sidebar[data-mode="COMPACT"] .nav-item{margin-inline:auto}
+
+/* Top bar: one line, items centred on the same axis, search label never wraps. */
+:root .topbar{align-items:center;flex-wrap:nowrap;min-width:0}
+:root .search-button{min-width:0;flex:0 1 auto}
+:root .search-button>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+:root .search-button kbd{flex:none}
+
+/* Medium windows: tighter top bar, the search shrinks before anything overlaps. */
+@media (max-width:1240px){
+  :root .search-button{width:200px}
+  :root .search-button kbd{display:none}
+}
+@media (max-width:1100px){
+  :root .search-button{width:170px}
+  :root .world-heading h1{font-size:18px}
+  :root .world-heading p{max-width:300px}
+}
+
+/* Short windows: the sidebar keeps its brand and settings, the nav in between scrolls. */
+@media (max-height:760px){
+  :root .sidebar .nav-item{min-height:34px}
+  :root .sidebar nav{gap:2px}
+  :root .goal-hud{bottom:64px}
+}
+
+/* The goal HUD and the dock never cover each other on narrow windows. */
+@media (max-width:1180px){
+  :root .goal-hud{max-width:230px}
+}

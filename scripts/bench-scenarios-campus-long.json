@@ -1,0 +1,1 @@
+{"settle": 10, "scenarios": [{"world":"CAMPUS","graphics":"AUTO","view":"panorama","seconds":40,"label":"CAMPUS/AUTO/panorama-40s"},{"world":"CAMPUS","graphics":"AUTO","view":"room","seconds":15},{"world":"VESSEL","graphics":"AUTO","view":"panorama","seconds":12}]}

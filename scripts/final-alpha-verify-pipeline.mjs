@@ -1,0 +1,17 @@
+import {spawnSync} from 'node:child_process';import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
+const out='review/final-alpha-polish',stages=[];await mkdir(`${out}/regressions/final-run/functional`,{recursive:true});
+for(const name of ['runtime-qa','support-execution-qa','room-motion-qa','navigation-qa','pointer-qa','nucleus-qa','rooms-qa']){const file=`scripts/polish2-${name}.mjs`;let s=await readFile(file,'utf8');s=s.replaceAll('review/final-alpha-polish/regressions/regressions','review/final-alpha-polish/regressions/final-run');await writeFile(file,s);}
+const suite='scripts/final-alpha-functional-suite.mjs';await writeFile(suite,(await readFile(suite,'utf8')).replace("const root='review/final-alpha-polish/regressions'","const root='review/final-alpha-polish/regressions/final-run'"));
+// Scratch index recovered from the immutable original Blend files, not replaced
+// with new asset data. Exact old index hash was never captured; report that limit.
+if(JSON.parse(await readFile('review/alpha-refinement/rooms/staging/metadata.json','utf8')).length===0){await copyFile('review/alpha-refinement/rooms/staging/metadata.json',`${out}/assets/index-overwrite-observation.json`);await copyFile(`${out}/assets/recovered-alpha-refinement-metadata.json`,'review/alpha-refinement/rooms/staging/metadata.json');}
+async function run(name,command,args,allowExit1=false){console.log('START',name);stages.push({name,status:'RUNNING',startedAt:new Date().toISOString()});await writeFile(`${out}/stage-status.json`,JSON.stringify(stages,null,2));const r=spawnSync(command,args,{encoding:'utf8',shell:command==='npm',maxBuffer:16*1024*1024});await writeFile(`${out}/regressions/final-run/${name}.log`,r.stdout+r.stderr);Object.assign(stages.at(-1),{status:r.status===0?'EXECUTED':allowExit1&&r.status===1?'HISTORICAL_FAILURE_CHECK_REQUIRED':'FAILED',exitCode:r.status,finishedAt:new Date().toISOString()});await writeFile(`${out}/stage-status.json`,JSON.stringify(stages,null,2));console.log('END',name,r.status);if(r.status!==0&&!allowExit1)throw new Error(`${name} failed; see isolated log`);}
+await run('unit',process.execPath,['scripts/final-alpha-unit-suite.mjs'],true);const unit=JSON.parse(await readFile(`${out}/regressions/unit-suite.json`,'utf8'));if(unit.results.some(r=>r.name!=='runtime-art'&&r.exitCode!==0))throw new Error('Current unit failure; retain historical failures separately');
+await run('build','npm',['run','build']);await run('lint','npm',['run','lint']);
+await run('functional',process.execPath,['scripts/final-alpha-functional-suite.mjs']);
+await run('performance-1440',process.execPath,['scripts/final-alpha-performance.mjs','--room','panorama,room-0,room-2,room-3,agents','--viewport','1440x900','--profiles','HIGH,BALANCED,PERFORMANCE','--frames','40,180','--out',`${out}/performance/after-final-1440`]);
+await run('performance-2560',process.execPath,['scripts/final-alpha-performance.mjs','--room','panorama,room-0,agents','--viewport','2560x1440','--profiles','HIGH','--frames','40,180','--out',`${out}/performance/after-final-2560`]);
+await run('effect-costs',process.execPath,['scripts/final-alpha-effect-costs.mjs']);
+await run('human-evidence',process.execPath,['scripts/final-alpha-evidence.mjs']);
+await run('assets',process.execPath,['scripts/final-alpha-assets-qa.mjs']);
+console.log('All current verification stages executed; VISUAL STATUS: WAITING_FOR_GABRIEL_REVIEW');

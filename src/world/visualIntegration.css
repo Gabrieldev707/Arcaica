@@ -1,0 +1,41 @@
+/* Render/UI presentation only; all controls keep the approved controller handlers. */
+.app[data-visual-stage=integrated] .rp-interior{width:350px;max-width:calc(100% - 375px);padding:12px 14px;bottom:95px;max-height:calc(100% - 335px);background:var(--panel);border-radius:14px;box-shadow:0 8px 24px #0002}
+.app[data-visual-stage=integrated] .rp-agent-focus{gap:10px}
+.app[data-visual-stage=integrated] .rp-agent-focus .rp-portrait{width:33px;height:32px}
+.app[data-visual-stage=integrated] .rp-agent-focus .avatar-face{width:25px;height:22px;gap:4px}
+.app[data-visual-stage=integrated] .rp-agent-focus .avatar-face i{width:4px;height:6px}
+.app[data-visual-stage=integrated] .rp-agent-focus .rp-portrait:before,.app[data-visual-stage=integrated] .rp-agent-focus .rp-portrait:after{top:10px;height:9px;width:3px}
+.app[data-visual-stage=integrated] .rp-agent-focus strong{font-size:13px;display:block;margin-bottom:3px}
+.app[data-visual-stage=integrated] .rp-agent-focus p{display:none}
+.app[data-visual-stage=integrated] .rp-current-work{font-size:10px;margin:8px 0;line-height:1.4}
+.app[data-visual-stage=integrated] .rp-run-controls .rp-link{font-size:10px;padding:4px 0}
+.app[data-visual-stage=integrated] .rp-operations summary,.app[data-visual-stage=integrated] .rp-output summary{font-size:10px;padding:4px 0}
+.app[data-visual-stage=integrated] .rp-operations:not([open]){border:0;padding-top:0}
+.app[data-visual-stage=integrated] .rp-interior:has(.rp-operations[open]),.app[data-visual-stage=integrated] .rp-interior:has(.rp-plan){width:380px}
+.app[data-visual-stage=integrated] .rp-drawer{width:320px;padding:16px;background:var(--panel);box-shadow:0 8px 24px #0002}
+.app[data-visual-stage=integrated] .rp-drawer .panel-heading h2{font-size:17px}
+.app[data-visual-stage=integrated] .rp-drawer .drawer-section h3{font-size:11px}
+.app[data-visual-stage=integrated] .rp-drawer .drawer-section p{font-size:11px}
+.app[data-visual-stage=integrated] .rp-drawer .drawer-section{margin-top:12px}
+.app[data-visual-stage=integrated] .rp-drawer .drawer-section>summary{cursor:pointer;color:var(--muted);font-size:11px;padding:5px 0}
+.app[data-visual-stage=integrated] .rp-drawer .drawer-actions button{font-size:11px;padding:9px}
+.app[data-visual-stage=integrated] .rp-drawer .agent-row{gap:7px}
+.app[data-visual-stage=integrated] .rp-drawer .agent-row strong{font-size:11px}
+.app[data-visual-stage=integrated] .rp-drawer .agent-row small{font-size:9px}
+.app[data-visual-stage=integrated] .rp-drawer .room-project{padding:8px;margin-top:8px}
+.app[data-visual-stage=integrated] .rp-drawer .mission-link{padding:8px}
+.app[data-visual-stage=integrated] .rp-drawer .mission-link span{font-size:11px}
+.app[data-visual-stage=integrated] .rp-drawer .rp-approval{padding:9px;background:var(--subtle)}
+.app[data-visual-stage=integrated] .rp-drawer .rp-approval .rp-button-row button{padding:7px 9px;font-size:10px}
+/* Room notice becomes a single compact status rail; decisions live in the drawer. */
+.app[data-visual-stage=integrated][data-room-mode] .cc-global-notice{right:360px;bottom:22px;width:340px;max-width:calc(100vw - 640px);padding:10px 12px;border-radius:12px;align-items:center;gap:10px}
+.app[data-visual-stage=integrated][data-room-mode] .cc-global-notice .cc-notice-icon{width:28px;height:28px;padding:3px}
+.app[data-visual-stage=integrated][data-room-mode] .cc-global-notice strong{font-size:11px}
+.app[data-visual-stage=integrated][data-room-mode] .cc-global-notice p,.app[data-visual-stage=integrated][data-room-mode] .cc-global-notice small{display:none}
+.app[data-visual-stage=integrated][data-room-mode] .cc-global-notice .cc-text-button{padding:2px 0;font-size:10px;margin-top:3px}
+.app[data-visual-stage=integrated][data-room-mode] .dock{left:55%;bottom:22px}
+.app[data-visual-stage=integrated]:has(.cc-global-notice) .dock{display:none}
+.app[data-visual-stage=integrated] .rp-interior:not(:has(details[open],.rp-plan)){padding:10px 12px}
+.app[data-visual-stage=integrated] .rp-interior .rp-output:not([open]),.app[data-visual-stage=integrated] .rp-interior .rp-operations:not([open]){display:inline-block;vertical-align:top;width:49%;border:0;padding-top:0}
+.app[data-visual-stage=integrated][data-room-mode=ROOM] .rp-interior{bottom:22px}
+@media(max-width:1150px){.app[data-visual-stage=integrated] .rp-drawer{width:290px;padding:12px}.app[data-visual-stage=integrated] .rp-interior{max-width:calc(100% - 310px);width:300px}.app[data-visual-stage=integrated][data-room-mode] .cc-global-notice{right:325px;max-width:calc(100vw - 565px);width:260px}.app[data-visual-stage=integrated][data-room-mode] .dock{display:none}}

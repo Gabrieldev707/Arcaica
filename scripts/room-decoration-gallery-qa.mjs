@@ -1,0 +1,8 @@
+import {chromium} from '@playwright/test';
+import {readFile,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const root='review/room-decoration-2026-10-06',url=`http://127.0.0.1:1420/${root}/comparison.html`,html=await readFile(`${root}/comparison.html`,'utf8');
+const assets=[...new Set([...html.matchAll(/(?:href|src|poster)="([^"#]+)"/g)].map(m=>m[1]))];const results=[];
+for(const asset of assets){const target=new URL(asset,url),response=await fetch(target);assert.ok(response.ok,`${asset} HTTP${response.status}`);await response.body.cancel();results.push({asset,status:response.status});}
+const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'}),errors=[];
+try{const page=await browser.newPage({viewport:{width:1920,height:1080}});page.on('pageerror',e=>errors.push(e.message));await page.goto(url);await page.getByRole('heading',{name:'Arcádia — Rooms e bots',exact:true}).waitFor();assert.equal(await page.locator('video').count(),3);await page.evaluate(()=>{document.querySelectorAll('details').forEach(d=>d.open=true);document.querySelectorAll('img').forEach(i=>i.loading='eager');});await page.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0),null,{timeout:60000});await page.screenshot({path:`${root}/gallery-preview.png`});assert.deepEqual(errors,[]);await writeFile(`${root}/regressions/gallery-qa.json`,JSON.stringify({at:new Date().toISOString(),passed:true,assets:results,errors,videos:3,status:'WAITING_FOR_GABRIEL_REVIEW'},null,2));console.log({checkedLinks:results.length,errors});}finally{await browser.close();}

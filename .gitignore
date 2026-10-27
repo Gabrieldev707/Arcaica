@@ -1,0 +1,17 @@
+node_modules/
+dist/
+src-tauri/target/
+review/
+*.local
+
+# Artefatos locais
+out/
+*.blend1
+__pycache__/
+*.pyc
+
+# Pastas de ferramentas locais (IA/automação)
+.arcadia/
+.playwright-mcp/
+.superpowers/
+*.tsbuildinfo

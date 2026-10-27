@@ -1,0 +1,1 @@
+import {mergeConfig} from 'vite';import original from '../vite.config.ts';export default mergeConfig(original,{cacheDir:'node_modules/.vite-character-life-qa',server:{host:'127.0.0.1',port:1421,strictPort:true,hmr:false,watch:null},clearScreen:false});

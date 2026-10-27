@@ -1,0 +1,15 @@
+import type {Presence} from '../../core/types';
+export type Family='AGENT'|'GIT'|'MAINTENANCE'|'DRONE'|'MASCOT';
+export type Vec3=[number,number,number];
+export type Quat=[number,number,number,number];
+export type Emotion='HAPPY'|'FOCUSED'|'ANGRY'|'SAD'|'CONFUSED'|'SURPRISED'|'RELAXED'|'SLEEPY'|'EXCITED'|'SUSPICIOUS'|'PLAYFUL'|'EXHAUSTED';
+export type Priority='EMERGENCY_ALERT'|'CONTEXT_ACTION'|'REACTION'|'MOVEMENT'|'IDLE';
+export type Channel='bodyAttitude'|'head'|'leftArm'|'rightArm'|'elbow'|'wheels'|'rotors'|'paws'|'tail'|'ears'|'face'|'contextVfx';
+export type Gesture='IDLE'|'WAVE'|'POINT'|'ACKNOWLEDGE'|'OBSERVE'|'THINK'|'CELEBRATE'|'CONFUSED'|'COMMIT'|'PUSH'|'PULL_SYNC'|'BRANCH'|'CONFLICT'|'SUCCESS'|'INSPECT'|'SCAN'|'TOOL_USE'|'TIGHTEN'|'CALIBRATE'|'PANEL_CHECK'|'CLEAN'|'STOW_TOOL'|'WALK'|'SIT'|'LIE_DOWN'|'SLEEP'|'STRETCH'|'TAIL_SWING'|'LOOK_AT_AGENT'|'LOOK_AT_USER'|'SHORT_RUN'|'PLAY'|'EAR_REACTION'|'HEAD_TILT';
+export type Gate={emergency:boolean;interrupted:boolean;reducedMotion:boolean;active:boolean;presence:Presence|null};
+export type Pose={translation:Vec3;quaternion:Quat;scale:Vec3};
+export type Layer={owner:string;priority:Priority;channel:Channel;weight:number;pose:Pose};
+export type ActionState={gesture:Gesture;phase:'PREPARE'|'LOOK'|'GESTURE'|'EFFECT'|'RETURN';elapsed:number;duration:number;contextToken:string|null};
+export type LifeState={seed:number;time:number;action:ActionState|null;pending:Gesture|null;cooldownUntil:number;emotion:Emotion;layers:Layer[];resolved:Partial<Record<Channel,Layer>>};
+export type MotionState={previous:Vec3;initialized:boolean;speed:number;acceleration:number;distance:number};
+export type Drive={value:number;length:number;alpha:number};

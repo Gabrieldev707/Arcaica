@@ -1,0 +1,4 @@
+import {chromium} from '@playwright/test';import {mkdir,writeFile} from 'node:fs/promises';
+const out=process.argv[2];if(!out)throw Error('New output folder required');await mkdir(out,{recursive:true});
+const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'}),page=await browser.newPage({viewport:{width:1440,height:900}});
+try{await page.goto('http://127.0.0.1:1421/scripts/character-life-memory-fixture.html');const result=await page.evaluate(async()=>{const fixture=await import('/scripts/character-life-portal-retention-fixture.tsx');return fixture.runPortalRetentionFixture();});const passed=result.retainedSubscriptions===0&&result.attachmentsLeft===0;await writeFile(out+'/result.json',JSON.stringify({passed,...result},null,2));console.log(JSON.stringify({passed,...result}));if(!passed)process.exitCode=1;}finally{await browser.close();}

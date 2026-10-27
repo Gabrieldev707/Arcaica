@@ -1,0 +1,23 @@
+import {chromium,expect} from '@playwright/test';
+import {mkdir,writeFile} from 'node:fs/promises';
+const out='review/alpha-consolidation';await mkdir(`${out}/screenshots`,{recursive:true});await mkdir(`${out}/video`,{recursive:true});
+const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--enable-webgl','--enable-gpu']});
+const context=await browser.newContext({viewport:{width:2560,height:1440},reducedMotion:'no-preference',recordVideo:{dir:`${out}/video`,size:{width:1920,height:1080}}});const page=await context.newPage(),errors=[],shots=[];page.on('pageerror',e=>errors.push(e.message));
+async function stable(){await expect.poll(()=>page.evaluate(async()=>{const url=performance.getEntriesByType('resource').find(r=>r.name.includes('/@react-three_fiber.js')).name;const {_roots}=await import(url);return _roots.get(document.querySelector('canvas')).store.getState().controls.enabled;}),{timeout:20000}).toBe(true);await page.waitForTimeout(400);}
+async function shot(name,detail){await page.mouse.move(2500,50);await page.screenshot({path:`${out}/screenshots/${name}.png`});shots.push({name,detail,width:2560,height:1440});console.log(name);}
+async function camera(eye,target){await page.evaluate(({eye,target})=>window.__ARCADIA_VISUAL_CAMERA__(eye,target),{eye,target});await page.waitForTimeout(700);}
+try{
+ await page.goto('http://127.0.0.1:1420/');await page.waitForFunction(()=>window.__ARCADIA_RENDER__?.assets.some(a=>a.asset==='room-command'),null,{timeout:60000});
+ await page.evaluate(async()=>{const {actions}=await import('/src/core/store.ts');actions.settings({graphics:'HIGH',timeMode:'AFTERNOON'});const {setPresentation}=await import('/src/foundation/presentation.ts');setPresentation({navigation:'COMPACT',opacity:.78});});await stable();await page.waitForTimeout(2000);await shot('final-panorama','HIGH / tarde / câmera real de Panorama');
+ await camera([17,16,30],[0,1.3,0]);await shot('final-alpha-oblique','Inspeção visual por câmera DEV, sem mudança de Core');
+ await camera([5.6,5.4,10.8],[0,1.6,0]);await shot('final-nucleus-plaza','Praça e Núcleo; câmera DEV');
+ await page.getByTestId('tag-room-0').click();await stable();await shot('final-command-focus','Focus e drawer operacionais');await page.getByRole('button',{name:'Entrar na sala',exact:true}).click();await stable();await shot('final-command-interior','Interior pela câmera de navegação real');
+ await page.evaluate(async()=>{const {setPresentation}=await import('/src/foundation/presentation.ts');setPresentation({navigation:'HIDDEN'});});await page.getByRole('button',{name:'Fechar superfície operacional',exact:true}).click().catch(()=>{});await camera([-7.2,3.7,1.4],[-8.1,1.15,-6.25]);await shot('final-command-space','Command em câmera de inspeção, interface reduzida');
+ await page.keyboard.press('Escape');await page.keyboard.press('Escape');await stable();
+ for(const [id,name] of [['room-3','academy'],['room-2','workshop']]){await page.getByTestId(`tag-${id}`).click();await stable();await page.getByRole('button',{name:'Entrar na sala',exact:true}).click();await stable();await shot(`final-${name}`,'Interior real / estados existentes / HIGH');await page.keyboard.press('Escape');await page.keyboard.press('Escape');await stable();}
+ await page.evaluate(async()=>{const {setPresentation}=await import('/src/foundation/presentation.ts');setPresentation({navigation:'COMPACT'});});await page.getByRole('navigation',{name:'Navegação principal'}).getByRole('button',{name:'Agentes',exact:true}).click();await stable();await shot('final-agent','Preview canônico real, sem entidade nova');
+ for(const name of ['GitHub Bot','Drone','Arcádia']){await page.getByRole('button',{name,exact:true}).click();await page.waitForTimeout(500);await shot(`final-${name==='GitHub Bot'?'github-bot':name==='Drone'?'drone':'canonical-preview'}`,'Variação visual reutilizável');}
+ await page.mouse.move(1000,700);await page.mouse.down();await page.mouse.move(1430,710,{steps:40});await page.mouse.up();await page.waitForTimeout(1500);await shot('final-agent-orbit','Orbit de preview real');
+ await page.getByRole('button',{name:'Voltar ao mundo',exact:true}).click();await stable();await shot('final-panorama-return','Retorno ao habitat');
+ expect(errors).toEqual([]);await writeFile(`${out}/capture.json`,JSON.stringify({passed:true,shots,errors,scope:'Capturas reais do app. Câmeras DEV explicitamente identificadas; sem Photoshop ou concept art.'},null,2));
+}finally{const video=page.video();await context.close();if(video)await video.saveAs(`${out}/video/visual-walkthrough.webm`);await browser.close();}

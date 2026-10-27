@@ -1,0 +1,49 @@
+import {pruneOwnedMaterials} from './materialCache';
+import {useMemo,useRef,useLayoutEffect,useEffect} from 'react';
+import {useGLTF} from '@react-three/drei';import {useFrame,useThree} from '@react-three/fiber';
+import {Mesh,InstancedMesh,Object3D,Matrix4,Frustum,Box3,Vector3,Group,MeshDepthMaterial,MeshDistanceMaterial,RGBADepthPacking,Material} from 'three';
+import {useArtMaterials} from '../RuntimeArt';import {skinAmbientParts,ambientSkinMaterial} from '../completion/ambientSkinning';import {ambientPopulation} from '../completion/ambientPopulation';import type {AmbientKind} from '../completion/ambientPopulation';
+import {mapRig} from './rig';import {cloneAmbientRig,ambientJointMatrices,packVisibleActorSlots} from './ambientLife';import type {AmbientLifeRecord} from './ambientLife';import type {Family as LifeFamily} from './types';import {lifeMask} from './qaBridge';import {createAmbientThrust,writeAmbientThrustSlot} from './ambientThrust';
+export type AmbientPose={key:string;position:[number,number,number];yaw:number;bank:number;pitch:number;phase:string;visible:boolean;time:number;speed:number;inspection:number;wheelAngle:number};
+const paths:Record<AmbientKind,string>={AGENT:'decor-agent',DRONE:'character-life-v1-drone',GIT_CHASSIS:'completion-v1-git-chassis',MAINTENANCE_CHASSIS:'completion-v1-maintenance-chassis'};
+const scales:Record<AmbientKind,number>={AGENT:2.703,DRONE:3.3,GIT_CHASSIS:3.25,MAINTENANCE_CHASSIS:3.1};
+export const ambientLifeFamily:Record<AmbientKind,LifeFamily>={AGENT:'AGENT',DRONE:'DRONE',GIT_CHASSIS:'GIT',MAINTENANCE_CHASSIS:'MAINTENANCE'};
+type Props={poses:{current:AmbientPose[]};lives:{current:Map<string,AmbientLifeRecord>}};
+function Family({kind,poses,lives}:Props&{kind:AmbientKind}){
+ const gltf=useGLTF('/assets/arcadia/'+paths[kind]+'.glb',false,false),camera=useThree(s=>s.camera),canvas=useThree(s=>s.scene),familyNode=useRef<Group>(null);
+ const scene=useMemo(()=>{const copy=gltf.scene.clone(true);copy.traverse(o=>{if(o.name.startsWith('Face_'))o.visible=o.name==='Face_IDLE';});mapRig(copy,ambientLifeFamily[kind]);return copy;},[gltf.scene,kind]);useArtMaterials(scene);
+ const sources=useMemo(()=>{scene.updateMatrixWorld(true);const parts:Mesh[]=[];scene.traverse(o=>{let visible=true;for(let a:Object3D|null=o;a;a=a.parent)visible&&=a.visible;if(o instanceof Mesh&&visible)parts.push(o);});return parts;},[scene]);
+ const {batches,joints}=useMemo(()=>skinAmbientParts(scene,sources),[scene,sources]),configs=useMemo(()=>ambientPopulation.filter(a=>a.kind===kind),[kind]);
+ const rigs=useMemo(()=>configs.map(()=>cloneAmbientRig(scene,ambientLifeFamily[kind],joints)),[configs,scene,joints,kind]);
+ const matrices=useMemo(()=>Array.from({length:joints.length*configs.length},()=>new Matrix4()),[joints,configs]);
+ const refs=useRef<(InstancedMesh|null)[]>([]),proxies=useRef<(Object3D|null)[]>([]),thrustNode=useRef<InstancedMesh>(null);
+ const previousBases=useRef<Material[]>([]),activeBases=useMemo(()=>new Set<Material>(),[]);
+ const materialState=useRef(new Map<Material,Material>()),thrust=useMemo(()=>kind==='AGENT'||kind==='DRONE'?createAmbientThrust(configs.length):null,[kind,configs]);
+ const shadows=useMemo(()=>({depth:ambientSkinMaterial(new MeshDepthMaterial({depthPacking:RGBADepthPacking}),matrices,joints.length),distance:ambientSkinMaterial(new MeshDistanceMaterial(),matrices,joints.length)}),[matrices,joints]);
+ const work=useMemo(()=>{const bounds=new Box3();for(const p of sources)bounds.union(new Box3().setFromObject(p,true));bounds.expandByScalar(.12);return{emptyNodes:[] as Object3D[],lifeClocks:configs.map(()=>0),bounds,frustum:new Frustum(),projection:new Matrix4(),actor:new Object3D(),box:new Box3(),visible:configs.map(()=>false),indices:configs.map(()=>0),keys:configs.map(()=>''),actorMatrices:configs.map(()=>new Matrix4()),jointMatrices:configs.map(()=>joints.map(()=>new Matrix4())),eyes:rigs.map(r=>{const out:{mesh:Mesh;base:Vector3;scale:number;center:number}[]=[];r.root.traverse(o=>{if(o instanceof Mesh&&!Array.isArray(o.material)&&o.material.name==='PresenceLEDOptical'){o.geometry.computeBoundingBox();out.push({mesh:o,base:o.position.clone(),scale:o.scale.y,center:o.geometry.boundingBox?.getCenter(new Vector3()).y??0});}});return out;})};},[sources,configs,rigs,joints]);
+ useLayoutEffect(()=>{const owned=refs.current.filter((n):n is InstancedMesh=>!!n);owned.forEach(n=>{n.count=0;n.customDepthMaterial=shadows.depth;n.customDistanceMaterial=shadows.distance;});const jet=thrustNode.current;if(jet)jet.count=0;return()=>{owned.forEach(n=>n.dispose());jet?.dispose();};},[shadows]);
+ useEffect(()=>()=>{batches.forEach(b=>b.geometry.dispose());materialState.current.forEach(m=>m.dispose());materialState.current.clear();shadows.depth.dispose();shadows.distance.dispose();thrust?.geometry.dispose();thrust?.material.dispose();},[batches,shadows,thrust]);
+ useFrame(()=>{
+  const mask=lifeMask(canvas);work.frustum.setFromProjectionMatrix(work.projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+  for(let i=0;i<configs.length;i++){const config=configs[i],pose=poses.current.find(p=>p.key===config.key),proxy=proxies.current[i];if(proxy&&pose){proxy.position.set(...pose.position);proxy.userData.phase=pose.phase;proxy.userData.visualTime=pose.time;proxy.visible=pose.visible;}work.visible[i]=false;if(!pose?.visible)continue;work.actor.position.set(...pose.position);work.actor.rotation.set(pose.pitch,pose.yaw,pose.bank);work.actor.scale.setScalar(scales[kind]);work.actor.updateMatrix();work.actorMatrices[i].copy(work.actor.matrix);work.box.copy(work.bounds).applyMatrix4(work.actor.matrix);work.visible[i]=work.frustum.intersectsBox(work.box);}
+  const count=packVisibleActorSlots(work.visible,work.indices);
+  for(let slot=0;slot<count;slot++){const i=work.indices[slot],config=configs[i],record=lives.current.get(config.key);if(!record)throw Error('Missing visual lifetime '+config.key);const rig=rigs[i];
+   if(record.delta>0){const t=record.life.time+(record.life.seed%997)*.023;for(const [j,rotor]of (rig.nodes.rotors??[]).entries())rotor.rotation.y=t*(18+Math.min(5,record.motion.speed*3))*(j?-1:1);for(const wheel of rig.nodes.wheels??[])wheel.rotation.x=record.motion.distance/(scales[kind]*.047);for(const eye of work.eyes[i]){const q=t%6.7,blink=q>6.45?Math.max(.12,Math.abs((q-6.575)/.125)):1;eye.mesh.scale.y=eye.scale*blink;eye.mesh.position.y=eye.base.y+eye.center*eye.scale*(1-blink);}}
+   // These channels use measured wheel/rotor pose above; the generic rest resolver must not own them.
+   const wheels=rig.nodes.wheels,rotors=rig.nodes.rotors;rig.nodes.wheels=work.emptyNodes;rig.nodes.rotors=work.emptyNodes;ambientJointMatrices(rig,record.life,work.jointMatrices[i],record.delta);rig.nodes.wheels=wheels;rig.nodes.rotors=rotors;
+   for(let j=0;j<joints.length;j++)matrices[slot*joints.length+j].copy(work.jointMatrices[i][j]);for(const node of refs.current)node?.setMatrixAt(slot,work.actorMatrices[i]);work.keys[slot]=config.key;
+   if(thrust){writeAmbientThrustSlot(thrust,slot,work.actorMatrices[i],rig.bodyRoot.matrixWorld,record.drive,record.life.time,scales[kind]);thrustNode.current?.setMatrixAt(slot,thrust.matrices[slot]);}
+  }
+  work.keys.length=count;
+  let materialsChanged=false;for(let i=0;i<refs.current.length;i++){const node=refs.current[i];if(!node)continue;const base=batches[i].source.material;if(Array.isArray(base))throw Error('One material per primitive required');if(previousBases.current[i]!==base){materialsChanged=true;previousBases.current[i]=base;}let owned=materialState.current.get(base);if(!owned){owned=ambientSkinMaterial(base,matrices,joints.length);materialState.current.set(base,owned);}node.material=owned;node.count=base.name==='PresenceLEDOptical'&&!mask.expressions?0:count;node.castShadow=batches[i].castShadow&&mask.casterSubset;node.instanceMatrix.needsUpdate=true;node.userData.slotOwners=work.keys;}
+  if(materialsChanged){activeBases.clear();for(const batch of batches){const base=batch.source.material;if(!Array.isArray(base))activeBases.add(base);}pruneOwnedMaterials(materialState.current,activeBases);}
+  if(thrustNode.current){thrustNode.current.count=mask.thrust?count:0;thrustNode.current.instanceMatrix.needsUpdate=true;thrustNode.current.userData.slotOwners=work.keys;}
+  if(familyNode.current){familyNode.current.userData.slotOwners=work.keys;familyNode.current.userData.sourceIndices=work.indices;familyNode.current.userData.activeCount=count;for(let i=0;i<configs.length;i++)work.lifeClocks[i]=lives.current.get(configs[i].key)?.life.time??0;familyNode.current.userData.lifeClocks=work.lifeClocks;}
+ },-1);
+ return <group ref={familyNode} name={'AmbientFamily-'+kind} userData={{visualOnly:true,ambientKind:kind,ownership:'Director clock / per-actor rig consumer'}}>
+  {configs.map((c,i)=><group key={c.key} ref={o=>{proxies.current[i]=o;}} name={'AmbientProxy-'+c.key} userData={{visualOnly:true,ambientDoorProxy:true,renderKey:c.key,bodyRadius:kind==='DRONE'?.65:.50}}/>)}
+  {batches.map((part,i)=><instancedMesh key={i} ref={o=>{refs.current[i]=o;}} args={[part.geometry,part.initialMaterial,configs.length]} dispose={null} frustumCulled={false} castShadow={part.castShadow} receiveShadow raycast={()=>{}} userData={{visualOnly:true,ambientPart:true,source:paths[kind]}}/>)}
+  {thrust&&<instancedMesh ref={thrustNode} name={'AmbientThrust-'+kind} args={[thrust.geometry,thrust.material,configs.length]} dispose={null} frustumCulled={false} raycast={()=>{}} userData={{visualOnly:true,physicalLocalSocket:true}}/>}
+ </group>;
+}
+export function AmbientLifeInstances(props:Props){return <group name="AmbientPopulation" userData={{visualOnly:true,actors:10}}>{(['AGENT','GIT_CHASSIS','MAINTENANCE_CHASSIS','DRONE'] as const).map(kind=><Family key={kind} kind={kind} {...props}/>)}</group>;}

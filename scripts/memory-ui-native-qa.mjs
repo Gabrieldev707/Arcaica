@@ -1,0 +1,18 @@
+import {chromium} from '@playwright/test';import assert from 'node:assert/strict';import {writeFileSync} from 'node:fs';
+const browser=await chromium.connectOverCDP('http://127.0.0.1:9356'),page=browser.contexts()[0].pages()[0];
+const report={status:'RUNNING',checks:[]};
+const command=async text=>{await page.keyboard.press('Control+k');await page.getByLabel('Buscar na Arcádia',{exact:true}).fill(text);await page.getByRole('option').filter({hasText:text}).first().click()};
+try{
+ await command('Abrir Memory');if(await page.getByRole('button',{name:'Cancelar',exact:true}).count())await page.getByRole('button',{name:'Cancelar',exact:true}).click();await page.getByRole('button',{name:'Nova memória',exact:true}).click();
+ const content='Decisão da interface QA '+Date.now();await page.getByRole('combobox',{name:/^Tipo/}).selectOption('DECISION');await page.getByLabel('O que lembrar',{exact:true}).fill(content);await page.getByRole('button',{name:'Salvar memória',exact:true}).click();
+ const selected=page.getByLabel('Memória selecionada',{exact:true});await selected.getByRole('button',{name:'Confirmar memória',exact:true}).click();await selected.getByText('Confirmada',{exact:true}).waitFor();
+ await selected.getByRole('button',{name:'Corrigir',exact:true}).click();await page.locator('.memory-form textarea').fill(content+' corrigida');await page.getByRole('button',{name:'Salvar memória',exact:true}).click();await selected.getByText(content+' corrigida',{exact:true}).waitFor();
+ await selected.getByRole('button',{name:'Ver versão anterior',exact:true}).click();await selected.getByText('Versão anterior',{exact:true}).waitFor();report.checks.push('personal_memory_UI_propose_confirm_correct_and_history');
+ await page.keyboard.press('Control+k');await page.getByLabel('Buscar na Arcádia',{exact:true}).fill(content+' corrigida');await page.getByRole('option').filter({hasText:content+' corrigida'}).click();await selected.getByRole('button',{name:'Esquecer',exact:true}).click();await selected.waitFor({state:'hidden'});report.checks.push('personal_memory_search_and_forget_UI');
+ await command('Abrir fontes do computador');await page.getByRole('heading',{name:'Fontes do computador',exact:true}).waitFor();
+ await page.getByRole('button',{name:'Adicionar pasta',exact:true}).click();assert.ok(await page.getByLabel('Nome da fonte',{exact:true}).isVisible());await page.getByRole('button',{name:'Cancelar',exact:true}).click();
+ await page.keyboard.press('Control+k');await page.getByLabel('Buscar na Arcádia',{exact:true}).fill('Abrir Memory');await page.keyboard.press('ArrowDown');await page.keyboard.press('Escape');assert.equal(await page.getByRole('dialog',{name:'Busca global'}).count(),0);report.checks.push('source_form_cancel_and_palette_keyboard_Escape');
+ await command('Abrir Memory');await page.getByRole('button',{name:'Voltar',exact:true}).click();await page.getByRole('heading',{name:'Fontes do computador',exact:true}).waitFor();report.checks.push('Back_returns_to_previous_source_tab');
+ const layout=await page.locator('.knowledge-workspace').evaluate(e=>({width:e.clientWidth,scrollWidth:e.scrollWidth,height:e.clientHeight}));assert.ok(layout.scrollWidth<=layout.width+2);report.layout=layout;report.checks.push('desktop_memory_panel_has_no_horizontal_overflow');report.status='PASS';
+}catch(e){report.status='FAIL';report.error=String(e);report.dom=await page.locator('.knowledge-workspace').innerText().catch(()=>'<surface unavailable>');throw e}
+finally{writeFileSync('review/computer-memory-v1/native-ui.json',JSON.stringify(report,null,2));await browser.close()}

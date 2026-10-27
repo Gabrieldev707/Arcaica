@@ -1,0 +1,11 @@
+import {chromium} from '@playwright/test';
+import {writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const out='review/corrective-visual/ambient',browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--enable-gpu']});
+const context=await browser.newContext({viewport:{width:1920,height:1080},recordVideo:{dir:out+'/video',size:{width:1920,height:1080}}}),page=await context.newPage();
+try{
+ await page.goto('http://127.0.0.1:1420/');await page.waitForFunction(()=>window.__ARCADIA_RENDER__?.assets.some(a=>a.asset==='alpha-final-plaza-v3'),null,{timeout:60000});
+ await page.evaluate(async()=>{const url=performance.getEntriesByType('resource').find(e=>e.name.includes('/@react-three_fiber.js')).name;const {controls}= (await import(url))._roots.get(document.querySelector('canvas')).store.getState();controls.minDistance=.5;controls.maxDistance=100;controls.minPolarAngle=0;controls.maxPolarAngle=Math.PI;window.__ARCADIA_VISUAL_CAMERA__?.([6.2,2.1,16.1],[4.5,1.18,14.3]);});await page.waitForTimeout(500);
+ const motion=await page.evaluate(async()=>{const url=performance.getEntriesByType('resource').find(e=>e.name.includes('/@react-three_fiber.js')).name;const {scene}= (await import(url))._roots.get(document.querySelector('canvas')).store.getState();const b=scene.getObjectByName('PlazaButterflies');const before=Array.from(b.instanceMatrix.array);await new Promise(r=>setTimeout(r,900));return {before,after:Array.from(b.instanceMatrix.array),count:b.count,vertices:b.geometry.attributes.position.count};});assert.notDeepEqual(motion.before,motion.after);assert.equal(motion.count,2);assert.ok(motion.vertices>250);
+ await page.screenshot({path:out+'/screenshots/butterflies-closeup.png'});await page.waitForTimeout(7000);await writeFile(out+'/butterfly-qa.json',JSON.stringify({passed:true,motion,note:'Actual app. Test-only camera limits allow a close-up, not a new user navigation mode. Matrices changed over real 900ms; four lobes per butterfly and two bodies are instanced.'},null,2));
+}finally{const video=page.video();await context.close();if(video)await video.saveAs(out+'/video/butterflies-closeup.webm');await browser.close();}

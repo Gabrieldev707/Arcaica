@@ -1,0 +1,7 @@
+import {spawn} from 'node:child_process';import {writeFile} from 'node:fs/promises';import {reportPerformance} from './frontend-completion-performance-report.mjs';
+async function run(name,args){const child=spawn(process.execPath,args,{stdio:['ignore','pipe','pipe']});let log='';child.stdout.on('data',b=>{log+=b;process.stdout.write(b);});child.stderr.on('data',b=>{log+=b;process.stderr.write(b);});const status=await new Promise(r=>child.on('close',r));await writeFile(`review/frontend-completion-2026-10-06/performance/${name}.log`,log);if(status!==0)throw new Error(`${name} failed status${status}`);}
+await run('after-integrated-v5',['scripts/frontend-completion-performance.mjs','--stage','after-integrated-v5','--views','panorama,room-0,room-1,room-2,room-3,room-4','--profiles','HIGH,BALANCED,PERFORMANCE','--viewport','1440x900','--frames','120,360','--repeats','2']);
+const budget=await reportPerformance('after-integrated-v5');if(budget.exceptions.length)throw new Error('Integrated Room budget needs optimization or explicit human exception; ablations not started');
+await run('individual-costs',['scripts/frontend-completion-effect-costs.mjs','--viewport','1440x900','--profiles','HIGH,BALANCED,PERFORMANCE','--frames','120,360','--repeats','2']);
+await run('scene-census',['scripts/frontend-completion-scene-census.mjs']);
+await run('asset-inventory',['scripts/frontend-completion-report-assets.mjs']);

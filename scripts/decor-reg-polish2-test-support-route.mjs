@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import ts from 'typescript';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+const root='review/room-decoration-2026-10-06/regressions/regressions/unit/routes';await mkdir(root,{recursive:true});
+await writeFile(root+'/worldPresentation.mjs',ts.transpileModule(await readFile('src/support/worldPresentation.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText);
+const {supportPatrolPose,supportPatrolCycle}=await import('../'+root+'/worldPresentation.mjs');
+test('Drone patrol is closed, finite, above circulation and crosses the existing airlock',()=>{let corridor=false;for(let t=0;t<supportPatrolCycle.DRONE;t+=.1){const p=supportPatrolPose('DRONE',t);assert.ok(p.position.every(Number.isFinite));assert.ok(p.position[1]>=1.55);assert.ok(Math.hypot(p.position[0],p.position[2])<20.67);if(Math.hypot(p.position[0],p.position[2])>20)corridor=true;}assert.ok(corridor);assert.deepEqual(supportPatrolPose('DRONE',0),supportPatrolPose('DRONE',supportPatrolCycle.DRONE));});
+test('Drone and Maintenance routes have no position jumps at segment boundaries',()=>{for(const kind of ['DRONE','MAINTENANCE']){const length=supportPatrolCycle[kind];let previous=supportPatrolPose(kind,0).position;for(let t=.01;t<=length;t+=.01){const p=supportPatrolPose(kind,t).position;assert.ok(Math.hypot(...p.map((v,i)=>v-previous[i]))<.025);previous=p;}}});
+test('Maintenance patrol stays bounded to its technical aisle',()=>{for(let t=0;t<80;t+=.2){const p=supportPatrolPose('MAINTENANCE',t);assert.ok(p.position[0]>=0&&p.position[0]<=1.1);assert.equal(p.position[1],0);assert.ok(p.position[2]>=-.25&&p.position[2]<=0);}});

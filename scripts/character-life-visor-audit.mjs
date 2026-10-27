@@ -1,0 +1,1 @@
+import {loadGLB} from './frontend-completion-geometry.mjs';const scene=await loadGLB('public/assets/arcadia/identity-user-v2-git.glb'),out=[];scene.traverse(o=>{if(o.isMesh&&/PresenceLED|Face/.test(o.material?.name??'')){const chain=[];for(let a=o;a;a=a.parent)chain.push(a.name);out.push({name:o.name,material:o.material.name,chain});}});console.log(JSON.stringify(out));

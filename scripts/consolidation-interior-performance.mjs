@@ -1,0 +1,7 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {spawnSync} from 'node:child_process';
+let source=await readFile('scripts/runtime-art-performance.mjs','utf8');
+source=source.replace("[1440,900,'PERFORMANCE'],[1440,900,'BALANCED'],[1440,900,'HIGH'],[2560,1440,'BALANCED'],[2560,1440,'HIGH']","[1440,900,'PERFORMANCE'],[1440,900,'BALANCED'],[1440,900,'HIGH']");
+source=source.replace("['PANORAMA','ROOM']","['ACADEMY','WORKSHOP','AGENTS']");
+source=source.replace("if(mode==='ROOM'){await page.getByTestId('tag-room-0').click();await page.getByRole('button',{name:'Entrar na sala',exact:true}).click();}","if(mode==='AGENTS'){await page.keyboard.press('Escape');await page.keyboard.press('Escape');await page.getByRole('navigation',{name:'Navegação principal'}).getByRole('button',{name:'Agentes',exact:true}).click();}else{if(mode==='WORKSHOP'){await page.keyboard.press('Escape');await page.keyboard.press('Escape');}await page.getByTestId(mode==='ACADEMY'?'tag-room-3':'tag-room-2').click();await page.getByRole('button',{name:'Entrar na sala',exact:true}).click();}");
+source=source.replace("+'/performance.json'","+'/interior-performance.json'");const path='review/alpha-consolidation/qa/interior-performance.mjs';await writeFile(path,source);const result=spawnSync(process.execPath,[path],{encoding:'utf8',env:{...process.env,ARCADIA_REVIEW_OUT:'review/alpha-consolidation'}});console.log(result.stdout);console.error(result.stderr);process.exitCode=result.status??1;

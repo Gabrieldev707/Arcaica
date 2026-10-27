@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {loadCompletionModules} from './frontend-completion-test-loader.mjs';
+import {loadGLB,worldBodyBounds,furnitureBounds,signedBoxClearance} from './frontend-completion-geometry.mjs';import {mkdir,writeFile} from 'node:fs/promises';
+test('Command visits entry, both operator stations, strategy table and exit in one continuous route',async()=>{
+ const m=await loadCompletionModules(['world/roomOccupationPresentation']);const sample=t=>m['world/roomOccupationPresentation'].roomOccupationSample('COMMAND',0,t,'IDLE'),cycle=sample(0).cycle;
+ const stations=[];let last;for(let t=0;t<cycle;t+=.125){const p=sample(t);if(stations.at(-1)!==p.station)stations.push(p.station);if(last)assert.ok(Math.hypot(p.x-last.x,p.z-last.z)<.09);last=p;}
+ assert.deepEqual(stations,['ENTRY','SIDE_STATION','STRATEGY_TABLE','OPPOSITE_STATION','EXIT']);assert.ok(Math.hypot(sample(0).x-sample(cycle).x,sample(0).z-sample(cycle).z)<1e-8);
+});
+test('Both actual scaled Command bodies clear furniture and all independent paused phases',async()=>{
+ const m=await loadCompletionModules(['world/roomOccupationPresentation','world/inhabitedCirculationPresentation']);const body=await loadGLB('public/assets/arcadia/decor-agent.glb'),room=await loadGLB('public/assets/arcadia/completion-v3-command.glb'),parts=furnitureBounds(room);const residents=[],visitors=[];let furniture=Infinity,pair=Infinity,critical;
+ const sample=t=>m['world/roomOccupationPresentation'].roomOccupationSample('COMMAND',0,t,'IDLE');for(let t=0;t<sample(0).cycle;t+=.125)residents.push({t,...sample(t)});
+ const circulation=m['world/inhabitedCirculationPresentation'];for(let t=0;t<circulation.inhabitedCirculationSample(0,0).cycle;t+=.125){const s=circulation.inhabitedCirculationSample(0,t);if(s.visualPhase==='COMMAND'||s.visualPhase==='COMMAND_ACCESS')visitors.push({t,...s,x:s.x+8.827619,z:s.z+6.811435});}assert.ok(visitors.length>450);
+ const scaled=s=>worldBodyBounds({...s,y:s.visualPhase?.startsWith('COMMAND')?.49:.45,scale:3.18*.85},body),rs=residents.map(scaled),vs=visitors.map(scaled);
+ for(const [i,b]of [...rs,...vs].entries())for(const part of parts){const distance=signedBoxClearance(b,part.box);if(distance<furniture){furniture=distance;critical={i,part:part.name,island:part.island};}}
+ let pairCritical;for(const [i,a]of rs.entries())for(const [j,b]of vs.entries()){const gap=signedBoxClearance(a,b);if(gap<pair){pair=gap;pairCritical={resident:residents[i],visitor:visitors[j]};}}await mkdir('review/frontend-completion-2026-10-06/regressions/clearance',{recursive:true});await writeFile('review/frontend-completion-2026-10-06/regressions/clearance/command.json',JSON.stringify({furniture,pair,critical,pairCritical,residentSamples:rs.length,visitorSamples:vs.length,scale:3.18*.85,method:'Full actual body vertices, triangle islands/curved triangle bounds, Cartesian independent-phase matrix including frozen phases'},null,2));assert.ok(furniture>=.05,`Command furniture ${furniture}`);assert.ok(pair>=.1,`Command independent bodies ${pair}`);
+});

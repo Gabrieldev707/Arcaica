@@ -1,0 +1,8 @@
+{"settle": 10, "scenarios": [
+  {"world": "CAMPUS", "graphics": "BALANCED", "view": "panorama", "seconds": 8},
+  {"world": "CAMPUS", "graphics": "HIGH", "view": "panorama", "seconds": 8},
+  {"world": "CAMPUS", "graphics": "BALANCED", "view": "room", "seconds": 8},
+  {"world": "VESSEL", "graphics": "BALANCED", "view": "panorama", "seconds": 8},
+  {"world": "VESSEL", "graphics": "HIGH", "view": "panorama", "seconds": 8},
+  {"world": "VESSEL", "graphics": "BALANCED", "view": "room", "seconds": 8}
+]}

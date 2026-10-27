@@ -1,0 +1,6 @@
+{
+ "$schema": "https://schema.tauri.app/config/2", "productName": "Arcádia", "version": "0.1.0", "identifier": "local.arcadia.desktop",
+ "build": { "beforeDevCommand": "npm run dev", "devUrl": "http://127.0.0.1:1420", "beforeBuildCommand": "npm run build", "frontendDist": "../dist" },
+ "app": { "windows": [{ "title": "Arcádia", "width": 1440, "height": 900, "minWidth": 960, "minHeight": 740 }], "security": { "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: ipc: http://ipc.localhost; font-src 'self' data:; worker-src 'self' blob:" } },
+ "bundle": { "active": false }
+}

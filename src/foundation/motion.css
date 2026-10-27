@@ -1,0 +1,101 @@
+/* Arcádia motion layer — presentation only.
+   Uses the individual `scale` / `translate` / `rotate` properties so it composes with any `transform`
+   a component already uses for layout (tooltips, world labels, docks). Respects reduced motion. */
+
+:root{
+  --m-spring:cubic-bezier(.34,1.56,.64,1);
+  --m-out:cubic-bezier(.2,.8,.2,1);
+  --m-fast:110ms;
+  --m-base:220ms;
+  --m-slow:420ms;
+}
+
+/* ---------- every button: colour easing + tactile press ---------- */
+/* :root prefix outranks the older `button,select{transition:…}` rule, which loads after this file. */
+:root :is(button,[role="button"],.room-tag,.rp-agent-tag,.nucleus-tag){
+  transition:
+    background-color var(--m-base) var(--m-out),
+    color var(--m-base) var(--m-out),
+    border-color var(--m-base) var(--m-out),
+    box-shadow var(--m-base) var(--m-out),
+    opacity var(--m-base) var(--m-out),
+    filter var(--m-base) var(--m-out),
+    scale var(--m-base) var(--m-spring),
+    translate var(--m-base) var(--m-spring);
+}
+button:not(:disabled):active,[role="button"]:active{scale:.96;transition-duration:var(--m-fast)}
+button svg{transition:scale var(--m-base) var(--m-spring),rotate var(--m-base) var(--m-spring),translate var(--m-base) var(--m-spring)}
+button:disabled{filter:saturate(.6)}
+
+/* ---------- compact controls: springy lift + icon pop ---------- */
+:is(.icon-button,.quick-dock button,.dock button,.world-switch button,.segmented button,.search-button,.back-button,
+    .quick-action-trigger,.cc-button,.cc-icon-action,.text-button,.cc-text-button,.drawer-tabs button,.as-tabs button,
+    .companion-toggle,.notifications-button,.nav-options-toggle,.nav-select-toggle,.avatar-stack button):not(:disabled):hover{
+  scale:1.045;translate:0 -1px;
+}
+:is(.icon-button,.quick-dock button,.dock button,.search-button,.quick-action-trigger,.back-button,.companion-toggle,.notifications-button):not(:disabled):hover svg{
+  scale:1.12;rotate:-6deg;
+}
+.back-button:not(:disabled):hover svg{rotate:0deg;translate:-3px 0}
+:is(.icon-button,.quick-dock button,.dock button,.world-switch button,.segmented button,.search-button,.back-button,
+    .quick-action-trigger,.cc-button,.cc-icon-action,.text-button,.cc-text-button,.companion-toggle):not(:disabled):active{scale:.94}
+
+/* notification bell: a little ring when hovered */
+.notifications-button:hover svg{animation:m-ring .6s var(--m-out)}
+@keyframes m-ring{0%{rotate:0}20%{rotate:14deg}40%{rotate:-11deg}60%{rotate:7deg}80%{rotate:-4deg}100%{rotate:0}}
+
+/* ---------- sidebar navigation: slide, icon nudge, animated active marker ---------- */
+.nav-item:not(:disabled):hover{translate:2px 0}
+.nav-item:not(:disabled):hover svg{scale:1.1}
+.nav-item.active svg{scale:1.06}
+.nav-item.active:before{animation:m-marker var(--m-slow) var(--m-spring) both}
+@keyframes m-marker{from{scale:1 0;opacity:0}to{scale:1 1;opacity:1}}
+.nav-item.active{animation:m-select var(--m-slow) var(--m-out)}
+@keyframes m-select{from{filter:brightness(1.35)}to{filter:none}}
+
+/* quick dock: active button breathes in */
+.quick-dock button.active{animation:m-pop var(--m-slow) var(--m-spring)}
+@keyframes m-pop{0%{scale:.86}100%{scale:1}}
+
+/* ---------- segmented / world switch: selected pill settles with a spring ---------- */
+:is(.segmented,.world-switch) button.selected{animation:m-pop var(--m-slow) var(--m-spring)}
+
+/* ---------- wide rows and cards: lift with soft shadow ---------- */
+:is(.entity-card,.detail-card,.connection-card,.notification-card,.preview-list button,.quick-action-menu button,.cc-section-nav button){
+  transition:background-color var(--m-base) var(--m-out),border-color var(--m-base) var(--m-out),box-shadow var(--m-base) var(--m-out),translate var(--m-base) var(--m-spring),scale var(--m-base) var(--m-spring);
+}
+:is(.entity-card,.detail-card,.connection-card):hover{translate:0 -3px;box-shadow:0 14px 32px #0a16281f}
+:is(.preview-list button,.quick-action-menu button,.cc-section-nav button):not(:disabled):hover{translate:3px 0}
+:is(.preview-list button,.quick-action-menu button):not(:disabled):hover svg:last-child{translate:3px 0}
+
+/* ---------- world labels: springy pop, chevron slides ---------- */
+:is(.room-tag,.rp-agent-tag,.nucleus-tag):hover{scale:1.06;translate:0 -2px;box-shadow:0 10px 26px #0613241f}
+:is(.room-tag,.rp-agent-tag,.nucleus-tag):active{scale:.97;transition-duration:var(--m-fast)}
+:is(.room-tag,.nucleus-tag):hover svg:last-child{translate:3px 0}
+.room-tag .room-marker{transition:scale var(--m-base) var(--m-spring)}
+.room-tag:hover .room-marker{scale:1 1.35}
+
+/* ---------- glass sheen sweeping across glass controls on hover ---------- */
+/* .back-button is already absolutely positioned; the others become the containing block for the sheen. */
+:is(.search-button,.quick-action-trigger,.icon-button.glass){position:relative}
+/* The sheen moves its own background, so no overflow clipping is needed (tooltips inside stay visible). */
+:is(.search-button,.back-button,.quick-action-trigger,.icon-button.glass)::after{
+  content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(105deg,transparent 40%,#ffffff30 50%,transparent 60%) no-repeat;
+  background-size:300% 100%;background-position:120% 0;opacity:0;
+}
+:is(.search-button,.back-button,.quick-action-trigger,.icon-button.glass):hover::after{animation:m-sheen .8s var(--m-out)}
+@keyframes m-sheen{0%{background-position:120% 0;opacity:1}100%{background-position:-20% 0;opacity:0}}
+
+/* ---------- keyboard focus: ring that blooms once ---------- */
+:is(button,[role="button"]):focus-visible{animation:m-focus .5s var(--m-out)}
+@keyframes m-focus{0%{box-shadow:0 0 0 0 #5ab8ff80}100%{box-shadow:0 0 0 4px #5ab8ff00}}
+
+/* ---------- surfaces entering ---------- */
+:is(.content-panel,.quick-action-menu){animation:m-rise var(--m-base) var(--m-out)}
+@keyframes m-rise{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;scale:none!important;translate:none!important;rotate:none!important}
+  button,[role="button"]{transition-property:background-color,color,border-color,box-shadow,opacity!important}
+}

@@ -1,0 +1,74 @@
+import {chromium} from '@playwright/test';
+import assert from 'node:assert/strict';
+import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+const out='review/computer-memory-v1',phase=process.argv[2]||'first';
+let term='';
+const report={phase,checks:[],status:'RUNNING',scope:'synthetic isolated memory QA; no provider or personal scan'};
+const browser=await chromium.connectOverCDP('http://127.0.0.1:9356');
+const page=browser.contexts()[0].pages()[0];
+const invoke=async(command,args={})=>{const r=await page.evaluate(({command,args})=>window.__TAURI_INTERNALS__.invoke(command,args).then(value=>({ok:true,value}),error=>({ok:false,error})),{command,args});if(!r.ok)throw Object.assign(new Error(`${command}/${args.input?.action||''}: ${r.error?.message||'IPC error'}`),r.error);return r.value};
+const ws=input=>invoke('workspace_request',{input}),km=input=>invoke('knowledge_request',{input});
+const wait=async(fn)=>{for(let i=0;i<120;i++){const value=await fn();if(value)return value;await page.waitForTimeout(250)}throw Error('Timed out waiting for QA state')};
+const search=text=>ws({action:'search',query:{text,sourceIds:[],projectIds:[],limit:10}});
+const command=async text=>{await page.keyboard.press('Control+k');await page.getByLabel('Buscar na Arcádia',{exact:true}).fill(text);await page.getByRole('option').filter({hasText:text}).first().click()};
+try {
+ await page.waitForFunction(()=>location.protocol!=='chrome-error:');
+ await wait(async()=>(await invoke('backend_health')).status==='READY');
+ if(phase==='first'){
+  term='MemoriaQA'+Date.now();
+  const initial=await invoke('get_bootstrap',{agentOffset:0,projectOffset:0});
+  report.initialAgentCount=initial.agents?.length;
+  const project=await invoke('create_project',{input:{name:'Memória QA '+Date.now(),roomIds:[]}});
+  const agent=await invoke('create_agent',{input:{name:'Memória QA Agent',role:'QA',projectId:project.id,withEmbodiment:true}});
+  const folder=resolve(out,'qa-source-'+project.id);mkdirSync(folder,{recursive:true});writeFileSync(folder+'/decision.md',`# Decisão antiga\nEscolhemos SQLite local para o projeto ${term}.\n`);writeFileSync(folder+'/.env','SYNTHETIC_EXCLUDED_VALUE');
+  await command('Abrir fontes do computador');
+  await page.getByRole('button',{name:'Adicionar pasta',exact:true}).click();
+  await page.getByLabel('Nome da fonte',{exact:true}).fill('Fonte de memória QA');await page.getByLabel('Caminho da pasta',{exact:true}).fill(folder);
+  await page.getByRole('group',{name:'Relacionar a Projects'}).getByLabel(project.name,{exact:true}).check();
+  await page.getByRole('button',{name:'Registrar fonte',exact:true}).click();
+  const source=await wait(async()=> (await ws({action:'list'})).find(s=>s.canonicalPath.toLowerCase()===folder.toLowerCase()));
+  const article=page.locator('.memory-source-list article').filter({hasText:folder});
+  await article.getByRole('button',{name:'Indexar agora',exact:true}).click();
+  await wait(async()=>(await ws({action:'jobs'})).some(j=>j.sourceId===source.id&&j.state==='COMPLETE'));
+  const hits=await search(term);assert.equal(hits.length,1);const reference=hits[0].source;
+  assert.equal((await search('SYNTHETIC_EXCLUDED_VALUE')).length,0);report.checks.push('UI_register_project_source_index_and_exclusions');
+  await page.keyboard.press('Control+k');await page.getByLabel('Buscar na Arcádia',{exact:true}).fill(term);await page.getByRole('option').filter({hasText:'decision.md'}).click();
+  await page.getByLabel('Trecho da fonte').locator('pre').waitFor();assert.match(await page.getByLabel('Trecho da fonte').locator('pre').innerText(),/SQLite local/);report.checks.push('CtrlK_document_to_current_source_inspector');
+  await ws({action:'grant',subjectId:'adca0000-0000-4000-8000-000000000001',sourceId:source.id,capability:'workspace.read',decision:'ASK'});
+  await wait(async()=>await page.getByLabel('Trecho da fonte').locator('pre').count()===0);
+  await page.getByRole('button',{name:'Solicitar leitura aprovada',exact:true}).click();await page.getByRole('button',{name:'Aprovar esta leitura',exact:true}).click();await page.getByLabel('Trecho da fonte').locator('pre').waitFor();report.checks.push('ASK_UI_requires_explicit_approval_and_rereads');
+  report.lateResponseDelayTest='UNAVAILABLE_NON_WRITABLE_TAURI_INVOKE';
+  await ws({action:'grant',subjectId:'adca0000-0000-4000-8000-000000000001',sourceId:source.id,capability:'workspace.read',decision:'ALLOW'});
+  const memory=await km({action:'propose',kind:'DECISION',content:`Decisão ${term}: SQLite local.`,evidence:[reference]});assert.equal(memory.status,'PROPOSED');
+  const confirmed=await km({action:'confirm',id:memory.id,expectedUpdatedAt:memory.updatedAt});
+  writeFileSync(folder+'/decision.md',`# Decisão atual\nMudamos para SQLite revisado no ${term}.\n`);
+  const stale=await ws({action:'read',reference}).then(()=>null,e=>e);assert.equal(stale?.code,'SOURCE_CHANGED');
+  assert.match((await ws({action:'history',reference})).content,/Escolhemos SQLite/);
+  const index=await ws({action:'start',sourceId:source.id});await wait(async()=>(await ws({action:'jobs'})).some(j=>j.jobId===index.jobId&&j.state==='COMPLETE'));
+  const current=(await search(term))[0].source;assert.notEqual(current.hash,reference.hash);assert.match((await ws({action:'read',reference:current})).content,/revisado/);report.checks.push('changed_source_rejected_history_explicit_and_reindex_new_hash');
+  await invoke('start_agent',{agentId:agent.id});
+  for(let i=0;i<100;i++)writeFileSync(folder+`/pause-${i}.md`,'Synthetic pause fixture');
+  const interrupted=await ws({action:'start',sourceId:source.id});await ws({action:'control',id:interrupted.jobId,state:'PAUSED'});
+  const saved={term,projectId:project.id,agentId:agent.id,sourceId:source.id,sourceRevision:source.policyRevision,memoryId:confirmed.id,reference:current,oldReference:reference,jobId:interrupted.jobId,folder};
+  writeFileSync(out+'/native-reference.json',JSON.stringify(saved,null,2));
+  report.checks.push('persistent_memory_confirmed_and_index_paused_for_restart');
+ }else{
+  const saved=JSON.parse(readFileSync(out+'/native-reference.json','utf8'));term=saved.term;
+  assert.equal((await invoke('get_project',{projectId:saved.projectId})).id,saved.projectId);
+  const agent=await invoke('get_agent',{agentId:saved.agentId});assert.equal(agent.runtimeState,'STOPPED');assert.equal(agent.presence,'OFFLINE');
+  const m=await km({action:'get',id:saved.memoryId});assert.equal(m.status,'CONFIRMED');
+  assert.ok((await km({action:'evidence',id:m.id})).some(e=>e.sourceRef?.revisionId===saved.oldReference.revisionId));
+  const j=(await ws({action:'jobs'})).find(j=>j.jobId===saved.jobId);assert.ok(['PAUSED','INTERRUPTED'].includes(j.state));
+  await ws({action:'control',id:j.jobId,state:'QUEUED'});await wait(async()=>(await ws({action:'jobs'})).some(v=>v.jobId===j.jobId&&v.state==='COMPLETE'));
+  assert.equal((await search(term))[0].source.hash,saved.reference.hash);report.checks.push('native_restart_UUID_memory_evidence_hash_job_resume_runtime_recovery');
+  await page.keyboard.press('Control+k');await page.getByLabel('Buscar na Arcádia',{exact:true}).fill(term);await page.getByRole('option').filter({hasText:'decision.md'}).waitFor();
+  await ws({action:'disable',id:saved.sourceId,revision:saved.sourceRevision});
+  await wait(async()=>await page.getByRole('option').filter({hasText:'decision.md'}).count()===0);
+  assert.equal((await search(term)).length,0);assert.ok(await ws({action:'read',reference:saved.reference}).then(()=>false,()=>true));report.checks.push('revocation_clears_open_palette_and_blocks_old_reference');
+  await km({action:'archive',id:m.id,expectedUpdatedAt:m.updatedAt});assert.equal((await km({action:'list',query:term,limit:10})).length,0);report.checks.push('forget_removes_retrieval');
+  await page.keyboard.press('Escape');await command('Abrir fontes do computador');
+ }
+ report.status='PASS';
+}catch(e){report.status='FAIL';report.error=String(e?.message||e);throw e}
+finally{writeFileSync(out+'/native-'+phase+'.json',JSON.stringify(report,null,2));await browser.close()}

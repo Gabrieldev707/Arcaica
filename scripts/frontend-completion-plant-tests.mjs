@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {Box3} from 'three';import {loadGLB} from './frontend-completion-geometry.mjs';
+const room=process.argv.includes('--room')?process.argv[process.argv.indexOf('--room')+1]:'workshop';const version=process.argv.includes('--version')?process.argv[process.argv.indexOf('--version')+1]:'v1';
+test(`${room} botanical surfaces stand above the existing finished Room floor`,async()=>{const s=await loadGLB(`public/assets/arcadia/completion-${version}-${room}.glb`);let leaves=0;s.traverse(o=>{if(o.isMesh&&!Array.isArray(o.material)&&/Leaf/.test(o.material.name)){leaves++;assert.ok(new Box3().setFromObject(o,true).min.y>=.373,`Buried vegetation ${o.name}`);}});assert.ok(leaves>0);});

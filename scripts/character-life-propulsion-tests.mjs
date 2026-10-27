@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {stat} from 'node:fs/promises';import {loadLifeModules} from './character-life-test-loader.mjs';
+let motion;try{await stat('src/world/characterLife/motion.ts');({motion}=await loadLifeModules(['src/world/characterLife/motion.ts']));}catch(e){if(e.code!=='ENOENT')throw e;}
+const sample=()=>({previous:[0,0,0],initialized:false,speed:0,acceleration:0,distance:0});
+test('motion/drive implementation exists',()=>assert.ok(motion,'Motion/drive missing'));
+test('effective displacement drives propulsion; initialization, invalid samples and braking are bounded', {skip:!motion},()=>{
+ const out=sample();motion.updateMotion(out,[100,2,100],.016,true);assert.equal(out.speed,0);assert.equal(out.acceleration,0);assert.equal(out.distance,0);const before=structuredClone(out);for(const dt of [0,-1,Infinity,NaN]){motion.updateMotion(out,[200,4,200],dt,true);assert.deepEqual(out,before);}motion.updateMotion(out,[100.04,2,100],.04,true);assert.ok(out.speed>0&&out.speed<1);assert.ok(Math.abs(out.distance-.04)<1e-8);const drive={value:0,length:0,alpha:0};motion.deriveDrive(drive,out,1,.4);assert.ok(drive.value>.32&&drive.value<=1);for(let i=0;i<100;i++)motion.updateMotion(out,[100.04,2,100],.04,false);motion.deriveDrive(drive,out,1,.4);assert.ok(Math.abs(drive.value-.32)<1e-6);assert.ok(drive.alpha>0&&drive.alpha<.4);motion.deriveDrive(drive,out,1,0);assert.equal(drive.length,0);
+});

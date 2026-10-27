@@ -1,0 +1,113 @@
+use arcadia_lib::{db::{self,Db},domain::access::LOCAL_USER,services::{monitoring::MonitoringService,ProjectService,indexer::Indexer},repositories::monitoring as repo};
+fn rt()->tokio::runtime::Runtime{tokio::runtime::Builder::new_current_thread().enable_time().build().unwrap()}
+
+#[test]
+fn discovers_only_real_candidates_and_associates_atomically_without_duplicate_projects(){
+ let dir=tempfile::tempdir_in(env!("CARGO_MANIFEST_DIR")).unwrap();let root=dir.path().join("projects");std::fs::create_dir(&root).unwrap();
+ for name in ["Atlas","empty","node_modules"]{std::fs::create_dir(root.join(name)).unwrap()}
+ std::fs::write(root.join("Atlas/package.json"),"{}").unwrap();std::fs::write(root.join("node_modules/package.json"),"{}").unwrap();
+ let path=dir.path().join("qa.db");let db=Db::open(&path).unwrap();let mut c=db::open_connection(&path).unwrap();let m=MonitoringService::register_root(&mut c,"Projetos",root.to_str().unwrap()).unwrap();
+ rt().block_on(MonitoringService::scan(db.clone(),m.source_id.clone())).unwrap();let candidates=MonitoringService::candidates(&c,&m.source_id).unwrap();assert_eq!(candidates.len(),1);let candidate=&candidates[0];assert_eq!(candidate.display_name,"Atlas");
+ assert_eq!(c.query_row("SELECT count(*) FROM indexed_documents",[],|r|r.get::<_,i64>(0)).unwrap(),0);
+ c.execute_batch("CREATE TRIGGER reject_association BEFORE INSERT ON events WHEN NEW.type='PROJECT_DISCOVERY_ASSOCIATED' BEGIN SELECT RAISE(ABORT,'QA reject'); END").unwrap();
+ assert!(MonitoringService::associate(&mut c,&candidate.id,None,"Atlas",&candidate.updated_at).is_err());
+ assert_eq!(c.query_row("SELECT count(*) FROM projects",[],|r|r.get::<_,i64>(0)).unwrap(),0);assert_eq!(c.query_row("SELECT count(*) FROM workspace_sources",[],|r|r.get::<_,i64>(0)).unwrap(),1);c.execute_batch("DROP TRIGGER reject_association").unwrap();
+ let a=MonitoringService::associate(&mut c,&candidate.id,None,"Atlas",&candidate.updated_at).unwrap();let again=MonitoringService::associate(&mut c,&candidate.id,None,"Atlas",&candidate.updated_at).unwrap();assert_eq!(a.project_id,again.project_id);assert_eq!(a.source_id,again.source_id);
+ assert_eq!(c.query_row("SELECT count(*) FROM projects",[],|r|r.get::<_,i64>(0)).unwrap(),1);assert_eq!(c.query_row("SELECT count(*) FROM project_sources WHERE project_id=?1",[a.project_id],|r|r.get::<_,i64>(0)).unwrap(),1);assert_eq!(c.query_row("PRAGMA foreign_key_check",[],|_|Ok(())).optional().unwrap(),None);
+}
+use rusqlite::OptionalExtension;
+
+#[test]
+fn existing_project_reuse_revocation_and_replaced_folder_fail_closed(){
+ let dir=tempfile::tempdir_in(env!("CARGO_MANIFEST_DIR")).unwrap();let root=dir.path().join("root");std::fs::create_dir_all(root.join("A")).unwrap();std::fs::write(root.join("A/Cargo.toml"),"[package]").unwrap();let path=dir.path().join("qa.db");let db=Db::open(&path).unwrap();let mut c=db::open_connection(&path).unwrap();
+ let m=MonitoringService::register_root(&mut c,"Root",root.to_str().unwrap()).unwrap();rt().block_on(MonitoringService::scan(db.clone(),m.source_id.clone())).unwrap();let candidate=MonitoringService::candidates(&c,&m.source_id).unwrap().remove(0);let p=ProjectService::create(&mut c,"Existing",&[],None).unwrap();
+ arcadia_lib::services::access::AccessService::set_grant(&mut c,LOCAL_USER,LOCAL_USER,&m.source_id,None,"workspace.discover","DENY").unwrap();assert!(MonitoringService::associate(&mut c,&candidate.id,Some(&p.id),"ignored",&candidate.updated_at).is_err());
+ arcadia_lib::services::access::AccessService::set_grant(&mut c,LOCAL_USER,LOCAL_USER,&m.source_id,None,"workspace.discover","ALLOW").unwrap();
+ std::fs::rename(root.join("A"),root.join("old-A")).unwrap();std::fs::create_dir(root.join("A")).unwrap();assert!(MonitoringService::associate(&mut c,&candidate.id,Some(&p.id),"ignored",&candidate.updated_at).is_err());
+ std::fs::remove_dir(root.join("A")).unwrap();std::fs::rename(root.join("old-A"),root.join("A")).unwrap();let a=MonitoringService::associate(&mut c,&candidate.id,Some(&p.id),"ignored",&candidate.updated_at).unwrap();assert_eq!(a.project_id,p.id);assert_eq!(c.query_row("SELECT count(*) FROM projects",[],|r|r.get::<_,i64>(0)).unwrap(),1);
+}
+
+#[test]
+fn monitor_converges_create_edit_delete_pause_and_reopen(){
+ let dir=tempfile::tempdir_in(env!("CARGO_MANIFEST_DIR")).unwrap();let root=dir.path().join("root");std::fs::create_dir_all(root.join("Project")).unwrap();std::fs::write(root.join("Project/package.json"),"{}").unwrap();std::fs::write(root.join("Project/a.md"),"first searchable").unwrap();let path=dir.path().join("qa.db");let db=Db::open(&path).unwrap();let mut c=db::open_connection(&path).unwrap();let runtime=rt();
+ let m=MonitoringService::register_root(&mut c,"Root",root.to_str().unwrap()).unwrap();runtime.block_on(MonitoringService::scan(db.clone(),m.source_id.clone())).unwrap();let candidate=MonitoringService::candidates(&c,&m.source_id).unwrap().remove(0);let a=MonitoringService::associate(&mut c,&candidate.id,None,"Project",&candidate.updated_at).unwrap();
+ runtime.block_on(MonitoringService::scan(db.clone(),a.source_id.clone())).unwrap();let revisions:i64=c.query_row("SELECT count(*) FROM document_revisions",[],|r|r.get(0)).unwrap();let events:i64=c.query_row("SELECT count(*) FROM events",[],|r|r.get(0)).unwrap();
+ runtime.block_on(MonitoringService::scan(db.clone(),a.source_id.clone())).unwrap();assert_eq!(c.query_row("SELECT count(*) FROM document_revisions",[],|r|r.get::<_,i64>(0)).unwrap(),revisions);assert_eq!(c.query_row("SELECT count(*) FROM events",[],|r|r.get::<_,i64>(0)).unwrap(),events);
+ std::fs::write(root.join("Project/a.md"),"updated searchable text").unwrap();std::fs::write(root.join("Project/b.md"),"new text").unwrap();runtime.block_on(MonitoringService::scan(db.clone(),a.source_id.clone())).unwrap();assert!(c.query_row("SELECT count(*) FROM document_chunks WHERE content LIKE '%updated searchable%'",[],|r|r.get::<_,i64>(0)).unwrap()>0);
+ std::fs::remove_file(root.join("Project/b.md")).unwrap();runtime.block_on(MonitoringService::scan(db.clone(),a.source_id.clone())).unwrap();assert_eq!(c.query_row("SELECT state FROM indexed_documents WHERE relative_path='b.md'",[],|r|r.get::<_,String>(0)).unwrap(),"MISSING");
+ MonitoringService::set_enabled(&mut c,&a.source_id,false).unwrap();assert!(runtime.block_on(MonitoringService::scan(db.clone(),a.source_id.clone())).is_err());drop(c);drop(db);let reopened=Db::open(&path).unwrap();let mut c=db::open_connection(&path).unwrap();assert!(!repo::get(&c,&a.source_id).unwrap().unwrap().enabled);MonitoringService::set_enabled(&mut c,&a.source_id,true).unwrap();
+ let j=Indexer::start(&mut c,LOCAL_USER,&a.source_id).unwrap();Indexer::control(&mut c,&j.job_id,"PAUSED").unwrap();assert!(!repo::get(&c,&a.source_id).unwrap().unwrap().enabled);drop(reopened);
+}
+
+#[test]
+fn partial_inventory_revoked_access_and_invalid_ids_preserve_previous_knowledge(){
+ let dir=tempfile::tempdir_in(env!("CARGO_MANIFEST_DIR")).unwrap();let root=dir.path().join("root");std::fs::create_dir_all(root.join("Known")).unwrap();std::fs::write(root.join("Known/go.mod"),"module test").unwrap();let path=dir.path().join("qa.db");let db=Db::open(&path).unwrap();let mut c=db::open_connection(&path).unwrap();let runtime=rt();let m=MonitoringService::register_root(&mut c,"Root",root.to_str().unwrap()).unwrap();runtime.block_on(MonitoringService::scan(db.clone(),m.source_id.clone())).unwrap();
+ std::fs::remove_file(root.join("Known/go.mod")).unwrap();for i in 0..2001{std::fs::create_dir(root.join(format!("empty-{i}"))).unwrap()}
+ let scan=runtime.block_on(MonitoringService::scan(db.clone(),m.source_id.clone())).unwrap();assert_eq!(scan.state,"PARTIAL");assert_eq!(MonitoringService::candidates(&c,&m.source_id).unwrap()[0].state,"DETECTED");
+ assert!(runtime.block_on(MonitoringService::scan(db.clone(),"../invalid".into())).is_err());
+ arcadia_lib::services::access::AccessService::set_grant(&mut c,LOCAL_USER,LOCAL_USER,&m.source_id,None,"workspace.discover","DENY").unwrap();assert!(runtime.block_on(MonitoringService::scan(db.clone(),m.source_id.clone())).is_err());assert_eq!(repo::get(&c,&m.source_id).unwrap().unwrap().state,"UNAVAILABLE");assert!(MonitoringService::candidates(&c,&m.source_id).is_err());
+}
+
+#[test]
+fn persistent_candidate_budget_never_grows_without_bound_and_ignore_is_stable(){
+ let dir=tempfile::tempdir().unwrap();let path=dir.path().join("qa.db");let _db=Db::open(&path).unwrap();let mut c=db::open_connection(&path).unwrap();
+ // Repository constraint test uses a synthetic source and no filesystem work.
+ c.execute("INSERT INTO workspace_sources(id,display_name,canonical_path,platform,volume,status,policy_revision,exclusion_policy_json,created_at,updated_at) VALUES('qa-root','QA','qa','windows','qa','ENABLED',1,'[]','2026','2026')",[]).unwrap();
+ let tx=c.transaction().unwrap();for n in 0..500{assert!(repo::observe(&tx,"qa-root",&format!("p{n}"),"P",&format!("id{n}"),"Cargo.toml","scan","2026").unwrap())}assert!(!repo::observe(&tx,"qa-root","overflow","Overflow","overflow","Cargo.toml","scan","2026").unwrap());assert!(repo::observe(&tx,"qa-root","p0","P","id0","Cargo.toml","scan2","2027").unwrap());tx.commit().unwrap();let candidate=repo::candidates(&c,"qa-root").unwrap().remove(0);repo::ignore(&c,&candidate.id,"2028").unwrap();repo::missing(&c,"qa-root","not-seen","2029").unwrap();assert_eq!(repo::candidate_by_id(&c,&candidate.id).unwrap().unwrap().state,"IGNORED");assert_eq!(repo::candidates(&c,"qa-root").unwrap().len(),500);
+}
+
+#[test]
+fn already_registered_child_reuses_source_and_replacement_is_explicitly_blocked(){
+ use arcadia_lib::{services::workspace::WorkspaceService,domain::workspace::SourceInput};
+ let dir=tempfile::tempdir_in(env!("CARGO_MANIFEST_DIR")).unwrap();let root=dir.path().join("root");std::fs::create_dir_all(root.join("A")).unwrap();std::fs::write(root.join("A/package.json"),"{}").unwrap();let path=dir.path().join("qa.db");let db=Db::open(&path).unwrap();let mut c=db::open_connection(&path).unwrap();let runtime=rt();let m=MonitoringService::register_root(&mut c,"Root",root.to_str().unwrap()).unwrap();
+ let existing=WorkspaceService::register(&mut c,&SourceInput{display_name:"Already registered".into(),selected_path:root.join("A").to_str().unwrap().into(),project_ids:vec![],capabilities:vec![]}).unwrap();runtime.block_on(MonitoringService::scan(db.clone(),m.source_id.clone())).unwrap();let candidate=MonitoringService::candidates(&c,&m.source_id).unwrap().remove(0);
+ c.execute("UPDATE workspace_sources SET created_at='2020-01-01T00:00:00Z' WHERE id=?1",[&existing.id]).unwrap();
+ let started=chrono::Utc::now();let association=MonitoringService::associate(&mut c,&candidate.id,None,"A",&candidate.updated_at).unwrap();assert_eq!(association.source_id,existing.id);assert_eq!(c.query_row("SELECT count(*) FROM workspace_sources",[],|r|r.get::<_,i64>(0)).unwrap(),2);
+ let occurred:String=c.query_row("SELECT occurred_at FROM events WHERE type='PROJECT_DISCOVERY_ASSOCIATED'",[],|r|r.get(0)).unwrap();assert!(chrono::DateTime::parse_from_rfc3339(&occurred).unwrap()>=started,"association must not use historical source creation time");
+ assert_eq!(repo::candidate_by_id(&c,&candidate.id).unwrap().unwrap().updated_at,occurred);assert_eq!(repo::get(&c,&existing.id).unwrap().unwrap().updated_at,occurred);
+ std::fs::rename(root.join("A"),root.join("old-A")).unwrap();std::fs::create_dir(root.join("A")).unwrap();std::fs::write(root.join("A/package.json"),"{}").unwrap();runtime.block_on(MonitoringService::scan(db.clone(),m.source_id.clone())).unwrap();let changed=MonitoringService::candidates(&c,&m.source_id).unwrap().into_iter().find(|c|c.relative_path=="A").unwrap();let dto=serde_json::to_value(&changed).unwrap();assert_eq!(dto["blockedReason"],"SOURCE_IDENTITY_CHANGED");assert!(MonitoringService::associate(&mut c,&changed.id,None,"A2",&changed.updated_at).is_err());assert_eq!(c.query_row("SELECT count(*) FROM projects",[],|r|r.get::<_,i64>(0)).unwrap(),1);
+}
+
+#[test]
+#[cfg(windows)]
+fn inaccessible_marker_is_partial_and_never_erases_the_candidate(){
+ let dir=tempfile::tempdir_in(env!("CARGO_MANIFEST_DIR")).unwrap();let root=dir.path().join("root");let project=root.join("A");std::fs::create_dir_all(project.join(".git")).unwrap();let outside=dir.path().join("outside");std::fs::create_dir(&outside).unwrap();let path=dir.path().join("qa.db");let db=Db::open(&path).unwrap();let mut c=db::open_connection(&path).unwrap();let runtime=rt();let m=MonitoringService::register_root(&mut c,"Root",root.to_str().unwrap()).unwrap();runtime.block_on(MonitoringService::scan(db.clone(),m.source_id.clone())).unwrap();std::fs::remove_dir(project.join(".git")).unwrap();
+ let result=std::process::Command::new("cmd").args(["/c","mklink","/J"]).arg(project.join(".git")).arg(&outside).output().unwrap();assert!(result.status.success());let scan=runtime.block_on(MonitoringService::scan(db,m.source_id.clone())).unwrap();let state=MonitoringService::candidates(&c,&m.source_id).unwrap().remove(0).state;std::fs::remove_dir(project.join(".git")).unwrap();assert_eq!(scan.state,"PARTIAL");assert_eq!(state,"DETECTED");
+}
+
+#[test]
+fn restart_resumes_only_monitor_owned_jobs_with_current_authority(){
+ let dir=tempfile::tempdir_in(env!("CARGO_MANIFEST_DIR")).unwrap();let root=dir.path().join("root");std::fs::create_dir_all(root.join("A")).unwrap();std::fs::write(root.join("A/package.json"),"{}").unwrap();std::fs::write(root.join("A/a.md"),"restart local content").unwrap();let path=dir.path().join("qa.db");let db=Db::open(&path).unwrap();let mut c=db::open_connection(&path).unwrap();let runtime=rt();
+ let m=MonitoringService::register_root(&mut c,"Root",root.to_str().unwrap()).unwrap();runtime.block_on(MonitoringService::scan(db.clone(),m.source_id.clone())).unwrap();let candidate=MonitoringService::candidates(&c,&m.source_id).unwrap().remove(0);let a=MonitoringService::associate(&mut c,&candidate.id,None,"A",&candidate.updated_at).unwrap();
+ let owned=Indexer::start(&mut c,LOCAL_USER,&a.source_id).unwrap();repo::outcome(&c,&a.source_id,"INDEXING",None,None,Some(&owned.job_id),&chrono::Utc::now().to_rfc3339()).unwrap();drop(c);drop(db);
+ let db=Db::open(&path).unwrap();let mut c=db::open_connection(&path).unwrap();assert_eq!(Indexer::job(&c,&owned.job_id).unwrap().state,"INTERRUPTED");runtime.block_on(MonitoringService::scan(db.clone(),a.source_id.clone())).unwrap();assert_eq!(Indexer::job(&c,&owned.job_id).unwrap().state,"COMPLETE");assert_eq!(c.query_row("SELECT count(*) FROM index_jobs",[],|r|r.get::<_,i64>(0)).unwrap(),1);
+ let manual=Indexer::start(&mut c,LOCAL_USER,&a.source_id).unwrap();drop(c);drop(db);let db=Db::open(&path).unwrap();let mut c=db::open_connection(&path).unwrap();runtime.block_on(MonitoringService::scan(db.clone(),a.source_id.clone())).unwrap();assert_eq!(Indexer::job(&c,&manual.job_id).unwrap().state,"INTERRUPTED");
+ repo::outcome(&c,&a.source_id,"INDEXING",None,None,Some(&manual.job_id),&chrono::Utc::now().to_rfc3339()).unwrap();arcadia_lib::services::access::AccessService::set_grant(&mut c,LOCAL_USER,LOCAL_USER,&a.source_id,None,"workspace.index","DENY").unwrap();assert!(runtime.block_on(MonitoringService::scan(db,a.source_id.clone())).is_err());assert_eq!(Indexer::job(&c,&manual.job_id).unwrap().state,"INTERRUPTED");assert_eq!(repo::get(&c,&a.source_id).unwrap().unwrap().state,"UNAVAILABLE");
+}
+
+#[test]
+fn pause_rollback_does_not_cancel_runtime_before_commit(){
+ use arcadia_lib::runtime::index_jobs::IndexLease;use std::sync::atomic::Ordering;
+ let dir=tempfile::tempdir_in(env!("CARGO_MANIFEST_DIR")).unwrap();let root=dir.path().join("root");std::fs::create_dir_all(root.join("A")).unwrap();std::fs::write(root.join("A/package.json"),"{}").unwrap();let path=dir.path().join("qa.db");let db=Db::open(&path).unwrap();let mut c=db::open_connection(&path).unwrap();let runtime=rt();let m=MonitoringService::register_root(&mut c,"Root",root.to_str().unwrap()).unwrap();runtime.block_on(MonitoringService::scan(db,m.source_id.clone())).unwrap();let candidate=MonitoringService::candidates(&c,&m.source_id).unwrap().remove(0);let a=MonitoringService::associate(&mut c,&candidate.id,None,"A",&candidate.updated_at).unwrap();let job=Indexer::start(&mut c,LOCAL_USER,&a.source_id).unwrap();repo::outcome(&c,&a.source_id,"INDEXING",None,None,Some(&job.job_id),&chrono::Utc::now().to_rfc3339()).unwrap();let lease=runtime.block_on(IndexLease::acquire(&job.job_id));let cancelled=lease.cancellation();
+ c.execute_batch("CREATE TRIGGER reject_monitor_change BEFORE INSERT ON events WHEN NEW.type='WORKSPACE_MONITOR_CHANGED' BEGIN SELECT RAISE(ABORT,'QA rollback'); END").unwrap();assert!(MonitoringService::set_enabled(&mut c,&a.source_id,false).is_err());assert!(repo::get(&c,&a.source_id).unwrap().unwrap().enabled);assert_eq!(Indexer::job(&c,&job.job_id).unwrap().state,"QUEUED");assert!(!cancelled.load(Ordering::Acquire),"rolled-back pause must not cancel the runtime lease");
+ c.execute_batch("DROP TRIGGER reject_monitor_change").unwrap();MonitoringService::set_enabled(&mut c,&a.source_id,false).unwrap();assert!(cancelled.load(Ordering::Acquire));assert_eq!(Indexer::job(&c,&job.job_id).unwrap().state,"PAUSED");drop(lease);
+}
+
+#[test]
+fn monitor_enqueue_and_ownership_roll_back_as_one_transaction(){
+ let dir=tempfile::tempdir_in(env!("CARGO_MANIFEST_DIR")).unwrap();let root=dir.path().join("root");std::fs::create_dir_all(root.join("A")).unwrap();std::fs::write(root.join("A/package.json"),"{}").unwrap();let path=dir.path().join("qa.db");let db=Db::open(&path).unwrap();let mut c=db::open_connection(&path).unwrap();let runtime=rt();let m=MonitoringService::register_root(&mut c,"Root",root.to_str().unwrap()).unwrap();runtime.block_on(MonitoringService::scan(db.clone(),m.source_id.clone())).unwrap();let candidate=MonitoringService::candidates(&c,&m.source_id).unwrap().remove(0);let a=MonitoringService::associate(&mut c,&candidate.id,None,"A",&candidate.updated_at).unwrap();
+ c.execute_batch("CREATE TRIGGER reject_job_binding BEFORE UPDATE ON workspace_monitors WHEN NEW.job_id IS NOT NULL BEGIN SELECT RAISE(ABORT,'QA binding rollback'); END").unwrap();assert!(runtime.block_on(MonitoringService::scan(db,a.source_id)).is_err());assert_eq!(c.query_row("SELECT count(*) FROM index_jobs",[],|r|r.get::<_,i64>(0)).unwrap(),0,"job creation must not commit before its monitor ownership");assert_eq!(c.query_row("SELECT count(*) FROM events WHERE type='INDEX_REQUESTED'",[],|r|r.get::<_,i64>(0)).unwrap(),0);
+}
+
+#[test]
+fn completed_owned_job_is_finalized_after_restart_without_duplicate_work(){
+ let dir=tempfile::tempdir_in(env!("CARGO_MANIFEST_DIR")).unwrap();let root=dir.path().join("root");std::fs::create_dir_all(root.join("A")).unwrap();std::fs::write(root.join("A/package.json"),"{}").unwrap();let path=dir.path().join("qa.db");let database=Db::open(&path).unwrap();let mut c=db::open_connection(&path).unwrap();let runtime=rt();let m=MonitoringService::register_root(&mut c,"Root",root.to_str().unwrap()).unwrap();runtime.block_on(MonitoringService::scan(database.clone(),m.source_id.clone())).unwrap();let candidate=MonitoringService::candidates(&c,&m.source_id).unwrap().remove(0);let a=MonitoringService::associate(&mut c,&candidate.id,None,"A",&candidate.updated_at).unwrap();let source=arcadia_lib::repositories::workspace::get(&c,&a.source_id).unwrap().unwrap();let(fingerprint,partial)=arcadia_lib::infrastructure::file_inventory::fingerprint(&source).unwrap();assert!(!partial);let job=Indexer::start(&mut c,LOCAL_USER,&a.source_id).unwrap();repo::outcome(&c,&a.source_id,"INDEXING",None,Some(&fingerprint),Some(&job.job_id),&chrono::Utc::now().to_rfc3339()).unwrap();runtime.block_on(Indexer::run(database.clone(),job.job_id.clone())).unwrap();drop(c);drop(database);
+ let database=Db::open(&path).unwrap();let c=db::open_connection(&path).unwrap();runtime.block_on(MonitoringService::scan(database,a.source_id.clone())).unwrap();assert_eq!(repo::get(&c,&a.source_id).unwrap().unwrap().state,"UPDATED");assert_eq!(c.query_row("SELECT count(*) FROM index_jobs",[],|r|r.get::<_,i64>(0)).unwrap(),1,"crash after COMPLETE but before monitor finalization must not duplicate a finished job");
+}
+
+#[test]
+fn interrupted_resume_rollback_preserves_job_and_hint_waits_for_commit(){
+ use std::sync::{Arc,atomic::{AtomicUsize,Ordering}};
+ let dir=tempfile::tempdir_in(env!("CARGO_MANIFEST_DIR")).unwrap();let root=dir.path().join("root");std::fs::create_dir_all(root.join("A")).unwrap();std::fs::write(root.join("A/package.json"),"{}").unwrap();let path=dir.path().join("qa.db");let database=Db::open(&path).unwrap();let mut c=db::open_connection(&path).unwrap();let runtime=rt();let m=MonitoringService::register_root(&mut c,"Root",root.to_str().unwrap()).unwrap();runtime.block_on(MonitoringService::scan(database.clone(),m.source_id.clone())).unwrap();let candidate=MonitoringService::candidates(&c,&m.source_id).unwrap().remove(0);let a=MonitoringService::associate(&mut c,&candidate.id,None,"A",&candidate.updated_at).unwrap();let job=Indexer::start(&mut c,LOCAL_USER,&a.source_id).unwrap();repo::outcome(&c,&a.source_id,"INDEXING",None,None,Some(&job.job_id),&chrono::Utc::now().to_rfc3339()).unwrap();drop(c);drop(database);let database=Db::open(&path).unwrap();let c=db::open_connection(&path).unwrap();c.execute_batch("CREATE TRIGGER reject_resumed_binding BEFORE UPDATE ON workspace_monitors WHEN NEW.job_id IS NOT NULL BEGIN SELECT RAISE(ABORT,'QA resume rollback'); END").unwrap();let hits=Arc::new(AtomicUsize::new(0));let count=hits.clone();assert!(runtime.block_on(MonitoringService::scan_with_hint(database.clone(),a.source_id.clone(),move||{count.fetch_add(1,Ordering::SeqCst);})).is_err());assert_eq!(hits.load(Ordering::SeqCst),0);assert_eq!(Indexer::job(&c,&job.job_id).unwrap().state,"INTERRUPTED");assert_eq!(c.query_row("SELECT count(*) FROM events WHERE type='INDEX_CONTROLLED'",[],|r|r.get::<_,i64>(0)).unwrap(),0);c.execute_batch("DROP TRIGGER reject_resumed_binding").unwrap();
+ let inspect_path=path.clone();let source=a.source_id.clone();let expected=job.job_id.clone();let count=hits.clone();runtime.block_on(MonitoringService::scan_with_hint(database,a.source_id,move||{let c=db::open_connection(&inspect_path).unwrap();assert_eq!(repo::get(&c,&source).unwrap().unwrap().job_id.as_deref(),Some(expected.as_str()));assert_eq!(Indexer::job(&c,&expected).unwrap().state,"QUEUED");count.fetch_add(1,Ordering::SeqCst);})).unwrap();assert_eq!(hits.load(Ordering::SeqCst),1);assert_eq!(Indexer::job(&c,&job.job_id).unwrap().state,"COMPLETE");assert_eq!(c.query_row("SELECT count(*) FROM index_jobs",[],|r|r.get::<_,i64>(0)).unwrap(),1);
+}

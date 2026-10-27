@@ -1,0 +1,49 @@
+/* Córtex occupies a place. Controls float over one uninterrupted volume. */
+.app.foundation .content-panel.cortex-workspace[data-surface=map]{inset:0;width:100%;max-width:none;height:100%;padding:0;overflow:hidden;background:#02060c;border:0;border-radius:0;font-family:'Segoe UI',system-ui,sans-serif}
+.app.foundation .cortex-workspace[data-surface=map] .cortex-map{position:absolute;inset:0;min-height:0;margin:0;z-index:0}
+.app.foundation .cortex-workspace[data-surface=map] .cortex-map .cortex-scene{width:100%;height:100%;min-height:0;background:radial-gradient(ellipse at 36% 48%,#153b4519,transparent 65%)}
+.cortex-workspace[data-surface=map] .cortex-map::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#02060cd9 0,transparent 210px,transparent calc(100% - 150px),#02060cd4);box-shadow:inset 0 0 90px #02060c66}
+.cortex-workspace[data-surface=map] .cortex-header{position:absolute;top:22px;left:28px;right:28px;z-index:10;pointer-events:none;align-items:flex-start}
+.cortex-workspace[data-surface=map] .cortex-header>div{pointer-events:auto}
+.cortex-workspace[data-surface=map] .cortex-header small{display:none}
+.cortex-workspace[data-surface=map] .cortex-header h1{font-size:25px;letter-spacing:-.7px;margin:0 0 4px;font-weight:500}
+.cortex-workspace[data-surface=map] .cortex-header p{font-size:12px;color:#9bb3c2}
+.cortex-workspace[data-surface=map] .cortex-header-actions{gap:5px;max-width:72%}
+.cortex-workspace[data-surface=map] .cortex-header-actions button{font-size:12px;padding:8px 11px;background:#07121b8a;backdrop-filter:blur(12px);border-color:#b0d8e41c}
+.cortex-workspace[data-surface=map] .cortex-header-actions .cortex-primary{background:#15323cbb;border-color:#8cd7ed44}
+.cortex-workspace[data-surface=map] .cortex-toolbar{position:absolute;right:28px;top:84px;z-index:10;display:flex;gap:14px;margin:0;padding:0;border:0}
+.cortex-workspace[data-surface=map] .cortex-toolbar [role=tablist]{border:1px solid #a6d4e21c;border-radius:22px;padding:3px;background:#061019a6;backdrop-filter:blur(12px)}
+.cortex-workspace[data-surface=map] .cortex-toolbar [role=tab]{padding:6px 13px;font-size:12px}
+.cortex-workspace[data-surface=map] .cortex-motion{font-size:12px;color:#b4cbd6}
+.cortex-workspace[data-surface=map] .cortex-search{position:absolute;z-index:12;top:89px;left:28px;width:min(420px,calc(100% - 500px));padding:3px 4px 3px 13px;border-radius:23px;background:#07121ba6;backdrop-filter:blur(16px)}
+.cortex-workspace[data-surface=map] .cortex-search input{font-size:12px}
+.cortex-workspace[data-surface=map] .cortex-search button{font-size:12px;padding:7px 10px}
+.cortex-workspace[data-surface=map] .cortex-search-results{position:absolute;top:136px;left:28px;width:min(440px,calc(100% - 56px));max-height:340px;z-index:30;margin:0;padding:10px;border:1px solid #91c8df26;border-radius:18px;background:#09151ff5;box-shadow:0 20px 70px #0009}
+.cortex-workspace[data-surface=map] .cortex-scope{position:absolute;top:142px;left:28px;right:28px;z-index:9;margin:0;pointer-events:none;color:#a4bdcb}
+.cortex-workspace[data-surface=map] .cortex-scope>*{pointer-events:auto}
+.cortex-workspace[data-surface=map] .cortex-scope button{border-color:transparent;background:#07111a9c;font-size:12px}
+.cortex-workspace[data-surface=map] .cortex-gesture{position:fixed;bottom:23px;left:50%;transform:translateX(-50%);margin:0;display:block;white-space:nowrap;font-size:12px;color:#8ba7b7;pointer-events:none}
+.cortex-workspace[data-surface=map] .cortex-legend{position:absolute;left:28px;bottom:23px;z-index:8;margin:0;gap:12px;font-size:12px}
+.cortex-workspace[data-surface=map] .cortex-legend>span:nth-child(n+3){display:none}
+.cortex-workspace[data-surface=map] .cortex-projects{position:absolute;left:50%;bottom:68px;transform:translateX(-50%);z-index:10;display:flex;gap:7px;max-width:calc(100% - 560px);padding:6px;overflow:auto;scrollbar-width:thin;border-radius:22px;background:#040b1199;backdrop-filter:blur(12px)}
+.cortex-projects button{max-width:180px;flex:0 0 auto;white-space:nowrap;font-size:12px;border-radius:19px;background:#0a1724aa}
+.cortex-workspace[data-surface=map] .cortex-record-count{position:absolute;right:28px;bottom:22px;z-index:8;margin:0;font-size:12px;color:#8da9b8}
+.cortex-workspace[data-surface=map] .cortex-record-count span:last-child{display:none}
+.cortex-workspace[data-surface=map] .cortex-picker,.cortex-workspace[data-surface=map] .cortex-help{position:absolute;bottom:72px;z-index:20;padding:0;border:0;margin:0;font-size:12px}
+.cortex-workspace[data-surface=map] .cortex-help{left:28px;max-width:360px}
+.cortex-workspace[data-surface=map] .cortex-picker{right:28px;max-width:340px}
+.cortex-workspace[data-surface=map] :is(.cortex-help,.cortex-picker) summary{padding:9px 12px;border:1px solid #9dcbe124;background:#08141ccc;border-radius:18px;list-style-position:inside;backdrop-filter:blur(12px)}
+.cortex-workspace[data-surface=map] :is(.cortex-help,.cortex-picker)[open]{max-height:min(55vh,450px);overflow:auto;background:#08141cf5;padding:12px;border:1px solid #9dcbe12b;border-radius:20px;box-shadow:0 20px 80px #0008}
+.cortex-workspace[data-surface=map] .cortex-help p{line-height:1.65}
+.cortex-workspace[data-surface=map] .cortex-picker>div{grid-template-columns:1fr;max-height:340px;overflow:auto}
+.cortex-workspace[data-surface=map] .cortex-coverage{position:absolute;top:182px;left:30px;max-width:430px;z-index:8;font-size:12px;padding:7px 0;color:#90acbc}
+.cortex-workspace[data-surface=map] .cortex-coverage button{font-size:12px;padding:5px 8px}
+.cortex-workspace[data-surface=map] .cortex-inspector{top:160px;right:28px;bottom:154px;max-height:calc(100dvh - 314px);height:fit-content;overflow:auto;width:285px;border-radius:22px;background:linear-gradient(150deg,#14232ff2,#07111af7);z-index:15}
+.cortex-workspace[data-surface=map] .cortex-node-label{background:transparent;border-color:transparent;padding:7px 10px;color:#dcf1fb;text-shadow:0 2px 14px #02060c;font-size:14px;border-radius:14px}
+.cortex-workspace[data-surface=map] .cortex-node-label small{font-size:11px;color:#91c1d4}
+.cortex-workspace[data-surface=map] .cortex-node-label:hover,.cortex-workspace[data-surface=map] .cortex-node-label[aria-pressed=true]{background:#0b2033bb;border-color:#9fdbeb55}
+.cortex-workspace[data-surface=map] .cortex-node-label>svg{width:15px;height:15px}
+.cortex-workspace[data-surface=map] .cortex-notice,.cortex-workspace[data-surface=map] .cortex-live-receipt{position:absolute;left:30px;bottom:120px;z-index:10;max-width:370px;font-size:12px;padding:8px 12px;border-radius:18px;background:#07121bd9}
+.cortex-workspace[data-surface=map] .cortex-state,.cortex-workspace[data-surface=map] .cortex-empty{position:absolute;top:44%;left:50%;transform:translateX(-50%);max-width:420px;z-index:20;padding:18px 23px;background:#07121be0;border-radius:20px;font-size:14px;line-height:1.6;text-align:center}
+.cortex-workspace[data-surface=map] canvas:focus-visible{outline:1px solid #9bdbed44;outline-offset:-2px}
+@media(max-width:1150px){.cortex-workspace[data-surface=map] .cortex-header-actions kbd{display:none}.cortex-workspace[data-surface=map] .cortex-toolbar{gap:5px}.cortex-workspace[data-surface=map] .cortex-motion{font-size:11px}.cortex-workspace[data-surface=map] .cortex-search{width:360px}.cortex-workspace[data-surface=map] .cortex-projects{max-width:calc(100% - 420px);bottom:64px}.cortex-workspace[data-surface=map] .cortex-gesture{bottom:16px;font-size:11px}.cortex-workspace[data-surface=map] .cortex-legend{display:none}.cortex-workspace[data-surface=map] .cortex-record-count{bottom:38px;font-size:11px}.cortex-workspace[data-surface=map] .cortex-inspector{width:260px}}

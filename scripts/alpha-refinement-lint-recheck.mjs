@@ -1,0 +1,4 @@
+import {spawn} from 'node:child_process';
+import {readFile,writeFile} from 'node:fs/promises';
+let output='';const exitCode=await new Promise(resolve=>{const c=spawn(process.execPath,['node_modules/eslint/bin/eslint.js','.']);c.stdout.on('data',s=>output+=s);c.stderr.on('data',s=>output+=s);c.once('exit',resolve);});
+const root='review/alpha-refinement/checks';await writeFile(root+'/lint-recheck.log',output);const data=JSON.parse(await readFile(root+'/validation.json','utf8'));const lint=data.results.find(r=>r.name==='lint');lint.previousExitCode=lint.exitCode;lint.exitCode=exitCode;lint.recheck={at:new Date().toISOString(),command:'node node_modules/eslint/bin/eslint.js .',evidence:'lint-recheck.log'};data.passed=data.results.every(r=>r.exitCode===0);await writeFile(root+'/validation.json',JSON.stringify(data,null,2));console.log('lint recheck',exitCode);if(exitCode)process.exitCode=1;

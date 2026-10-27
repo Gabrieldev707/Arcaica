@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {noteTint,sanitizeNoteTints,noteTints} from '../src/personal/notePresentation.mjs';
+test('note colors are stable cosmetic preferences, never unchecked CSS',()=>{assert.equal(noteTint('abc'),noteTint('abc'));assert.ok(noteTints.includes(noteTint('abc')));assert.equal(noteTint('abc',{abc:'rose'}),'rose');assert.notEqual(noteTint('abc',{abc:'url(evil)'}),'url(evil)');assert.deepEqual(sanitizeNoteTints({abc:'mint','../x':'rose',xyz:'bad'}),{abc:'mint'});assert.deepEqual(sanitizeNoteTints([]),{})});

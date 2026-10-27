@@ -1,0 +1,24 @@
+import {chromium,expect} from '@playwright/test';
+import {mkdir,writeFile} from 'node:fs/promises';
+const out='review/sector-alpha';await mkdir(`${out}/video`,{recursive:true});
+const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--enable-webgl','--enable-gpu']});
+const context=await browser.newContext({viewport:{width:1440,height:900},recordVideo:{dir:`${out}/video`,size:{width:1280,height:800}},reducedMotion:'no-preference'});
+const page=await context.newPage(),checks=[],errors=[];page.on('pageerror',e=>errors.push(e.message));
+async function sample(){return page.evaluate(async()=>{
+ const url=performance.getEntriesByType('resource').find(r=>r.name.includes('/@react-three_fiber.js')).name;const {_roots}=await import(url);const {scene}=_roots.get(document.querySelector('canvas')).store.getState();const {commandEngine}=await import('/src/core/store.ts');
+ const routines=['agent-0','agent-1'].map(id=>{const o=scene.getObjectByName(`CommandRoutine-${id}`);let asset;o.traverse(x=>{if(x.userData.asset==='agent-canonical')asset=x;});return {...o.userData,position:o.position.toArray(),yaw:o.rotation.y,blink:asset.children[0].userData.visualBlink,head:asset.getObjectByName('HeadPivot').rotation.toArray().slice(0,3)};});return {routines,command:JSON.stringify(commandEngine.getSnapshot())};
+});}
+const mark=name=>checks.push({name,passed:true});
+try{
+ await page.goto('http://127.0.0.1:1420/');await page.waitForFunction(()=>window.__ARCADIA_RENDER__?.assets.some(a=>a.asset==='alpha-landscape'),null,{timeout:60000});await page.getByTestId('tag-room-0').click();await page.getByRole('button',{name:'Entrar na sala',exact:true}).click();await page.waitForTimeout(2200);
+ const before=await sample(),history=[];const seen=new Set();let blink=false;for(let i=0;i<92;i++){await page.waitForTimeout(500);const s=await sample();expect(s.command).toBe(before.command);history.push(s.routines);s.routines.forEach(r=>{seen.add(r.action);if(r.blink<.8)blink=true;});}
+ expect(seen.size).toBe(6);expect(blink).toBe(true);expect(history.some(s=>Math.hypot(s[0].position[0]-before.routines[0].position[0],s[0].position[2]-before.routines[0].position[2])>.3)).toBe(true);mark('Real Command animation traverses all six visual actions, translates, turns and blinks while Command state stays unchanged');
+ await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(500);const frozen=await sample();await page.waitForTimeout(900);const still=await sample();expect(still).toEqual(frozen);mark('Reduced motion freezes canonical animation and both presentation clocks');
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.getByRole('button',{name:'Pausar tudo',exact:true}).click();await page.getByRole('button',{name:'Confirmar pausa',exact:true}).click();await page.waitForTimeout(500);const paused=await sample();await page.waitForTimeout(900);expect(await sample()).toEqual(paused);mark('Confirmed emergency pause freezes NPC paths without any automatic operational resume');
+ await page.getByRole('button',{name:'Retomar sistema',exact:true}).click();await page.waitForTimeout(600);expect((await sample()).routines[0].presentationTime).toBeGreaterThan(paused.routines[0].presentationTime);mark('Explicit Core resume continues the presentation clock');
+ // Existing accessible menu and dismissible notifications, no new flows.
+ for(const state of ['HIDDEN','EXPANDED','COMPACT']){await page.getByRole('button',{name:'Opções de navegação',exact:true}).click();await expect(page.getByTestId('app')).toHaveAttribute('data-navigation',state);}mark('Normal navigation click cycles all three approved modes');
+ await page.getByRole('button',{name:'Escolher modo de navegação',exact:true}).click();await expect(page.getByRole('button',{name:'Expandido',exact:true})).toBeVisible();await page.mouse.click(1000,45);await expect(page.getByRole('button',{name:'Expandido',exact:true})).not.toBeVisible();
+ await page.getByRole('button',{name:'Abrir notificações'}).click();await expect(page.getByRole('complementary',{name:'Notificações'})).toBeVisible();await page.mouse.click(1000,45);await expect(page.getByRole('complementary',{name:'Notificações'})).not.toBeVisible();mark('Secondary chooser and notifications dismiss on outside click');
+ expect(errors).toEqual([]);await writeFile(`${out}/routine-qa.json`,JSON.stringify({passed:true,checks,errors,seen:[...seen],history},null,2));console.log(JSON.stringify({passed:true,checks:checks.length}));
+}catch(error){await writeFile(`${out}/routine-failure.json`,JSON.stringify({error:String(error),checks,errors},null,2));throw error;}finally{const video=page.video();await context.close();if(video)await video.saveAs(`${out}/video/command-routines.webm`);await browser.close();}

@@ -1,0 +1,6 @@
+import {chromium} from '@playwright/test';
+import {mkdir,writeFile} from 'node:fs/promises';
+const out='review/alpha-consolidation/iterations/01';await mkdir(out,{recursive:true});
+const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--enable-webgl','--enable-gpu']});
+const page=await browser.newPage({viewport:{width:1920,height:1080},reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+try{await page.goto('http://127.0.0.1:1420/');await page.waitForFunction(()=>window.__ARCADIA_RENDER__?.assets.some(a=>a.asset==='alpha-finish-nucleus-frame'),null,{timeout:60000});await page.waitForTimeout(2500);await page.screenshot({path:`${out}/panorama.png`});await page.getByRole('navigation',{name:'Navegação principal'}).getByRole('button',{name:'Agentes',exact:true}).click();await page.waitForTimeout(2400);await page.screenshot({path:`${out}/agents.png`});await page.getByRole('button',{name:'GitHub Bot',exact:true}).click();await page.waitForTimeout(500);await page.screenshot({path:`${out}/github.png`});await writeFile(`${out}/browser.json`,JSON.stringify({errors,telemetry:await page.evaluate(()=>window.__ARCADIA_RENDER__)},null,2));if(errors.length)throw new Error(errors.join('\n'));}finally{await browser.close();}

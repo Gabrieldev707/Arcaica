@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {stat} from 'node:fs/promises';import {loadLifeModules} from './character-life-test-loader.mjs';
+let arbiter;try{await stat('src/world/characterLife/poseArbiter.ts');({poseArbiter:arbiter}=await loadLifeModules(['src/world/characterLife/poseArbiter.ts']));}catch(e){if(e.code!=='ENOENT')throw e;}
+test('pose arbiter exists',()=>assert.ok(arbiter,'Pose arbiter missing'));
+test('priority is independent of input order, ties stable, completed channels removed', {skip:!arbiter},()=>{
+ const pose={translation:[0,0,0],quaternion:[0,0,0,1],scale:[1,1,1]},priorities=['IDLE','MOVEMENT','REACTION','CONTEXT_ACTION','EMERGENCY_ALERT'];const layers=priorities.map(priority=>({owner:priority,priority,channel:'rightArm',weight:1,pose})),out={};arbiter.resolvePose(layers,out);assert.equal(out.rightArm.owner,'EMERGENCY_ALERT');arbiter.resolvePose([...layers].reverse(),out);assert.equal(out.rightArm.owner,'EMERGENCY_ALERT');arbiter.resolvePose(['b','a'].map(owner=>({owner,priority:'IDLE',channel:'head',weight:1,pose})),out);assert.equal(out.head.owner,'a');assert.equal(out.rightArm,undefined);arbiter.resolvePose([],out);assert.deepEqual(out,{});
+});

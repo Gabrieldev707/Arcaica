@@ -1,0 +1,19 @@
+/* Floating board over the Git Bot after a real GitHub sync (ReinoGitReport). */
+.reino-git-report{display:flex;flex-direction:column;gap:5px;min-width:210px;max-width:280px;padding:10px 12px;border-radius:12px;text-align:left;font-size:11px;line-height:1.35;color:var(--text,#eaf2f7);cursor:pointer;pointer-events:auto;transform:translateY(-50%)}
+.reino-git-report strong{font-size:12.5px;font-weight:650}
+.reino-git-report small{color:var(--muted,#a9b8c4)}
+.reino-git-report .amber{color:#ffc66b}
+.reino-git-counts{display:flex;gap:6px;flex-wrap:wrap}
+.reino-git-counts i{font-style:normal;padding:2px 7px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff1f}
+.reino-git-report ul{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.reino-git-report li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reino-git-report li b{font-weight:650;color:#7fd6ff;margin-right:4px}
+.reino-git-report li.more{color:var(--muted,#a9b8c4)}
+.reino-git-report[data-status="SYNCING"] strong::after{content:'';display:inline-block;width:7px;height:7px;margin-left:7px;border-radius:50%;background:#58d4ff;animation:reino-git-pulse 1s ease-in-out infinite}
+@keyframes reino-git-pulse{50%{opacity:.25}}
+/* Room tag: health of the repository living in the room */
+.room-repo-health{display:flex!important;align-items:center;gap:5px;margin-top:2px;font-size:10.5px;opacity:.9}
+.room-repo-health i{width:7px;height:7px;border-radius:50%;background:#7b8794;display:inline-block}
+.room-repo-health[data-health="ONLINE"] i{background:#4fd18b;box-shadow:0 0 6px #4fd18b}
+.room-repo-health[data-health="OFFLINE"] i{background:#ffb454}
+.room-repo-health[data-health="MISSING"] i{background:#ff6b6b}

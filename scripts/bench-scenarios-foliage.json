@@ -1,0 +1,1 @@
+{"settle": 8, "scenarios": [{"world":"CAMPUS","graphics":"HIGH","view":"panorama","seconds":12,"label":"com folhas"},{"world":"CAMPUS","graphics":"HIGH","view":"panorama","seconds":12,"label":"sem folhas","hide":["ReinoLeafCards"]},{"world":"CAMPUS","graphics":"HIGH","view":"panorama","seconds":12,"label":"com folhas (de novo)"}]}
