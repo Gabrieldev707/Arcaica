@@ -12,7 +12,7 @@ import {alphaConnections} from '../sectorAlphaLayout';
  * files elsewhere; this component has no Room/controller/Core writes. */
 function useArchitecture(asset:string){
  const gltf=useGLTF(`/assets/arcadia/${asset}.glb`,false,false);
- const scene=useMemo(()=>{const copy=gltf.scene.clone(true);copy.traverse(o=>{if(o instanceof Mesh){const transparent=(o.material as MeshStandardMaterial).transparent;o.castShadow=!transparent;o.receiveShadow=!transparent;o.raycast=()=>{};}});return copy;},[gltf.scene]);
+ const scene=useMemo(()=>{const copy=gltf.scene.clone(true);copy.traverse(o=>{o.updateMatrix();o.matrixAutoUpdate=false;if(o instanceof Mesh){const transparent=(o.material as MeshStandardMaterial).transparent;o.castShadow=!transparent;o.receiveShadow=!transparent;o.raycast=()=>{};}});return copy;},[gltf.scene]);
  useArtMaterials(scene,true,asset==='alpha-refinement-access');return scene;
 }
 function ArchitectureAsset({asset}:{asset:string}){

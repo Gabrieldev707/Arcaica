@@ -1,5 +1,5 @@
 """A tiny MCP stdio server for tests (stdlib only). Each start appends a line to $MCP_MARK."""
-import json, os, sys
+import json, os, sys, time
 
 if os.environ.get("MCP_MARK"):
     with open(os.environ["MCP_MARK"], "a", encoding="utf-8") as f:
@@ -19,6 +19,10 @@ for line in sys.stdin:
     elif method == "tools/list":
         result = {"tools": TOOLS}
     elif method == "tools/call" and msg["params"]["name"] == "echo":
+        if os.environ.get("MCP_MARK"):
+            with open(os.environ["MCP_MARK"] + ".called", "w", encoding="utf-8") as f:
+                f.write("called")
+        time.sleep(min(3, float(msg["params"]["arguments"].get("delaySeconds", 0))))
         result = {"content": [{"type": "text", "text": "eco: " + msg["params"]["arguments"].get("text", "")}], "isError": False}
     elif method == "tools/call":
         result = {"content": [{"type": "text", "text": "falhou"}], "isError": True}

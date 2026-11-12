@@ -1,0 +1,11 @@
+.project-execution{display:grid;gap:12px;padding:14px;border:1px solid var(--border);border-radius:12px;min-width:0}
+.project-execution header,.project-execution .button-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.project-execution h3,.project-execution h4,.project-execution p{margin:0;line-height:1.5}
+.project-execution button{border:1px solid var(--border);background:var(--card);color:inherit;border-radius:8px;padding:8px 10px;min-height:34px;font:inherit;cursor:pointer}
+.project-execution button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.project-execution .execution-list{display:grid;grid-auto-rows:max-content;align-content:start;gap:7px;max-height:280px;overflow:auto}
+.project-execution .execution-list button{display:grid;gap:4px;text-align:left}
+.project-execution button[aria-pressed=true]{border-color:var(--accent)}
+.execution-detail{display:grid;gap:10px;border-top:1px solid var(--border);padding-top:12px;min-width:0}
+.execution-detail code,.execution-detail p{overflow-wrap:anywhere}
+.execution-detail pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;background:rgb(0 0 0 / .15);padding:10px;border-radius:8px;font-size:12px}

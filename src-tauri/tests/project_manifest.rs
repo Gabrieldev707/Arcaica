@@ -72,10 +72,10 @@ fn flow_3_reimport_moves_room_and_health_reports_alive_or_offline() {
     let first = ProjectManifestService::import(&mut conn, repo.to_str().unwrap()).unwrap();
     assert_eq!(room_key(&conn, &first.id), "ACADEMY");
 
-    let health = ProjectManifestService::check_health(&mut conn).unwrap();
+    let health = check_health(root.path());
     assert_eq!(health[0].health_status, "ONLINE", "{:?}", health[0].health_detail);
     drop(listener);
-    let health = ProjectManifestService::check_health(&mut conn).unwrap();
+    let health = check_health(root.path());
     assert_eq!(health[0].health_status, "OFFLINE");
 
     // the repository moves to another room and gets renamed: same project, updated
@@ -85,11 +85,11 @@ fn flow_3_reimport_moves_room_and_health_reports_alive_or_offline() {
     assert_eq!(second.id, first.id);
     assert_eq!(second.name, "Lens Estudos");
     assert_eq!(room_key(&conn, &second.id), "STUDIO");
-    assert_eq!(ProjectManifestService::check_health(&mut conn).unwrap()[0].health_status, "UNKNOWN");
+    assert_eq!(check_health(root.path())[0].health_status, "UNKNOWN");
 
     // the folder disappears: MISSING
     fs::remove_dir_all(&repo).unwrap();
-    assert_eq!(ProjectManifestService::check_health(&mut conn).unwrap()[0].health_status, "MISSING");
+    assert_eq!(check_health(root.path())[0].health_status, "MISSING");
 
     // another folder cannot steal the same manifest id while the first is linked elsewhere
     let clone = root.path().join("LensCopia");
@@ -124,4 +124,43 @@ fn an_archived_project_releases_its_contract_for_a_fresh_import() {
     let second = ProjectManifestService::import(&mut conn, repo.to_str().unwrap()).unwrap();
     assert_ne!(second.id, first.id);
     assert_eq!(ProjectManifestService::list(&conn).unwrap().len(), 1);
+}
+
+fn check_health(root:&Path)->Vec<arcadia_lib::services::ProjectSource>{
+ let db=arcadia_lib::db::Db::open(&root.join("arcadia.db")).unwrap();
+ tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap().block_on(arcadia_lib::services::project_health::ProjectHealthService::default().check(db)).unwrap()
+}
+
+#[test]
+fn url_health_initializes_tls_without_another_integration() {
+    use std::io::{Read, Write};
+    let root = tempfile::tempdir().unwrap();
+    let repo = root.path().join("HttpHealth");
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    listener.set_nonblocking(true).unwrap();
+    let port = listener.local_addr().unwrap().port();
+    let server = std::thread::spawn(move || {
+        let until = std::time::Instant::now() + std::time::Duration::from_secs(5);
+        loop {
+            match listener.accept() {
+                Ok((mut stream, _)) => {
+                    stream.set_read_timeout(Some(std::time::Duration::from_secs(2))).unwrap();
+                    let mut buf = [0; 2048];
+                    stream.read(&mut buf).unwrap();
+                    stream.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok").unwrap();
+                    return;
+                }
+                Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
+                    assert!(std::time::Instant::now() < until, "HTTP probe never connected");
+                    std::thread::sleep(std::time::Duration::from_millis(10));
+                }
+                Err(e) => panic!("{e}"),
+            }
+        }
+    });
+    write(&repo, &manifest("http-health", "HTTP health", "LAB", &format!(r#","health":{{"url":"http://127.0.0.1:{port}/health"}}"#)));
+    let mut c = open(root.path());
+    ProjectManifestService::import(&mut c, repo.to_str().unwrap()).unwrap();
+    assert_eq!(check_health(root.path())[0].health_status, "ONLINE");
+    server.join().unwrap();
 }

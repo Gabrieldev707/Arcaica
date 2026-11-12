@@ -2,3 +2,15 @@
 .rp-run-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}.rp-link:disabled{opacity:.5}.rp-focus-switch select option,.rp-interior select option{background:var(--panel)}
 .app[data-room-mode=ROOM] .world-switch,.app[data-room-mode=FOCUS] .world-switch{position:absolute;left:0;right:auto;top:220px}
 .rp-blockers h3,.rp-approval h3{justify-content:flex-start}
+
+/* Real project flows share the room drawer's scroll area. */
+.rp-drawer .capability-map{width:100%;max-width:none;margin:0;padding:12px;min-width:0;box-sizing:border-box}
+.rp-drawer .capability-map .panel-heading{flex-wrap:wrap;gap:8px}
+.rp-drawer .capability-map h2{font-size:15px}
+.rp-drawer .capability-map .button-row{display:flex;flex-wrap:wrap;gap:6px}
+.rp-drawer .capability-map pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+.capability-request form{display:grid;gap:9px;margin-top:10px}
+.capability-request label,.room-project label{display:grid;gap:5px}
+.capability-request textarea,.capability-request select,.room-project select{width:100%;min-width:0;box-sizing:border-box}
+.capability-links{list-style:none;padding:0;display:grid;gap:12px}
+.capability-links li,.capability-call,.command-approval{overflow-wrap:anywhere}

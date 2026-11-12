@@ -52,3 +52,9 @@ pub fn valid_name(name: &str) -> bool {
         && !name.chars().any(char::is_control)
 }
 pub mod index_coverage;
+
+pub mod project_connection;
+
+pub mod project_execution;
+
+pub mod project_health;

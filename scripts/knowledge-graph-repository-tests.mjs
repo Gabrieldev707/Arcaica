@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {DatabaseSync} from 'node:sqlite';import {randomUUID} from 'node:crypto';import {readFileSync,readdirSync,writeFileSync} from 'node:fs';
+import test from 'node:test';import assert from 'node:assert/strict';import {DatabaseSync} from 'node:sqlite';import {randomUUID} from 'node:crypto';import {readFileSync,readdirSync,writeFileSync,mkdirSync} from 'node:fs';
 const sql=readFileSync('src-tauri/src/repositories/knowledge_graph.rs','utf8').match(/c\.prepare\(r#"([\s\S]*?)"#\)/)[1];
 const user='adca0000-0000-4000-8000-000000000001';
 function fixture(){const c=new DatabaseSync(':memory:');c.exec('PRAGMA foreign_keys=ON');for(const f of readdirSync('src-tauri/migrations').filter(n=>n.endsWith('.sql')).sort())c.exec(readFileSync('src-tauri/migrations/'+f,'utf8'));return c}
@@ -17,5 +17,5 @@ test('repository 1k/10k query remains bounded and reads no document body',()=>{
  const insert=c.prepare("INSERT INTO indexed_documents(id,source_id,relative_path,state,observed_size,created_at,updated_at) VALUES(?, ?,?,'CURRENT',1,'now','now')"),revision=c.prepare("INSERT INTO document_revisions VALUES(?,?,?,'text',1,'CURRENT',1,'now',1)");const stats=[];
  for(const [start,count] of [[0,1000],[1000,10000]]){c.exec('BEGIN');for(let i=start;i<count;i++){const id=randomUUID();insert.run(id,source,'file-'+i+'.md');revision.run(randomUUID(),id,'a'.repeat(64))}c.exec('COMMIT');
  const times=[];let rows;for(let i=0;i<20;i++){const at=performance.now();rows=c.prepare(sql).all(JSON.stringify([[source,null]]),null,0,source,1,'',499);times.push(performance.now()-at)}times.sort((a,b)=>a-b);assert.equal(rows.length,499);assert.ok(rows.every(r=>r.kind==='DOCUMENT'&&!('content' in r)));stats.push({documents:count,p50Ms:times[10],p95Ms:times[18],rows:rows.length,rowBytes:Buffer.byteLength(JSON.stringify(rows)),scope:'repository SQL on in-memory SQLite; not native service performance'});}
- assert.deepEqual(c.prepare('PRAGMA foreign_key_check').all(),[]);assert.equal(c.prepare('PRAGMA integrity_check').get().integrity_check,'ok');writeFileSync('review/nucleo-cortex-v1/repository-performance.json',JSON.stringify(stats,null,2));c.close();
+ assert.deepEqual(c.prepare('PRAGMA foreign_key_check').all(),[]);assert.equal(c.prepare('PRAGMA integrity_check').get().integrity_check,'ok');mkdirSync('review/nucleo-cortex-v1',{recursive:true});writeFileSync('review/nucleo-cortex-v1/repository-performance.json',JSON.stringify(stats,null,2));c.close();
 });

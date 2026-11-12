@@ -1,0 +1,6 @@
+.project-connection{display:grid;gap:10px;padding:14px;border:1px solid var(--border,rgb(156 190 209 / .22));border-radius:12px;min-width:0}
+.project-connection>h3,.project-connection>p{margin:0;line-height:1.5}
+.project-connection>small{color:var(--muted,#aabac7);font-size:11px;line-height:1.5}
+.project-connection>.project-memory-path{overflow-wrap:anywhere;font-size:12px;color:var(--muted,#aabac7)}
+.project-connection>.button-row>button{padding:8px 10px;min-height:36px;border:1px solid var(--border,rgb(156 190 209 / .22));border-radius:8px;background:var(--card,rgb(10 29 42 / .35));color:inherit;font:inherit;cursor:pointer}
+.project-connection>.button-row>button:focus-visible{outline:2px solid var(--accent,#74c6e7);outline-offset:2px}

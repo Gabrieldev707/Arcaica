@@ -1,13 +1,15 @@
-import type {CoreState, Room} from './types';
+import type {CoreState,Project,Room} from './types';
 
-/** Room ↔ Project link, from either side: demo data stores Room.projectId, the desktop backend stores
- * Project.roomIds. Every "where does this project live" question goes through here. */
-export function roomOfProject(core: Pick<CoreState, 'rooms' | 'projects'>, projectId: string): Room | undefined {
-  const byRoom = core.rooms.find(r => r.projectId === projectId && !r.archived);
-  if (byRoom) return byRoom;
-  const ids = core.projects.find(p => p.id === projectId)?.roomIds ?? [];
-  return ids.map(id => core.rooms.find(r => r.id === id && !r.archived)).find((r): r is Room => !!r);
+/** Both demo Room.projectId and persisted Project.roomIds describe the same association. */
+export function projectsOfRoom(core:Pick<CoreState,'rooms'|'projects'>,room:Room):Project[]{
+ if(room.archived)return [];
+ return core.projects.filter(p=>p.status!=='ARCHIVED'&&(p.id===room.projectId||p.roomIds.includes(room.id)));
 }
-export function projectOfRoom(core: Pick<CoreState, 'projects'>, room: Room): string | undefined {
-  return room.projectId ?? core.projects.find(p => p.roomIds.includes(room.id) && p.status !== 'ARCHIVED')?.id;
+export function projectOfRoom(core:Pick<CoreState,'rooms'|'projects'>,room:Room,selectedProjectId?:string):string|undefined{
+ const projects=projectsOfRoom(core,room);
+ if(selectedProjectId!==undefined)return projects.find(p=>p.id===selectedProjectId)?.id;
+ return projects.length===1?projects[0].id:undefined;
+}
+export function roomOfProject(core:Pick<CoreState,'rooms'|'projects'>,projectId:string):Room|undefined{
+ return core.rooms.find(r=>projectsOfRoom(core,r).some(p=>p.id===projectId));
 }

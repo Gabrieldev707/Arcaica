@@ -1,0 +1,12 @@
+{
+  "schema": "arcadia.project.v1",
+  "id": "pesquisa-aurora",
+  "name": "Pesquisa Aurora",
+  "room": "LAB",
+  "description": "Projeto local de demonstração dos fluxos entre salas.",
+  "capabilities": {
+    "needs": [
+      "demo.analysis"
+    ]
+  }
+}

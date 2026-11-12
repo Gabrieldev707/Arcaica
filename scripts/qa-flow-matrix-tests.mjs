@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {parseRustCounts, validateManifest, commandPassed} from './qa-flow-matrix.mjs';
+assert.deepEqual(parseRustCounts('test result: ok. 3 passed; 0 failed; 2 ignored;\ntest result: FAILED. 4 passed; 1 failed; 0 ignored;'), {passed:7,failed:1,ignored:2,summaries:2});
+assert.equal(commandPassed({exitCode:0},parseRustCounts('running 0 tests')),false);
+assert.equal(commandPassed({exitCode:0},parseRustCounts('test result: ok. 0 passed; 0 failed; 3 ignored;')),false);
+assert.equal(commandPassed({exitCode:0,timedOut:true},{passed:1,failed:0,summaries:1}),false);
+assert.equal(commandPassed({exitCode:1},{passed:8,failed:0,summaries:1}),false);
+assert.equal(commandPassed({exitCode:0},{passed:8,failed:1,summaries:1}),false);
+assert.equal(commandPassed({exitCode:0},{passed:8,failed:0,summaries:1}),true);
+const axes=Array.from({length:10},(_,i)=>({id:String(i),targets:[`target_${i}`]}));
+assert.doesNotThrow(()=>validateManifest({axes},axes.flatMap(axis=>axis.targets)));
+assert.throws(()=>validateManifest({axes:[...axes,{targets:['target_0']}]},[]),/Duplicate/);
+assert.throws(()=>validateManifest({axes},[...axes.flatMap(axis=>axis.targets),'missing']),/unassigned=missing/);
+assert.throws(()=>validateManifest({axes:axes.slice(1)},[]),/ten axes/);
+console.log('QA matrix report integrity checks passed');

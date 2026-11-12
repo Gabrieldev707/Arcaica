@@ -3,6 +3,7 @@ import {RequestEpoch} from '../backend/productState.mjs';
 import {appearanceActions} from '../agents/appearance';
 import { useSyncExternalStore } from 'react';
 import { fixtures } from './fixtures';
+import {projectOfRoom,projectsOfRoom} from './projectRooms';
 import type { ArcadiaContext, CoreState, Navigation, Settings } from './types';
 import { CommandEngine } from '../nucleus/engine';
 import { MockRuntimeAdapter } from '../nucleus/adapters';
@@ -22,7 +23,7 @@ const desktop=isTauri();
 const emptyCore:CoreState={projects:[],rooms:[],agents:[],capabilities:[],connectors:[],goals:[],missions:[],tasks:[],findings:[],notifications:[],usage:[],conversations:[]};
 const defaults: Settings = {worldTheme:'CAMPUS',uiTheme:'DARK',timeMode:'AUTO',graphics:'AUTO'};
 function resolvePhase(settings:Settings): Exclude<Settings['timeMode'],'AUTO'> { if(settings.timeMode!=='AUTO')return settings.timeMode;const hour=new Date().getHours();return hour<6||hour>=18?'NIGHT':hour>=12?'AFTERNOON':'MORNING'; }
-function loadSettings(): Settings { try { const saved=JSON.parse(localStorage.getItem('arcadia.settings.v1')||'null'); if(!saved)return defaults; return {worldTheme:['VESSEL','CAMPUS'].includes(saved.worldTheme)?saved.worldTheme:defaults.worldTheme,uiTheme:['LIGHT','DARK','AUTO'].includes(saved.uiTheme)?saved.uiTheme:defaults.uiTheme,timeMode:['AUTO','MORNING','AFTERNOON','NIGHT'].includes(saved.timeMode)?saved.timeMode:defaults.timeMode,graphics:['AUTO','PERFORMANCE','BALANCED','HIGH'].includes(saved.graphics)?saved.graphics:defaults.graphics}; } catch { return defaults; } }
+function loadSettings(): Settings { try { const saved=JSON.parse(localStorage.getItem('arcadia.settings.v1')||'null'); if(!saved)return defaults; return {worldTheme:['VESSEL','CAMPUS'].includes(saved.worldTheme)?saved.worldTheme:defaults.worldTheme,uiTheme:['LIGHT','DARK','AUTO'].includes(saved.uiTheme)?saved.uiTheme:defaults.uiTheme,timeMode:['AUTO','MORNING','AFTERNOON','NIGHT'].includes(saved.timeMode)?saved.timeMode:defaults.timeMode,graphics:['AUTO','PERFORMANCE','BALANCED','HIGH'].includes(saved.graphics)?saved.graphics:defaults.graphics,spatialReflections:saved.spatialReflections===true}; } catch { return defaults; } }
 const initialSettings=loadSettings();
 const initialCore=desktop?emptyCore:structuredClone(fixtures);
 const emptyCommand:CommandState={planning:false,runs:[],permissions:[],scopeRules:{},events:[],artifacts:[],adapters:[],emergency:'CLEAR',budget:{unit:'SIMULATED_TOKENS',limit:0,used:0},backgroundDemo:'IDLE'};
@@ -34,9 +35,12 @@ function contextFor(navigation:Navigation,previous:ArcadiaContext,selectedAgentI
  const core=snapshot.core;
  if(navigation.page==='home'){
   if(navigation.mode==='PANORAMA')return {surface:'PANORAMA'};
-  const agent=core.agents.find(a=>a.id===selectedAgentId);
-  const owningProject=core.projects.find(project=>project.id===previous.projectId&&project.roomIds.includes(navigation.roomId||''))||core.projects.find(project=>project.roomIds.includes(navigation.roomId||''));
-  return {surface:'ROOM',roomId:navigation.roomId,agentId:agent?.id,projectId:agent?.projectId||owningProject?.id};
+  const room=core.rooms.find(r=>r.id===navigation.roomId&&!r.archived);
+  const agent=core.agents.find(a=>a.id===selectedAgentId&&a.roomId===room?.id&&a.status!=='ARCHIVED');
+  const candidates=room?projectsOfRoom(core,room):[];
+  const requested=navigation.contextProjectId!==undefined?navigation.contextProjectId:agent?.projectId||(candidates.some(p=>p.id===previous.projectId)?previous.projectId:undefined);
+  const projectId=room?projectOfRoom(core,room,requested):undefined;
+  return {surface:'ROOM',roomId:room?.id,agentId:agent&&agent.projectId===projectId?agent.id:undefined,projectId};
  }
  if(navigation.page==='projects')return {surface:'PROJECT',projectId:navigation.entityId||previous.projectId};
  if(navigation.page==='agents'){
@@ -83,7 +87,7 @@ export const actions={
    await new Promise(resolve=>setTimeout(resolve,250));
   }snapshot={...snapshot,backendStatus:'ERROR',backendError:'Tempo esgotado ao iniciar o banco local.'};emit();
  },
- async refreshBackend(){if(!desktop)return;const token=refreshEpoch.begin();try{const data=await arcadiaApi.bootstrap();if(!refreshEpoch.current(token))return;backendRooms=data.rooms;backendPages.hasMoreAgents=data.hasMoreAgents;backendPages.hasMoreProjects=data.hasMoreProjects;appearanceActions.syncBackend(data.agents);const core=mapBootstrap(data);const selected=snapshot.navigation.entityId;if(snapshot.navigation.page==='agents'&&selected&&!core.agents.some(a=>a.id===selected)){const cached=snapshot.core.agents.find(a=>a.id===selected);if(cached)core.agents.push(cached)}if(snapshot.navigation.page==='projects'&&selected&&!core.projects.some(p=>p.id===selected)){const cached=snapshot.core.projects.find(p=>p.id===selected);if(cached)core.projects.push(cached)}core.supportBots=snapshot.core.supportBots;core.supportEvents=snapshot.core.supportEvents;const presenceWorld=projectPresence(snapshot.core,core,snapshot.presenceWorld);snapshot={...snapshot,core,presenceWorld,backendStatus:'READY',backendError:undefined};emit();}catch(error){if(!refreshEpoch.current(token))return;snapshot={...snapshot,backendStatus:'ERROR',backendError:(error as {message?:string})?.message||'Falha ao carregar dados locais.'};emit();throw error;}},
+ async refreshBackend(){if(!desktop)return;const token=refreshEpoch.begin();try{const data=await arcadiaApi.bootstrap();if(!refreshEpoch.current(token))return;backendRooms=data.rooms;backendPages.hasMoreAgents=data.hasMoreAgents;backendPages.hasMoreProjects=data.hasMoreProjects;appearanceActions.syncBackend(data.agents);const core=mapBootstrap(data);const selected=snapshot.navigation.entityId;if(snapshot.navigation.page==='agents'&&selected&&!core.agents.some(a=>a.id===selected)){const cached=snapshot.core.agents.find(a=>a.id===selected);if(cached)core.agents.push(cached)}if(snapshot.navigation.page==='projects'&&selected&&!core.projects.some(p=>p.id===selected)){const cached=snapshot.core.projects.find(p=>p.id===selected);if(cached)core.projects.push(cached)}core.supportBots=snapshot.core.supportBots;core.supportEvents=snapshot.core.supportEvents;const presenceWorld=projectPresence(snapshot.core,core,snapshot.presenceWorld);snapshot={...snapshot,core,presenceWorld,backendStatus:'READY',backendError:undefined};snapshot={...snapshot,context:contextFor(snapshot.navigation,snapshot.context,snapshot.selectedAgentId)};emit();}catch(error){if(!refreshEpoch.current(token))return;snapshot={...snapshot,backendStatus:'ERROR',backendError:(error as {message?:string})?.message||'Falha ao carregar dados locais.'};emit();throw error;}},
  async backendPage(mode:'agents'|'projects',offset:number){if(!Number.isInteger(offset)||offset<0||offset>1000000)return;backendPages[mode==='agents'?'agentOffset':'projectOffset']=offset;await actions.refreshBackend();},
  supportEvent(event:SupportEvent){const result=applySupportEvent(snapshot.core.supportBots||[],event);if(result.bots===snapshot.core.supportBots)return;const notification=result.notification&&{...result.notification,linkedEntityType:'bot' as const,linkedEntityId:event.botId};snapshot={...snapshot,core:{...snapshot.core,supportBots:result.bots,supportEvents:[...(snapshot.core.supportEvents||[]),event].slice(-200),notifications:notification?[notification,...snapshot.core.notifications]:snapshot.core.notifications}};emit();},
  navigate(page:Navigation['page'],entityId?:string){transition({page,entityId,mode:'PANORAMA'});},
@@ -115,8 +119,9 @@ export const actions={
  createAgent(){transition({page:'agents',mode:'PANORAMA',create:'agent',createRequestId:++createRequestId});},
  createProject(){transition({page:'projects',mode:'PANORAMA',create:'project',createRequestId:++createRequestId});},
  createPersonal(page:'tasks'|'notes'|'files'|'calendar'){const create=page==='tasks'?'task':page==='notes'?'note':page==='files'?'file':'calendar';transition({page,mode:'PANORAMA',create,createRequestId:++createRequestId});},
- focusRoom(roomId:string){if(!snapshot.core.rooms.some(r=>r.id===roomId&&!r.archived))return;transition({page:'home',mode:'FOCUS',roomId});},
- selectAgent(agentId:string){const agent=snapshot.core.agents.find(a=>a.id===agentId);if(!agent||agent.roomId!==snapshot.navigation.roomId)return;transition(snapshot.navigation,agentId);},
+ focusRoom(roomId:string,projectId?:string){if(!snapshot.core.rooms.some(r=>r.id===roomId&&!r.archived))return;transition({page:'home',mode:'FOCUS',roomId,contextProjectId:projectId});},
+ selectRoomProject(projectId:string){const room=snapshot.core.rooms.find(r=>r.id===snapshot.navigation.roomId&&!r.archived);if(!room||projectId&&!projectsOfRoom(snapshot.core,room).some(p=>p.id===projectId))return;transition({...snapshot.navigation,contextProjectId:projectId});},
+ selectAgent(agentId:string){const agent=snapshot.core.agents.find(a=>a.id===agentId);if(!agent||agent.roomId!==snapshot.navigation.roomId)return;transition({...snapshot.navigation,contextProjectId:agent.projectId},agentId);},
  enterRoom(){if(!snapshot.navigation.roomId)return;transition({...snapshot.navigation,mode:'ROOM'},snapshot.selectedAgentId);},
  dismissSurface(){const result=closeSurfaceFrame(snapshot,navigationHistory);navigationHistory.splice(0,navigationHistory.length,...result.history);snapshot={...snapshot,...result.frame,roomError:undefined};emit();},
  back(){const previous=navigationHistory.pop();if(previous){snapshot={...snapshot,...previous};emit();return;}if(snapshot.navigation.page!=='home'||snapshot.navigation.mode!=='PANORAMA'){snapshot={...snapshot,navigation:{page:'home',mode:'PANORAMA'},selectedAgentId:undefined,context:{surface:'PANORAMA'}};emit();}},

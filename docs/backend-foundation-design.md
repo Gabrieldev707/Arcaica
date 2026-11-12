@@ -1,3 +1,5 @@
+> **Documento histórico de 11/10/2026.** O back-end foi implementado depois desta especificação. Para o estado atual e o fluxo de conexão de Projects, consulte [Back-end atual](backend-current.md). As descrições de código ausente abaixo registram aquela data.
+
 # Arcádia — Backend Foundation V1: especificação para revisão
 
 **Estado:** aprovado com ajustes obrigatórios em 11 de outubro de 2026. **Implementação:** não iniciada. Este documento registra a auditoria e o desenho aprovado; nomes de tabelas e comandos abaixo ainda não descrevem código existente.

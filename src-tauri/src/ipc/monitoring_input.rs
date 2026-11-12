@@ -4,6 +4,7 @@ use serde::Deserialize;
 pub enum MonitoringInput{
  List{},
  ConnectProject{input:crate::domain::project_memory::ConnectProjectInput},
+ DetachProjectSource{#[serde(rename="projectId")]project_id:String,#[serde(rename="sourceId")]source_id:String,#[serde(rename="expectedUpdatedAt")]expected_updated_at:String,#[serde(rename="expectedPolicyRevision")]expected_policy_revision:i64},
  ProjectMemory{#[serde(rename="projectId")]project_id:String},
  Check{#[serde(rename="sourceId")]source_id:String},
  Retry{#[serde(rename="sourceId")]source_id:String,#[serde(rename="expectedRevision")]expected_revision:i64},

@@ -189,6 +189,8 @@ impl ProjectService {
         let now = Utc::now().to_rfc3339();
         project::set_status(&tx, id, status, &now)?;
         if status != "ACTIVE" {
+            tx.execute("UPDATE project_command_runs SET status='CANCELLED',finished_at=?2 WHERE project_id=?1 AND status IN ('PENDING_APPROVAL','APPROVED')",rusqlite::params![id,now])?;
+            tx.execute("UPDATE capability_calls SET status='DENIED',finished_at=?2 WHERE (consumer_project_id=?1 OR provider_project_id=?1) AND status IN ('PENDING_APPROVAL','APPROVED')",rusqlite::params![id,now])?;
             crate::repositories::permission::cancel_project_operations(&tx, id, &now)?;
             let active = project::active_agent_ids(&tx, id)?;
             for agent_id in active {

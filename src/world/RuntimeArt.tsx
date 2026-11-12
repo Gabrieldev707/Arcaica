@@ -9,7 +9,7 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {SMAAPass} from 'three/addons/postprocessing/SMAAPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {useArcadia} from '../core/store';
-import {artProfile} from './artProfiles';
+import {artProfile,vesselArtProfile} from './artProfiles';
 import {applySurfaceFinish} from './FinishMaterials';
 import {currentQuality,quality} from './qualityGovernor';
 import {acquireCompletionMaterial} from './completion/materialPool';
@@ -17,7 +17,7 @@ import {acquireCompletionMaterial} from './completion/materialPool';
 /** Shared role calibration. Source assets and Core facts remain unchanged. */
 const staticFinishPool=new Map<string,{material:MeshStandardMaterial;users:number}>();
 export function useArtMaterials(scene:Group,enabled=true,physicalGlass=true){
- const {settings}=useArcadia();const profile=artProfile(settings.graphics);
+ const {settings}=useArcadia();const profile=settings.worldTheme==='VESSEL'?vesselArtProfile(settings.graphics):artProfile(settings.graphics);
  useEffect(()=>{
   if(!enabled)return;
   const originals=new Map<Mesh,MeshStandardMaterial>();const replacements=new Map<MeshStandardMaterial,MeshStandardMaterial>();const shared=new Map<MeshStandardMaterial,string>();const shadows=new Map<Mesh,[boolean,boolean]>();const completionReleases=new Map<MeshStandardMaterial,()=>void>();
@@ -107,7 +107,7 @@ class LinearDepthPass extends RenderPass{
  override render(...args:Parameters<RenderPass['render']>){const [renderer,,readBuffer]=args;const mapping=renderer.toneMapping;renderer.toneMapping=NoToneMapping;try{super.render(...args);}finally{renderer.toneMapping=mapping;}this.ao?.setGBuffer(readBuffer.depthTexture??undefined);if(import.meta.env.DEV)Object.assign(window,{__ARCADIA_MAIN_RENDER__:{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}});}
 }
 export function RuntimeFinish(){
- const {settings}=useArcadia();const profile=artProfile(settings.graphics);const {gl,scene,camera,size}=useThree();const dpr=useThree(s=>s.viewport.dpr);
+ const {settings}=useArcadia();const profile=settings.worldTheme==='VESSEL'?vesselArtProfile(settings.graphics):artProfile(settings.graphics);const {gl,scene,camera,size}=useThree();const dpr=useThree(s=>s.viewport.dpr);
  const pipeline=useMemo(()=>{
   if(!profile.aoScale)return null;
   const target=new WebGLRenderTarget(1,1,{type:HalfFloatType,depthTexture:new DepthTexture(1,1)});const composer=new EffectComposer(gl,target);
@@ -120,7 +120,7 @@ export function RuntimeFinish(){
  // Bloom is a soft blur: half resolution reads the same and saves several full-size blur passes.
  useEffect(()=>{if(!pipeline)return;const pr=gl.getPixelRatio();pipeline.composer.setPixelRatio(pr);pipeline.composer.setSize(size.width,size.height);pipeline.bloom.setSize(Math.max(1,Math.round(size.width*pr*.5)),Math.max(1,Math.round(size.height*pr*.5)));pipeline.ao.setSize(Math.max(1,Math.round(size.width*pr*profile.aoScale)),Math.max(1,Math.round(size.height*pr*profile.aoScale)));},[pipeline,gl,size,profile,dpr]);
  useEffect(()=>{if(import.meta.env.DEV)Object.assign(window,{__ARCADIA_ART__:{profile:settings.graphics,ao:!!pipeline,transmission:profile.glass,sharedDepth:true},__ARCADIA_ART_EFFECTS__:pipeline});return()=>{pipeline?.ao.gtaoMaterial.dispose();pipeline?.ao.dispose();pipeline?.bloom.materialHighPassFilter.dispose();pipeline?.bloom.dispose();pipeline?.smaa.dispose();pipeline?.output.dispose();pipeline?.composer.dispose();Reflect.deleteProperty(window,'__ARCADIA_MAIN_RENDER__');Reflect.deleteProperty(window,'__ARCADIA_ART_EFFECTS__');};},[pipeline,profile,settings.graphics]);
- useFrame((_,dt)=>{if(pipeline){const q=quality.adaptive?currentQuality():null;pipeline.ao.enabled=q?q.ao:true;pipeline.bloom.enabled=q?q.bloom:true;pipeline.composer.render(dt);}else gl.render(scene,camera);},1);return null;
+ useFrame((_,dt)=>{if(pipeline){const q=quality.adaptive?currentQuality():null;const flags=import.meta.env.VITE_ARCADIA_BENCH==='1'?Reflect.get(globalThis,'__ARCADIA_PERF_FLAGS__'):undefined;pipeline.ao.enabled=(q?q.ao:true)&&flags?.ao!==false;pipeline.bloom.enabled=(q?q.bloom:true)&&flags?.bloom!==false;if(flags)gl.shadowMap.enabled=flags.shadows;pipeline.composer.render(dt);}else gl.render(scene,camera);},1);return null;
 }
 
 /** Soft analytic contact for every Presence, without another shadow render pass. */

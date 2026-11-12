@@ -1,0 +1,22 @@
+{
+  "schema": "arcadia.project.v1",
+  "id": "oficina-farol",
+  "name": "Oficina Farol",
+  "room": "WORKSHOP",
+  "description": "Projeto local de demonstração dos fluxos entre salas.",
+  "capabilities": {
+    "provides": [
+      "demo.analysis"
+    ],
+    "mcp": {
+      "command": "python -u server.py",
+      "tools": {
+        "demo.analysis": [
+          "analisar_amostra",
+          "falha_controlada",
+          "aguardar"
+        ]
+      }
+    }
+  }
+}

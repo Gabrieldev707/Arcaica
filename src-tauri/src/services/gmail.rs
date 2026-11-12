@@ -16,6 +16,7 @@ impl From<GoogleAuthError> for GmailError {
         GoogleAuthError::InvalidConfig=>Self::InvalidConfig,
         GoogleAuthError::Transport=>Self::Transport,
         GoogleAuthError::AuthRequired=>Self::AuthRequired,
+        GoogleAuthError::RateLimited=>Self::RateLimited,
         GoogleAuthError::ServerUnavailable=>Self::ServerUnavailable,
         GoogleAuthError::InvalidResponse=>Self::InvalidResponse,
     }}
@@ -55,7 +56,7 @@ impl GmailClient {
     pub fn new(client_id:&str)->Result<Self,GmailError> {
         if !valid_client_id(client_id) { return Err(GmailError::InvalidConfig); }
         let auth=GoogleTokenClient::new(client_id)?;
-        let http=Client::builder().timeout(Duration::from_secs(20))
+        let http={crate::infrastructure::http::init_tls();Client::builder()}.timeout(Duration::from_secs(20))
             .redirect(reqwest::redirect::Policy::none()).user_agent("ArcadiaDesktop/0.1")
             .build().map_err(|_|GmailError::Transport)?;
         Ok(Self{auth,http})

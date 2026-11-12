@@ -27,3 +27,11 @@ pub mod search;
 pub mod skill;
 pub mod knowledge_activity;
 pub mod index_coverage;
+
+pub mod project_connection;
+
+pub mod project_execution;
+
+pub mod project_command;
+
+pub mod project_health;

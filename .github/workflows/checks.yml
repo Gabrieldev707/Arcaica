@@ -1,0 +1,27 @@
+name: Arcadia checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test:backend
+      - run: npm run test:backend:system
+      - run: cargo check --manifest-path src-tauri/Cargo.toml --locked
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: current-test-evidence
+          path: review/current-tests/

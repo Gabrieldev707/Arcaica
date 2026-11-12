@@ -193,6 +193,11 @@ impl SafePath {
         }
         Ok(child)
     }
+    /// Bounded preview, read from the same held and validated file handle.
+    pub fn read_prefix(&mut self,limit:usize)->AppResult<Vec<u8>>{
+        let file=self.files.last_mut().ok_or(AppError::Unavailable)?;
+        let mut bytes=Vec::new();file.take(limit as u64).read_to_end(&mut bytes).map_err(unavailable)?;Ok(bytes)
+    }
     pub fn read(&mut self, limit: usize) -> AppResult<Vec<u8>> {
         let file = self.files.last_mut().ok_or(AppError::Unavailable)?;
         let mut bytes = Vec::new();

@@ -156,6 +156,7 @@ impl CapabilityService {
             tx.execute("INSERT INTO capability_links(id,consumer_project_id,provider_project_id,capability,status,provider_hash,tools_json,server_json,decided_at) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9)
                 ON CONFLICT(consumer_project_id,provider_project_id,capability) DO UPDATE SET status=excluded.status,provider_hash=excluded.provider_hash,tools_json=excluded.tools_json,server_json=excluded.server_json,decided_at=excluded.decided_at",
                 params![Uuid::new_v4().to_string(), consumer, provider, cap, if approve { "APPROVED" } else { "REJECTED" }, hash, tools_json, server.as_ref().map(|s| s.to_string()), now])?;
+            if !approve {tx.execute("UPDATE capability_calls SET status='DENIED',finished_at=?4 WHERE consumer_project_id=?1 AND provider_project_id=?2 AND capability=?3 AND status IN ('PENDING_APPROVAL','APPROVED')",params![consumer,provider,cap,now])?;}
             history::record_change(&tx, "PROJECT_UPDATED", Some(consumer), None, &format!("Ligação \"{cap}\" {}", if approve { "aprovada" } else { "recusada" }), &now)?;
             tx.commit()?;
             Ok(Ok(Self::link(c, consumer, provider, cap)?))
@@ -206,6 +207,7 @@ impl CapabilityService {
         let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
         let call = Self::call(&tx, id)?;
         if call.status != "PENDING_APPROVAL" { return Err(AppError::Conflict); }
+        if approve {Self::authorize_call(&tx,id,"PENDING_APPROVAL")?;}
         if approve && Self::link(&tx, &call.consumer_project_id, &call.provider_project_id, &call.capability)?.status != "APPROVED" { return Err(AppError::SourceChanged); }
         let now = Utc::now().to_rfc3339();
         tx.execute("UPDATE capability_calls SET status=?2,resolved_at=?3 WHERE id=?1 AND status='PENDING_APPROVAL'", params![id, if approve { "APPROVED" } else { "DENIED" }, now])?;
@@ -213,26 +215,57 @@ impl CapabilityService {
         tx.commit()?;
         Self::call(conn, id)
     }
+    fn authorize_call(conn:&Connection,id:&str,status:&str)->AppResult<()> {
+        let row:Option<(String,String,String,String,String)>=conn.query_row(
+            "SELECT c.agent_id,c.consumer_project_id,c.capability,c.tool,l.tools_json FROM capability_calls c
+             JOIN capability_links l ON l.id=c.link_id JOIN projects cp ON cp.id=c.consumer_project_id
+             JOIN projects pp ON pp.id=c.provider_project_id JOIN agents a ON a.id=c.agent_id
+             JOIN project_manifests m ON m.project_id=c.provider_project_id
+             WHERE c.id=?1 AND c.status=?2 AND l.status='APPROVED' AND l.provider_hash=c.provider_hash
+             AND m.manifest_hash=c.provider_hash AND cp.status='ACTIVE' AND pp.status='ACTIVE'
+             AND a.status='ENABLED' AND a.runtime_state IN ('READY','RUNNING','WAITING') AND a.project_id=c.consumer_project_id",
+            params![id,status],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?))).optional()?;
+        let (agent,project,cap,tool,tools)=row.ok_or(AppError::PermissionDenied)?;
+        let link=Self::link(conn,&project,&Self::call(conn,id)?.provider_project_id,&cap)?;
+        let tools:Vec<Value>=serde_json::from_str(&tools).map_err(|_|AppError::InvalidState)?;
+        if link.status!="APPROVED" || !tools.iter().any(|t|t["name"]==tool)
+            || super::PermissionService::evaluate(conn,&agent,Some(&project),"capability.call","")?==crate::domain::permission::Decision::Deny {return Err(AppError::PermissionDenied);}
+        Ok(())
+    }
     /// Runs an approved call: the provider's contract on disk must still be the one approved; then start its MCP
     /// server, call the tool once, keep the result, stop the server. Blocking; run it on a worker thread.
     pub fn run_call(db: &Db, id: &str, on_change: Arc<dyn Fn(&str) + Send + Sync>) -> AppResult<CallView> {
-        let (dir, hash, tool, input) = db.with_conn(|c| {
+        let preparation = db.with_conn(|c| {
             let tx = c.transaction_with_behavior(TransactionBehavior::Immediate)?;
             let row: (String, String, String, String, String) = tx.query_row("SELECT c.status,m.dir_path,c.provider_hash,c.tool,c.input_json FROM capability_calls c JOIN project_manifests m ON m.project_id=c.provider_project_id WHERE c.id=?1",
                 [id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))).optional()?.ok_or(AppError::NotFound)?;
             if row.0 != "APPROVED" { return Err(AppError::InvalidState); }
+            if let Err(error)=Self::authorize_call(&tx,id,"APPROVED") {
+                let now=Utc::now().to_rfc3339();
+                tx.execute("UPDATE capability_calls SET status='DENIED',finished_at=?2 WHERE id=?1",params![id,now])?;
+                tx.commit()?;return Err(error);
+            }
             tx.execute("UPDATE capability_calls SET status='RUNNING' WHERE id=?1", [id])?;
             tx.commit()?;
             Ok((row.1, row.2, row.3, row.4))
-        })?;
+        });
         on_change(id);
+        let (dir,hash,tool,input)=preparation?;
         let outcome: Result<Value, String> = (|| {
             let (manifest, raw) = read_manifest(Path::new(&dir)).map_err(|e| format!("contrato do fornecedor: {e}"))?;
             if format!("{:x}", Sha256::digest(raw.as_bytes())) != hash { return Err("O contrato do fornecedor mudou depois da aprovação.".into()); }
             let m = mcp(&manifest).ok_or("O fornecedor não declara servidor MCP.")?;
-            let mut session = McpSession::open(Path::new(&dir), &m.command, &m.env, OPEN_TIMEOUT)?;
+            let mut session=db.with_conn(|c|{
+                Self::authorize_call(c,id,"RUNNING")?;
+                McpSession::spawn(Path::new(&dir),&m.command,&m.env).map_err(|_|AppError::Unavailable)
+            }).map_err(|_|"A chamada não está mais autorizada.".to_string())?;
+            session.initialize(OPEN_TIMEOUT)?;
             let args: Value = serde_json::from_str(&input).map_err(|_| "entrada inválida".to_string())?;
-            session.call_tool(&tool, &args, CALL_TIMEOUT)
+            let request=db.with_conn(|c|{
+                Self::authorize_call(c,id,"RUNNING")?;
+                session.begin_request("tools/call",json!({"name":tool,"arguments":args})).map_err(|_|AppError::Unavailable)
+            }).map_err(|_|"A chamada não está mais autorizada.".to_string())?;
+            session.wait_response(request,CALL_TIMEOUT,&mut ||db.with_conn(|c|Self::authorize_call(c,id,"RUNNING")).map_err(|_|"Chamada cancelada: autorização revogada ou projeto pausado.".into()))
         })();
         let (status, result, error) = match outcome {
             Ok(r) if r["isError"].as_bool() == Some(true) => ("FAILED", Some(r), Some("A ferramenta respondeu com erro.".to_string())),

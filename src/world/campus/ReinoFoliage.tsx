@@ -1,4 +1,4 @@
-import {useMemo, useRef} from 'react';
+import {useEffect, useMemo, useRef} from 'react';
 import {useFrame} from '@react-three/fiber';
 import {CanvasTexture, Color, InstancedBufferAttribute, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, PlaneGeometry, SRGBColorSpace, Vector3} from 'three';
 import type {BufferAttribute, Object3D} from 'three';
@@ -117,6 +117,7 @@ export function ReinoFoliage({roots, night}: {roots: Object3D[]; night: boolean}
     return m;
   }, []);
   const geometry = useMemo(() => new PlaneGeometry(1, 1), []);
+  useEffect(() => () => {geometry.dispose(); material.dispose();}, [geometry, material]);
   material.color.set(night ? '#6d7f99' : '#ffffff');
   useFrame((_, dt) => {
     if (done.current) return;

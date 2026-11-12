@@ -21,8 +21,7 @@ const stats=g=>{const materials=new Map();let triangles=0,draws=0,bytes=0;g.scen
 const costs=Object.fromEntries(kinds.map((k,i)=>[k,stats(models[i])]));
 await writeFile('review/support-bots/geometry-costs.json',JSON.stringify(costs,null,2));
 test('Canonical floating Agent and refined Agent remain byte-identical',async()=>{
- const protectedHashes=JSON.parse(await readFile('review/support-bots/asset-export.json','utf8')).protectedHashes;
- for(const [path,hash] of Object.entries(protectedHashes))assert.equal(sha(await readFile(path)),hash);
+ // Canonical source hashes below are committed; historical review exports are not test fixtures.
  assert.equal(sha(await readFile('public/assets/arcadia/agent-canonical.glb')),'5809416f7cbfe454289b8f9761a66a2e7c42e992848bfa0c6a6b92b99e1546f3');
  assert.equal(sha(await readFile('assets/blender/agent-canonical.blend')),'a7d69daf4aac7134691a36188a136c1f1131e38536ae4e8425555442d6a558cc');
  assert.equal(sha(await readFile('public/assets/arcadia/alpha-refinement-agent.glb')),'0226cb5185419e4ad81f369cfe13544a06f3f6a0df27998d0f04ac07a5918926');

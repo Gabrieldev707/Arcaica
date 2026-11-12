@@ -130,7 +130,7 @@ pub fn validate(m: &ProjectManifest) -> Result<(), String> {
     if m.kind.as_ref().is_some_and(|k| k.len() > 60) || m.description.as_ref().is_some_and(|d| d.chars().count() > 600) {
         return Err("kind/description longos demais".into());
     }
-    if m.commands.len() > 20 || m.commands.iter().any(|(k, v)| k.is_empty() || k.len() > 40 || v.as_ref().is_some_and(|c| c.len() > 400)) {
+    if m.commands.len() > 20 || m.commands.iter().any(|(k, v)| k.is_empty() || k.len() > 40 || v.as_ref().is_some_and(|c| c.len() > 400 || c.chars().any(char::is_control))) {
         return Err("commands inválidos (até 20, nomes até 40 caracteres)".into());
     }
     if let Some(h) = &m.health {
@@ -274,7 +274,8 @@ impl ProjectManifestService {
             if h.url.is_none() { return ("OFFLINE", format!("Nada escutando na porta {port}")); }
         }
         if let Some(url) = &h.url {
-            let client = reqwest::blocking::Client::builder().timeout(Duration::from_millis(1500)).redirect(reqwest::redirect::Policy::none()).build();
+            crate::infrastructure::http::init_tls();
+            let client = reqwest::blocking::Client::builder().no_proxy().timeout(Duration::from_millis(1500)).redirect(reqwest::redirect::Policy::none()).build();
             return match client.ok().and_then(|c| c.get(url).send().ok()) {
                 Some(r) if !r.status().is_server_error() => ("ONLINE", format!("{url} → {}", r.status().as_u16())),
                 Some(r) => ("OFFLINE", format!("{url} → {}", r.status().as_u16())),
@@ -282,19 +283,6 @@ impl ProjectManifestService {
             };
         }
         ("UNKNOWN", h.process.as_ref().map(|p| format!("Processo declarado: {p} (não verificado)")).unwrap_or_else(|| "Sem porta ou URL declarada".into()))
-    }
-
-    /// Probe every linked repository and store the result; returns the fresh list.
-    pub fn check_health(conn: &mut Connection) -> AppResult<Vec<ProjectSource>> {
-        let sources = Self::list(conn)?;
-        let now = Utc::now().to_rfc3339();
-        let results: Vec<_> = sources.iter().map(|s| (s.project_id.clone(), Self::probe(s))).collect();
-        let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
-        for (id, (status, detail)) in &results {
-            tx.execute("UPDATE project_manifests SET health_status=?2,health_detail=?3,health_checked_at=?4 WHERE project_id=?1", params![id, status, detail, now])?;
-        }
-        tx.commit()?;
-        Self::list(conn)
     }
 
     /// Write a starter contract into a repository that has none (explicit user action only). Never overwrites.

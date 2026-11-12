@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import ts from 'typescript';
-for(const file of ['core/types','core/fixtures','nucleus/contracts','nucleus/adapters','nucleus/fixtures','nucleus/engine','rooms/contracts','rooms/presence','rooms/context','rooms/adapters','rooms/controller']){
+for(const file of ['core/types','core/projectRooms','core/fixtures','nucleus/contracts','nucleus/adapters','nucleus/fixtures','nucleus/engine','rooms/contracts','rooms/presence','rooms/context','rooms/adapters','rooms/controller']){
  const result=ts.transpileModule(await readFile(`src/${file}.ts`,'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022,verbatimModuleSyntax:true}}).outputText.replace(/from (['"])(\.[^'"]+)\1/g,(_,q,p)=>`from ${q}${p}.mjs${q}`);const dest=`review/block-03/unit/${file}.mjs`;await mkdir(dest.slice(0,dest.lastIndexOf('/')),{recursive:true});await writeFile(dest,result);
 }
 const {fixtures}=await import('../review/block-03/unit/core/fixtures.mjs');

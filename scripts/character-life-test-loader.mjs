@@ -10,7 +10,7 @@ export async function loadLifeModules(paths,{outRoot}={}){
   const full=resolve(path);if(built.has(full))return built.get(full);
   const name=relative(sourceRoot,full);if(name.startsWith('..'))throw Error(`Dependency outside loader source root: ${full}`);
   const out=join(destination,name.replace(/\.(?:ts|tsx|js|mjs)$/,'.mjs'));built.set(full,out);await mkdir(dirname(out),{recursive:true});
-  let js=ts.transpileModule(await readFile(full,'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
+  let js=ts.transpileModule(await readFile(full,'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText.replaceAll('import.meta.env.DEV','false').replaceAll('import.meta.env.PROD','true');
   const imports=[...js.matchAll(/(?:from\s*|import\s*\(?\s*)['"](\.[^'"]+)['"]/g)];
   for(const m of imports){const requested=resolve(dirname(full),m[1]);let spec;
    if(m[1].endsWith('.json')){const target=resolve(dirname(out),m[1]);await mkdir(dirname(target),{recursive:true});await copyFile(requested,target);js=js.replace(new RegExp(`(from\\s*['"]${m[1].replaceAll('.','\\.')}['"])`),'$1 with {type:"json"}');continue;}

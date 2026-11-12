@@ -1,3 +1,4 @@
+import {freezeRoomTransforms} from './roomStaticTransforms';
 import { useEffect, useMemo, useRef } from 'react';
 import { useGLTF } from '@react-three/drei';
 import { CanvasTexture, Group, Mesh, MeshBasicMaterial, ShaderMaterial, SRGBColorSpace } from 'three';
@@ -18,7 +19,7 @@ function useLabScene() {
   const scene = useMemo(() => {
     const copy = gltf.scene.clone(true);
     copy.traverse((object) => { if (object instanceof Mesh) { object.castShadow = true; object.receiveShadow = true; object.raycast = () => {}; if(!Array.isArray(object.material)&&object.material.name==='CompletionDisplay')object.visible=false; } });
-    return copy;
+    return freezeRoomTransforms(copy);
   }, [gltf.scene]);
   useArtMaterials(scene);
   useEffect(()=>{const rollback=applyLabMaterialPolicy(scene,settings.graphics==='AUTO'?'BALANCED':settings.graphics);const glass=prepareLabOrderedGlass(scene);const batches=prepareLabRenderBatches(scene,true);return()=>{batches.dispose();glass();rollback();};},[scene,settings.graphics]);

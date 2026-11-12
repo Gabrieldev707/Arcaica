@@ -15,6 +15,8 @@ pub fn run() {
     use ipc::knowledge::*;
     use ipc::github::*;
     use ipc::projects_manifest::*;
+    use ipc::project_commands::*;
+    use ipc::connections::*;
     use ipc::tools::*;
     use ipc::personal::*;
     use ipc::{commands::*, BackendState};
@@ -25,6 +27,10 @@ pub fn run() {
         eprintln!("QA configuration required; application not started");
         return;
     }
+    #[cfg(feature="audit-qa")]
+    if context.config().identifier!="local.arcadia.masterloopqa" || !cfg!(debug_assertions) {
+        eprintln!("Isolated debug QA configuration required; application not started");return;
+    }
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
@@ -32,13 +38,20 @@ pub fn run() {
             app.manage(state.clone());
             app.manage(runtime::RuntimeManager::default());
             app.manage(services::ProjectCommandRunner::default());
+            app.manage(services::project_health::ProjectHealthService::default());
             app.manage(runtime::ChatGenerationManager::default());
             app.manage(services::google_auth_coordinator::GoogleAuthCoordinator::default());
             app.manage(services::connections::ConnectionRuntime::new(
                 secrets::WindowsCredentialSecretStore::new(),
             ));
-            match app.path().app_local_data_dir() {
-                Ok(dir) => {
+            // A fixed opt-in QA directory survives per-execution AppContainer profiles.
+            // Production builds cannot select their data directory through this environment variable.
+            #[cfg(feature="audit-qa")]
+            let data_dir=std::env::var_os("ARCADIA_QA_DATA_DIR").map(std::path::PathBuf::from).filter(|p|p.is_absolute());
+            #[cfg(not(feature="audit-qa"))]
+            let data_dir=app.path().app_local_data_dir().ok();
+            match data_dir {
+                Some(dir) => {
                     let path = dir.join("arcadia.db");
                     let monitor_app=app.handle().clone();
                     tauri::async_runtime::spawn_blocking(move || match db::Db::open(&path) {
@@ -46,7 +59,7 @@ pub fn run() {
                         Err(_) => state.set_error(),
                     });
                 }
-                Err(_) => state.set_error(),
+                None => state.set_error(),
             }
             Ok(())
         })
@@ -73,6 +86,9 @@ pub fn run() {
             discover_project_manifests,
             import_project_manifest,
             list_project_manifests,
+            ipc::project_connection::get_project_connection,
+            ipc::project_execution::get_project_execution,
+            ipc::project_execution::get_project_command_run,
             check_project_health,
             create_project_manifest,
             request_project_command,

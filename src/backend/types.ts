@@ -53,3 +53,14 @@ export interface CapabilityToolDto {name:string;description?:string|null;inputSc
 export interface CapabilityLinkDto {consumerProjectId:string;consumerName:string;consumerRoom:string;providerProjectId:string;providerName:string;providerRoom:string;capability:string;status:'PROPOSED'|'APPROVED'|'REJECTED'|'STALE';mcpCommand?:string|null;tools:CapabilityToolDto[];server?:unknown;decidedAt?:string|null}
 export interface CapabilityCallDto {id:string;agentId:string;agentName:string;consumerProjectId:string;consumerName:string;providerProjectId:string;providerName:string;capability:string;tool:string;input:unknown;mcpCommand?:string|null;providerDir:string;status:'PENDING_APPROVAL'|'APPROVED'|'RUNNING'|'SUCCEEDED'|'FAILED'|'DENIED'|'INTERRUPTED';result?:unknown;error?:string|null;createdAt:string;resolvedAt?:string|null;finishedAt?:string|null}
 export interface CapabilityMapDto {links:CapabilityLinkDto[];unmet:{projectId:string;projectName:string;capability:string}[];calls:CapabilityCallDto[]}
+
+export interface ProjectConnectionDto {
+ projectId:string;projectStatus:BackendProject['status'];sourceCount:number;readableSourceCount:number;
+ coverage:import('../memory/types').IndexCoverage|null;
+ contract:{state:'NOT_REGISTERED'|'REGISTERED'|'INVALID';dirPath:string|null;commandKeys:string[];healthStatus:string|null;healthCheckedAt:string|null};
+ pendingCommands:number;activeCommands:number;
+}
+
+export interface RunCursor{createdAt:string;id:string}
+export interface RunSummary{id:string;commandKey:string;requestedBy:string;status:CommandRunDto['status'];exitCode:number|null;createdAt:string;startedAt:string|null;finishedAt:string|null}
+export interface ProjectExecutionDto{projectId:string;projectStatus:BackendProject['status'];contract:ProjectConnectionDto['contract'];openRuns:RunSummary[];history:RunSummary[];nextCursor:RunCursor|null}

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { selectCommandRoomAsset } from '../src/world/room-asset-selection.mjs';
-import { selectFinishedRoomAsset } from '../src/world/room-asset-selection.mjs';
+import { selectCommandRoomAsset } from '../../src/world/room-asset-selection.mjs';
+import { selectFinishedRoomAsset } from '../../src/world/room-asset-selection.mjs';
 
 test('uses the room-final derivative only for the existing integrated Vessel Command Room', () => {
   assert.equal(selectCommandRoomAsset('VESSEL', 'COMMAND', 'integrated'), '/assets/arcadia/decor-v2-command.glb');

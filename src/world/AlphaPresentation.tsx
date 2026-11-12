@@ -32,7 +32,7 @@ function Instances({mesh,placements}:{mesh:Mesh;placements:Object3D['matrix'][]}
  return <instancedMesh ref={attach} args={[mesh.geometry,initialMaterial,placements.length]} dispose={null} castShadow receiveShadow raycast={()=>{}} userData={{visualOnly:true}}/>;
 }
 function RepeatedKit({asset,placements}:{asset:string;placements:Object3D['matrix'][]}){
- const scene=useVisualAsset(asset);const meshes=useMemo(()=>{scene.updateMatrixWorld(true);const list:Mesh[]=[];scene.traverse(o=>{if(o instanceof Mesh)list.push(o);});return list;},[scene]);
+ const scene=useVisualAsset(asset);const meshes=useMemo(()=>{scene.updateMatrixWorld(true);const list:Mesh[]=[];scene.traverse(o=>{if(o instanceof Mesh){const materials=Array.isArray(o.material)?o.material:[o.material];if(!materials.some(m=>/^AlphaFinish(?:Leaf|Stem)/.test(m.name)))list.push(o);}});return list;},[scene]);
  // Material calibration can recreate an InstancedMesh; reapply every commit.
  return <group name={asset} userData={{asset,visualOnly:true}}>{meshes.map((m,i)=><AlphaInstances key={i} mesh={m} placements={placements}/>)}</group>;
 }

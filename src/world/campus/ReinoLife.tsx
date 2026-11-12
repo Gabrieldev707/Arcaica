@@ -1,4 +1,4 @@
-import {useMemo, useRef} from 'react';
+import {useEffect, useMemo, useRef} from 'react';
 import {useFrame} from '@react-three/fiber';
 import {AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, Color, DoubleSide, InstancedMesh, MeshStandardMaterial, Object3D, PlaneGeometry, ShaderMaterial} from 'three';
 import type {PointLight, Points} from 'three';
@@ -40,6 +40,7 @@ function Butterflies() {
   const left = useRef<InstancedMesh>(null), right = useRef<InstancedMesh>(null);
   const wing = useMemo(() => new PlaneGeometry(.16, .12).translate(.08, 0, 0), []);
   const mat = useMemo(() => new MeshStandardMaterial({side: DoubleSide, roughness: .6, emissive: '#ffffff', emissiveIntensity: .08}), []);
+  useEffect(() => () => {wing.dispose(); mat.dispose();}, [wing, mat]);
   useFrame(({clock}) => {
     const t = clock.elapsedTime;
     flies.forEach((b, i) => {
@@ -66,13 +67,15 @@ const pointVertex = 'attribute float aSize; attribute float aAlpha; varying floa
 const pointFragment = 'uniform vec3 colour; varying float vAlpha; void main(){ vec2 p = gl_PointCoord - .5; float d = length(p); float a = smoothstep(.5, .0, d); gl_FragColor = vec4(colour, a * vAlpha); }';
 
 function usePoints(count: number) {
-  return useMemo(() => {
+  const geometry = useMemo(() => {
     const g = new BufferGeometry();
     g.setAttribute('position', new BufferAttribute(new Float32Array(count * 3), 3));
     g.setAttribute('aSize', new BufferAttribute(new Float32Array(count), 1));
     g.setAttribute('aAlpha', new BufferAttribute(new Float32Array(count), 1));
     return g;
   }, [count]);
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  return geometry;
 }
 
 function Fireflies() {
@@ -82,6 +85,7 @@ function Fireflies() {
     return {x: Math.cos(a) * r, z: Math.sin(a) * r - 4, y: .4 + (i % 5) * .25, p: i * .77};
   }), []);
   const material = useMemo(() => new ShaderMaterial({uniforms: {colour: {value: new Color('#d8ff7a')}}, vertexShader: pointVertex, fragmentShader: pointFragment, transparent: true, depthWrite: false, blending: AdditiveBlending}), []);
+  useEffect(() => () => material.dispose(), [material]);
   useFrame(({clock}) => {
     const t = clock.elapsedTime, pos = geometry.attributes.position.array as Float32Array, size = geometry.attributes.aSize.array as Float32Array, alpha = geometry.attributes.aAlpha.array as Float32Array;
     seeds.forEach((s, i) => {
@@ -101,6 +105,7 @@ function ForgeLife({night}: {night: boolean}) {
   const anvil = useMemo(forgeAnvil, []), hearth = useMemo(forgeHearth, []);
   const seeds = useMemo(() => Array.from({length: count}, (_, i) => ({a: i * 2.39, v: 1.4 + (i * 37 % 10) / 10 * 1.6, up: 1.6 + (i * 53 % 10) / 10 * 1.4})), []);
   const light = useRef<PointLight>(null);
+  useEffect(() => () => material.dispose(), [material]);
   useFrame(({clock}) => {
     const t = clock.elapsedTime, pos = geometry.attributes.position.array as Float32Array, size = geometry.attributes.aSize.array as Float32Array, alpha = geometry.attributes.aAlpha.array as Float32Array;
     for (let i = 0; i < count; i++) {
@@ -123,6 +128,7 @@ function Smoke({at, night, scale = 1}: {at: [number, number, number]; night: boo
   const count = 26; const geometry = usePoints(count);
   const material = useMemo(() => new ShaderMaterial({uniforms: {colour: {value: new Color()}}, vertexShader: pointVertex, fragmentShader: pointFragment, transparent: true, depthWrite: false}), []);
   material.uniforms.colour.value.set(night ? '#4a5266' : '#d9d4cc');
+  useEffect(() => () => material.dispose(), [material]);
   useFrame(({clock}) => {
     const t = clock.elapsedTime, pos = geometry.attributes.position.array as Float32Array, size = geometry.attributes.aSize.array as Float32Array, alpha = geometry.attributes.aAlpha.array as Float32Array;
     for (let i = 0; i < count; i++) {
@@ -145,6 +151,7 @@ function FallingLeaves() {
     if (!leafTexture) {const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d')!; g.fillStyle = '#fff'; g.beginPath(); g.ellipse(16, 16, 15, 8, 0, 0, Math.PI * 2); g.fill(); leafTexture = new CanvasTexture(c);}
     return new MeshStandardMaterial({color: '#86bf4f', alphaMap: leafTexture, transparent: true, alphaTest: .4, side: DoubleSide, roughness: .8});
   }, []);
+  useEffect(() => () => {geo.dispose(); mat.dispose();}, [geo, mat]);
   useFrame(({clock}) => {
     const t = clock.elapsedTime;
     leaves.forEach((l, i) => {

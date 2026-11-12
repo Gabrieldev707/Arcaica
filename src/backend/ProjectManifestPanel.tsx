@@ -3,7 +3,6 @@ import {actions, useArcadia} from '../core/store';
 import {arcadiaApi} from './arcadiaApi';
 import type {BackendRoom, DiscoveredProjectDto, ProjectHealthStatus} from './types';
 import {refreshProjectHealth, useProjectSources} from './projectHealth';
-import {ProjectCommandsPanel} from './ProjectCommandsPanel';
 
 /** "Projetos do PC": finds repositories with a contract (.arcadia/project.json) under a root folder, links them
  * into their rooms, shows whether each one is alive, and can write a starter contract into a repository that has
@@ -53,7 +52,7 @@ export function ProjectManifestPanel() {
     <p className="as-note">Cada repositório com <code>.arcadia/project.json</code> vira um Project na sala que o contrato indica. A Arcádia lê o contrato e observa a porta ou URL local declarada. Um comando do contrato só roda depois que você aprova, seja você ou o agente do projeto quem pediu.</p>
     <div className="project-github-form"><label>Pasta raiz<input value={root} maxLength={1024} onChange={e => setRoot(e.target.value)}/></label><button disabled={!!busy || !root.trim()} onClick={() => void scan()}>{busy === 'scan' ? 'Procurando…' : 'Procurar'}</button></div>
     {sources.length > 0 && <div className="manifest-list" aria-label="Projetos ligados">
-      <h3>Ligados <button className="text-button" disabled={!!busy} onClick={() => void run('health', refreshProjectHealth, 'Saúde atualizada.')}>verificar agora</button></h3>
+      <h3>Ligados <button className="text-button" disabled={!!busy} onClick={() => void run('health', refreshProjectHealth, 'Verificação solicitada. Consulte a data da última observação no Project.')}>verificar agora</button></h3>
       {sources.map(s => <article key={s.projectId} className="manifest-row" data-health={s.healthStatus}>
         <i className="health-dot"/><strong>{s.manifest.name}</strong><small>{ROOM_LABEL[s.roomKey]} · {HEALTH_LABEL[s.healthStatus]}{s.healthDetail ? ` — ${s.healthDetail}` : ''}</small>
         <button className="text-button" onClick={() => void actions.openProject(s.projectId)}>abrir</button>
@@ -61,7 +60,7 @@ export function ProjectManifestPanel() {
           ? <button className="text-button" title="Agente deste projeto" onClick={() => void actions.openAgent(agentOf(s.projectId)!.id)}>agente: {agentOf(s.projectId)!.name}</button>
           : <button className="text-button" disabled={!!busy} onClick={() => void giveAgent(s)}>{busy === `agent:${s.projectId}` ? 'criando…' : 'dar um agente'}</button>}
         <button className="text-button" aria-expanded={expanded === s.projectId} onClick={() => setExpanded(v => v === s.projectId ? '' : s.projectId)}>comandos{s.pendingCommands ? <b className="command-badge" title="Pedidos aguardando sua aprovação"> {s.pendingCommands}</b> : null}</button>
-        {expanded === s.projectId && <ProjectCommandsPanel source={s}/>}
+        {expanded === s.projectId && <button onClick={()=>void actions.openProject(s.projectId)}>Abrir execução deste Project</button>}
       </article>)}
     </div>}
     {found && <div className="manifest-list" aria-label="Encontrados">

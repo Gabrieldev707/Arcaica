@@ -1,3 +1,5 @@
+import {batchImmutableRoomParts} from './immutableRoomBatches';
+import {freezeRoomTransforms} from './roomStaticTransforms';
 import {useEffect,useMemo,useRef} from 'react';
 import {useFrame} from '@react-three/fiber';
 import {useGLTF} from '@react-three/drei';
@@ -34,10 +36,11 @@ export function projectOperationalRoomState(room:Room,core:CoreState,command:Com
 }
 
 function useInterior(asset:string){
+ const {settings}=useArcadia();
  const wallDerivatives:Record<string,string>={'completion-v7-academy':'character-life-interior-v1-academy','completion-v6-workshop':'character-life-interior-v1-workshop'};asset=wallDerivatives[asset]??asset;
  const gltf=useGLTF(`/assets/arcadia/${asset}.glb`,false,false);
- const scene=useMemo(()=>{const copy=gltf.scene.clone(true);copy.traverse(o=>{if(o instanceof Mesh){o.castShadow=!(o.material as MeshStandardMaterial).transparent;o.receiveShadow=true;o.raycast=()=>{};}});return copy;},[gltf.scene]);
- useArtMaterials(scene);return scene;
+ const scene=useMemo(()=>{const copy=gltf.scene.clone(true);copy.traverse(o=>{if(o instanceof Mesh){o.castShadow=!(o.material as MeshStandardMaterial).transparent;o.receiveShadow=true;o.raycast=()=>{};}});return freezeRoomTransforms(copy);},[gltf.scene]);
+ useArtMaterials(scene);useEffect(()=>batchImmutableRoomParts(scene),[scene,settings.graphics]);return scene;
 }
 
 function OperationalDisplay({room,kind}:{room:Room;kind:'ACADEMY'|'WORKSHOP'}){

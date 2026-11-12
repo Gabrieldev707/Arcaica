@@ -5,17 +5,19 @@ pub struct ConnectionCredentialRecord {
     pub key: String,
     pub status: String,
     pub secret_ref: Option<String>,
+    pub updated_at:String,
 }
 
 pub fn get(conn: &Connection, id: &str) -> rusqlite::Result<Option<ConnectionCredentialRecord>> {
     conn.query_row(
-        "SELECT key,status,secret_ref FROM connectors WHERE id=?1 AND project_id IS NULL",
+        "SELECT key,status,secret_ref,updated_at FROM connectors WHERE id=?1 AND project_id IS NULL",
         [id],
         |r| {
             Ok(ConnectionCredentialRecord {
                 key: r.get(0)?,
                 status: r.get(1)?,
                 secret_ref: r.get(2)?,
+                updated_at:r.get(3)?,
             })
         },
     )

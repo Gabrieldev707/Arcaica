@@ -2,6 +2,20 @@ use crate::{domain::{access::LOCAL_USER,project_memory::{ConnectProjectInput,Pro
 use rusqlite::{Connection,TransactionBehavior};
 pub struct ProjectMemoryService;
 impl ProjectMemoryService{
+ pub fn detach(c:&mut Connection,actor:&str,project_id:&str,source_id:&str,expected_updated_at:&str,expected_revision:i64)->AppResult<ProjectMemoryStatus>{
+  AccessService::user(c,actor)?;crate::domain::validation::id(project_id)?;crate::domain::validation::id(source_id)?;
+  let tx=c.transaction_with_behavior(TransactionBehavior::Immediate)?;
+  super::validation::editable_project(&tx,project_id)?;
+  let source=workspace::get(&tx,source_id)?.ok_or(AppError::NotFound)?;
+  crate::domain::validation::revision(&source.updated_at,expected_updated_at)?;
+  if source.policy_revision!=expected_revision||!source.project_ids.iter().any(|p|p==project_id){return Err(AppError::Conflict)}
+  let now=chrono::Utc::now().to_rfc3339();
+  if !workspace::unbind_project(&tx,source_id,project_id,&now)?{return Err(AppError::Conflict)}
+  crate::repositories::access::detach_project_source(&tx,source_id,project_id,&now)?;
+  tx.execute("UPDATE discovered_projects SET state='DETECTED',project_id=NULL,source_id=NULL,updated_at=?3 WHERE project_id=?1 AND source_id=?2",rusqlite::params![project_id,source_id,now])?;
+  history::record_change(&tx,"PROJECT_SOURCE_DETACHED",Some(project_id),None,"Pasta desvinculada deste Project; fonte global preservada",&now)?;
+  let result=Self::status(&tx,actor,project_id)?;tx.commit()?;Ok(result)
+ }
  pub fn connect(c:&mut Connection,actor:&str,input:&ConnectProjectInput)->AppResult<ProjectMemoryStatus>{
   AccessService::user(c,actor)?;
   if input.selected_path.is_empty()||input.selected_path.len()>4096||input.project_id.is_some()==input.project_name.is_some(){return Err(AppError::InvalidInput)}

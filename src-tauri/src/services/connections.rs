@@ -18,6 +18,20 @@ pub enum ConnectionRuntimeError {
 
 pub struct GoogleConnectionAuthService;
 impl GoogleConnectionAuthService {
+    /// A response prepared before disconnect/reconnect must not publish credentials or state.
+    pub fn require_current(conn:&Connection,id:Uuid,expected:&str)->crate::domain::AppResult<()> {
+        let record=connection::get(conn,&id.to_string())?.ok_or(crate::domain::AppError::NotFound)?;
+        if record.key!="google-calendar" || record.updated_at!=expected || record.status=="DISCONNECTED" {
+            return Err(crate::domain::AppError::Conflict);
+        }
+        Ok(())
+    }
+    pub fn error_if_current(conn:&mut Connection,id:Uuid,expected:&str)->crate::domain::AppResult<()> {
+        Self::require_current(conn,id,expected)?; Self::error(conn,id)
+    }
+    pub fn degraded_if_current(conn:&mut Connection,id:Uuid,expected:&str)->crate::domain::AppResult<()> {
+        Self::require_current(conn,id,expected)?; Self::degraded(conn,id)
+    }
     pub fn begin(conn:&mut Connection)->crate::domain::AppResult<Uuid> {
         use crate::domain::AppError;
         let tx=conn.transaction_with_behavior(TransactionBehavior::Immediate)?;

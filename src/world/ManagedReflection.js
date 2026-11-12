@@ -27,7 +27,7 @@ SOFTWARE.
  */
 import _extends from '@babel/runtime/helpers/esm/extends';
 import * as React from 'react';
-import { Plane, Vector3, Matrix4, Vector4, PerspectiveCamera, NoToneMapping, WebGLRenderTarget, DepthTexture, DepthFormat, UnsignedShortType, LinearFilter, HalfFloatType } from 'three';
+import { Box3, Frustum, Plane, Vector3, Matrix4, Vector4, PerspectiveCamera, NoToneMapping, WebGLRenderTarget, DepthTexture, DepthFormat, UnsignedShortType, LinearFilter, HalfFloatType } from 'three';
 import { extend, useThree, useFrame } from '@react-three/fiber';
 import { BlurPass } from '@react-three/drei/materials/BlurPass.js';
 import { MeshReflectorMaterial as MeshReflectorMaterial$1 } from '@react-three/drei/materials/MeshReflectorMaterial.js';
@@ -35,6 +35,8 @@ import { MeshReflectorMaterial as MeshReflectorMaterial$1 } from '@react-three/d
 // The renderer caches transmission buffers by camera id. Reuse the bounded
 // reflection cameras across preset/surface remounts instead of creating ids.
 const reflectionCameras = new WeakMap();
+const reflectionStatistics={updates:0,skipped:0};
+if(import.meta.env.DEV)Object.assign(globalThis,{__ARCADIA_REFLECTION_STATS__:reflectionStatistics});
 function ownedReflectionCamera(scene, resolution) {
   let cameras = reflectionCameras.get(scene);
   if (!cameras) { cameras = new Map(); reflectionCameras.set(scene, cameras); }
@@ -90,7 +92,7 @@ const ManagedReflection = /* @__PURE__ */React.forwardRef(({
   const beforeRender = React.useCallback(() => {
     var _materialRef$current;
     const parent = materialRef.current.parent || ((_materialRef$current = materialRef.current) == null || (_materialRef$current = _materialRef$current.__r3f.parent) == null ? void 0 : _materialRef$current.object);
-    if (!parent || !parent.visible) return;
+    if (!parent || !parent.visible) return false;
     reflectorWorldPosition.setFromMatrixPosition(parent.matrixWorld);
     cameraWorldPosition.setFromMatrixPosition(camera.matrixWorld);
     rotationMatrix.extractRotation(parent.matrixWorld);
@@ -99,7 +101,7 @@ const ManagedReflection = /* @__PURE__ */React.forwardRef(({
     reflectorWorldPosition.addScaledVector(normal, reflectorOffset);
     view.subVectors(reflectorWorldPosition, cameraWorldPosition);
     // Avoid rendering when reflector is facing away
-    if (view.dot(normal) > 0) return;
+    if (view.dot(normal) > 0) return false;
     view.reflect(normal).negate();
     view.add(reflectorWorldPosition);
     rotationMatrix.extractRotation(camera.matrixWorld);
@@ -139,6 +141,7 @@ const ManagedReflection = /* @__PURE__ */React.forwardRef(({
     projectionMatrix.elements[6] = clipPlane.y;
     projectionMatrix.elements[10] = clipPlane.z + 1.0;
     projectionMatrix.elements[14] = clipPlane.w;
+    return true;
   }, [camera, reflectorOffset]);
   const [fbo1, fbo2, blurpass, reflectorProps] = React.useMemo(() => {
     const parameters = {
@@ -189,42 +192,58 @@ const ManagedReflection = /* @__PURE__ */React.forwardRef(({
     blurpass.renderTargetA.dispose(); blurpass.renderTargetB.dispose();
     blurpass.convolutionMaterial.dispose(); blurpass.screen.geometry.dispose();
   }, [fbo1, fbo2, blurpass]);
+  const secondaryGlass=React.useMemo(()=>[],[]);
+  const visibility=React.useMemo(()=>({frustum:new Frustum(),matrix:new Matrix4(),bounds:new Box3()}),[]);
+  const hideSecondaryGlass=React.useCallback(object=>{
+    if(!object.isMesh||!object.visible)return;
+    const materials=object.material;
+    if(Array.isArray(materials)?materials.some(material=>material.transmission>0):materials.transmission>0){secondaryGlass.push(object);object.visible=false;}
+  },[secondaryGlass]);
   useFrame(() => {
+    if(import.meta.env.VITE_ARCADIA_BENCH==='1'&&Reflect.get(globalThis,'__ARCADIA_PERF_FLAGS__')?.reflection===false)return;
     var _materialRef$current2;
     const parent = materialRef.current.parent || ((_materialRef$current2 = materialRef.current) == null || (_materialRef$current2 = _materialRef$current2.__r3f.parent) == null ? void 0 : _materialRef$current2.object);
     if (!parent) return;
+    // Hidden surfaces must not render a secondary scene or be made visible by cleanup.
+    for(let ancestor=parent;ancestor;ancestor=ancestor.parent)if(!ancestor.visible)return;
+    camera.updateMatrixWorld();parent.updateWorldMatrix(true,false);
+    visibility.frustum.setFromProjectionMatrix(visibility.matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+    if(!parent.geometry.boundingBox)parent.geometry.computeBoundingBox();
+    visibility.bounds.copy(parent.geometry.boundingBox).applyMatrix4(parent.matrixWorld);
+    if(!visibility.frustum.intersectsBox(visibility.bounds))return;
+    if(!beforeRender())return;
     parent.visible = false;
     const currentXrEnabled = gl.xr.enabled;
     const currentShadowAutoUpdate = gl.shadowMap.autoUpdate;
-    beforeRender();
+    const currentShadowNeedsUpdate=gl.shadowMap.needsUpdate;
     gl.xr.enabled = false;
-    gl.shadowMap.autoUpdate = false;
+    gl.shadowMap.autoUpdate = false;gl.shadowMap.needsUpdate=false;
     gl.setRenderTarget(fbo1);
     gl.state.buffers.depth.setMask(true);
     if (!gl.autoClear) gl.clear();
     // Secondary floor reflection omits refractive peripheral rails. Primary
     // camera keeps physical glass; avoid another whole-scene transmission pass.
-    const secondaryGlass = [];
-    scene.traverse(object => {
-      if (!object.isMesh || !object.visible) return;
-      const materials = Array.isArray(object.material) ? object.material : [object.material];
-      if (materials.some(material => material.transmission > 0)) {
-        secondaryGlass.push(object); object.visible = false;
-      }
-    });
+    secondaryGlass.length=0;
+    scene.traverse(hideSecondaryGlass);
+    // A room floor reflects its own enclosure. Do not submit the other four
+    // rooms, the station shell and the panorama again for this local surface.
+    const roomScope=parent.parent?.userData?.asset==='room-command'?parent.parent:null;
+    const outside=[];
+    if(roomScope){for(let branch=roomScope;branch&&branch!==scene;branch=branch.parent){for(const sibling of branch.parent?.children??[])if(sibling!==branch&&sibling.visible&&!sibling.isLight&&sibling.type!=='GroupLight'){outside.push(sibling);sibling.visible=false;}}}
     const currentToneMapping = gl.toneMapping;
     gl.toneMapping = NoToneMapping;
     try {
       gl.render(scene, virtualCamera);
+      if(import.meta.env.DEV)reflectionStatistics.updates++;
       if (hasBlur) blurpass.render(gl, fbo1, fbo2);
     } finally {
       gl.toneMapping = currentToneMapping;
       secondaryGlass.forEach(object => { object.visible = true; });
+      outside.forEach(object=>{object.visible=true});
+      gl.xr.enabled=currentXrEnabled;
+      gl.shadowMap.autoUpdate=currentShadowAutoUpdate;gl.shadowMap.needsUpdate=currentShadowNeedsUpdate;
+      parent.visible=true;gl.setRenderTarget(null);
     }
-    gl.xr.enabled = currentXrEnabled;
-    gl.shadowMap.autoUpdate = currentShadowAutoUpdate;
-    parent.visible = true;
-    gl.setRenderTarget(null);
   });
   return /*#__PURE__*/React.createElement("meshReflectorMaterialImpl", _extends({
     attach: "material"

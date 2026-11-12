@@ -113,3 +113,123 @@ fn model_calls_to_agent_message_need_both_arguments() {
     assert!(ModelToolCall::validate("c1", "agent_message", r#"{"to":"be\nta","text":"oi"}"#).is_err());
     assert!(ModelToolCall::validate("c1", "agent_inbox", "{}").is_ok());
 }
+
+
+fn received_message_ids(items: &[Value]) -> std::collections::BTreeSet<String> {
+    items.iter().filter(|item| item["kind"] == "RECEIVED")
+        .map(|item| item["id"].as_str().expect("received message id").to_string()).collect()
+}
+fn read_mail_service(w: &World) -> Vec<Value> {
+    w.db.with_conn(|c| {
+        let tx = c.transaction()?;
+        let items = AgentMailService::inbox_in_tx(&tx, &w.beta)?;
+        tx.commit()?;
+        Ok(items)
+    }).unwrap()
+}
+fn assert_delivery_receipts(w: &World, sent: &[String], delivered: &std::collections::BTreeSet<String>) {
+    for id in sent {
+        let stored = w.db.with_conn(|c| AgentMailService::get(c, id)).unwrap();
+        assert_eq!(stored.status, if delivered.contains(id) { "READ" } else { "SENT" },
+            "only an included RECEIVED item may be marked read: {id}");
+        assert_eq!(stored.read_at.is_some(), delivered.contains(id), "read_at for {id}");
+    }
+}
+fn assert_inbox_payload_and_more_mail(items: &[Value], unread: usize) {
+    assert!(serde_json::to_vec(items).unwrap().len() <= arcadia_lib::services::model_turn::MAX_TOOL_BYTES - 1024,
+        "the inbox payload reserves room for the provider envelope");
+    let markers: Vec<&Value> = items.iter().filter(|item| item["kind"] == "MORE_MAIL").collect();
+    if unread > 0 {
+        assert_eq!(markers.len(), 1, "pending mail must be advertised");
+        assert_eq!(markers[0]["unread"].as_u64(), Some(unread as u64));
+    } else {
+        assert!(markers.is_empty(), "no pending mail marker after draining the inbox");
+    }
+}
+fn serialized_inbox_packet_bytes(status: &str, items: &[Value]) -> usize {
+    serde_json::to_vec(&serde_json::json!({"status":status,"items":items,
+        "provenance":"permissioned_read_tool","tool":"agent.inbox","truncated":false})).unwrap().len()
+}
+
+#[test]
+fn inbox_marks_only_delivered_messages_and_next_read_prioritizes_the_remaining_unread() {
+    let w = world();
+    let sent: Vec<String> = (0..11).map(|i| {
+        let (_, item) = send(&w, &w.alpha, "beta", &format!("handoff message {i:02}"));
+        item["id"].as_str().unwrap().to_string()
+    }).collect();
+    assert_eq!(w.db.with_conn(|c| AgentMailService::unread(c, &w.beta)).unwrap(), 11);
+    let first = read_mail_service(&w);
+    assert_inbox_payload_and_more_mail(&first, 1);
+    let delivered = received_message_ids(&first);
+    assert_eq!(delivered.len(), 10, "short messages fill one ten-message page");
+    assert_delivery_receipts(&w, &sent, &delivered);
+    assert_eq!(w.db.with_conn(|c| AgentMailService::unread(c, &w.beta)).unwrap(), 1);
+    let remaining: std::collections::BTreeSet<String> = sent.iter().filter(|id| !delivered.contains(*id)).cloned().collect();
+    let second = read_mail_service(&w);
+    assert_inbox_payload_and_more_mail(&second, 0);
+    let next_received: Vec<&Value> = second.iter().filter(|item| item["kind"] == "RECEIVED").collect();
+    assert!(remaining.contains(next_received[0]["id"].as_str().unwrap()), "unread mail precedes previously read history");
+    let mut all_delivered = delivered;
+    all_delivered.extend(received_message_ids(&second));
+    assert_eq!(all_delivered.len(), sent.len(), "the second inbox read must expose the hidden eleventh message");
+    assert_delivery_receipts(&w, &sent, &all_delivered);
+    assert_eq!(w.db.with_conn(|c| AgentMailService::unread(c, &w.beta)).unwrap(), 0);
+}
+
+#[test]
+fn unicode_message_fitting_the_total_tool_budget_is_delivered_intact_instead_of_marked_read_as_truncated() {
+    let w = world();
+    let body = "🛰".repeat(2000);
+    assert_eq!(body.chars().count(), arcadia_lib::services::agent_mail::MAX_BODY);
+    let (_, sent) = send(&w, &w.alpha, "beta", &body);
+    let id = sent["id"].as_str().unwrap();
+    let inbox = w.db.with_conn(|c| ToolRuntime::execute(c, &w.beta, "agent.inbox")).unwrap();
+    assert_inbox_payload_and_more_mail(&inbox.items, 0);
+    let received: Vec<&Value> = inbox.items.iter().filter(|item| item["kind"] == "RECEIVED").collect();
+    assert_eq!(received.len(), 1, "a valid 8KB body must not become only a TRUNCATED marker");
+    assert_eq!(received[0]["id"], id);
+    assert_eq!(received[0]["body"].as_str(), Some(body.as_str()), "Unicode content must remain complete");
+    assert!(serialized_inbox_packet_bytes(inbox.status, &inbox.items) <= arcadia_lib::services::model_turn::MAX_TOOL_BYTES);
+    let stored = w.db.with_conn(|c| AgentMailService::get(c, id)).unwrap();
+    assert_eq!(stored.status, "READ");assert!(stored.read_at.is_some());
+}
+
+#[test]
+fn unicode_inbox_batches_preserve_every_body_and_leave_unpublished_receipts_unread_through_tool_runtime() {
+    let w = world();
+    // Recent outgoing history shares the same transport packet, so received mail cannot use the entire budget.
+    for i in 0..5 {
+        let body = format!("{}{:05}", "🛰".repeat(1995), i);
+        assert_eq!(send(&w, &w.beta, "alpha", &body).1["kind"], "MESSAGE");
+    }
+    let mut bodies = std::collections::BTreeMap::new();
+    for i in 0..11 {
+        let body = format!("{}{:05}", "🛰".repeat(1995), i);
+        let (_, sent) = send(&w, &w.alpha, "beta", &body);
+        bodies.insert(sent["id"].as_str().unwrap().to_string(), body);
+    }
+    let sent: Vec<String> = bodies.keys().cloned().collect();
+    let mut delivered = std::collections::BTreeSet::new();
+    let mut reads = 0;
+    while w.db.with_conn(|c| AgentMailService::unread(c, &w.beta)).unwrap() > 0 {
+        reads += 1;
+        assert!(reads <= sent.len(), "each bounded read must make progress on unread messages");
+        let before = delivered.len();
+        let inbox = w.db.with_conn(|c| ToolRuntime::execute(c, &w.beta, "agent.inbox")).unwrap();
+        assert_eq!(inbox.status, "READ");
+        assert!(serialized_inbox_packet_bytes(inbox.status, &inbox.items) <= arcadia_lib::services::model_turn::MAX_TOOL_BYTES,
+            "the complete provider envelope must fit, including Unicode and recent sent history");
+        for item in inbox.items.iter().filter(|item| item["kind"] == "RECEIVED") {
+            let id = item["id"].as_str().unwrap();
+            assert_eq!(item["body"].as_str(), Some(bodies[id].as_str()), "marked mail must survive transport intact");
+            delivered.insert(id.to_string());
+        }
+        assert!(delivered.len() > before, "a TRUNCATED marker cannot consume pending mail");
+        assert_delivery_receipts(&w, &sent, &delivered);
+        assert_inbox_payload_and_more_mail(&inbox.items, sent.len() - delivered.len());
+        assert_eq!(w.db.with_conn(|c| AgentMailService::unread(c, &w.beta)).unwrap() as usize, sent.len() - delivered.len());
+    }
+    assert_eq!(delivered.len(), sent.len(), "all eleven Unicode handoffs arrive across bounded packets");
+    assert!(reads >= 2, "the scenario must exercise the byte budget, not just the row limit");
+}

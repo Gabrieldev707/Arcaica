@@ -20,6 +20,7 @@ impl From<GoogleAuthError> for GoogleCalendarError {
             GoogleAuthError::InvalidConfig=>Self::InvalidConfig,
             GoogleAuthError::Transport=>Self::Transport,
             GoogleAuthError::AuthRequired=>Self::AuthRequired,
+        GoogleAuthError::RateLimited=>Self::RateLimited,
             GoogleAuthError::ServerUnavailable=>Self::ServerUnavailable,
             GoogleAuthError::InvalidResponse=>Self::InvalidResponse,
         }
@@ -58,7 +59,7 @@ pub struct GoogleCalendarClient { auth:GoogleTokenClient, http:Client }
 impl GoogleCalendarClient {
     pub fn new(client_id:&str)->Result<Self,GoogleCalendarError> {
         let auth=GoogleTokenClient::new(client_id)?;
-        let http=Client::builder()
+        let http={crate::infrastructure::http::init_tls();Client::builder()}
             .timeout(Duration::from_secs(20))
             .redirect(reqwest::redirect::Policy::none())
             .user_agent("ArcadiaDesktop/0.1")

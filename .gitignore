@@ -15,3 +15,9 @@ __pycache__/
 .playwright-mcp/
 .superpowers/
 *.tsbuildinfo
+
+# Versioned public contracts for the local room-flow examples
+!examples/room-flow-demo/pesquisa-aurora/.arcadia/
+!examples/room-flow-demo/pesquisa-aurora/.arcadia/project.json
+!examples/room-flow-demo/oficina-farol/.arcadia/
+!examples/room-flow-demo/oficina-farol/.arcadia/project.json

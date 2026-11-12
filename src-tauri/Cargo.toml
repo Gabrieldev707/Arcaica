@@ -1,7 +1,7 @@
 [package]
 name = "arcadia"
 version = "0.1.0"
-description = "Arcádia UI-first desktop shell"
+description = "ArcÃ¡dia UI-first desktop shell"
 edition = "2021"
 autobins = false
 
@@ -21,10 +21,18 @@ required-features = ["desktop", "memory-qa"]
 test = false
 bench = false
 
+[[bin]]
+name = "arcadia-audit-qa"
+path = "src/audit_qa_main.rs"
+required-features = ["desktop", "audit-qa"]
+test = false
+bench = false
+
 [features]
 default = ["desktop"]
 desktop = ["dep:tauri", "dep:tauri-build", "dep:tauri-plugin-opener"]
 memory-qa = []
+audit-qa = []
 
 [build-dependencies]
 tauri-build = { version = "2", features = [], optional = true }
@@ -42,9 +50,12 @@ tokio = { version = "1", features = ["rt", "macros", "time", "sync"] }
 zeroize = "1"
 base64 = "0.23"
 url = "2"
-reqwest = { version = "0.13", default-features = false, features = ["blocking", "json", "form", "rustls"] }
+# Explicit lightweight TLS provider; avoids the large AWS-LC C archive in Windows builds.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "json", "form", "rustls-no-provider"] }
 
 [target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Pipes", "Win32_System_Threading"] }
 keyring = { version = "4.2", default-features = false, features = ["v1"] }
 
 [dev-dependencies]

@@ -1,5 +1,5 @@
 import {Group,Object3D,Box3,Vector3,Quaternion,AnimationMixer} from 'three';import type {AnimationAction,AnimationClip} from 'three';import type {Channel,Family,Pose,LifeState} from './types';
-export type Rig={root:Group;nodes:Partial<Record<Channel,Object3D[]>>;rest:Map<Object3D,Pose>;bodyRoot:Object3D;head:Object3D|null};
+export type Rig={root:Group;nodes:Partial<Record<Channel,Object3D[]>>;rest:Map<Object3D,Pose>;bodyRoot:Object3D;head:Object3D|null;face?:Object3D};
 const buffers=new WeakMap<Rig,{q:Quaternion;offset:Quaternion;position:Vector3;scale:Vector3}>();
 /** Rebind on mount after uncacheRoot; never retain invalid StrictMode actions. */
 export function configureRigClips(mixer:AnimationMixer,out:AnimationAction[],source:readonly AnimationClip[],speed:number,weight:number):void{out.length=0;for(const clip of source){const action=mixer.clipAction(clip);action.setEffectiveTimeScale(speed);action.setEffectiveWeight(weight);action.play();out.push(action);}}

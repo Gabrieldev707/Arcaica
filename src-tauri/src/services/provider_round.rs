@@ -4,7 +4,7 @@ use std::{sync::atomic::{AtomicBool,Ordering},time::Duration};
 
 /// No endpoint override, redirects or secret output. Cancellation drops in-flight HTTP.
 pub async fn stream_round(prepared:&PreparedModel,payload:Value,cancel:&AtomicBool,on_delta:&mut (dyn FnMut(&str)+Send))->Result<ProviderRound,ModelRouterError> {
-    let http=reqwest::Client::builder().timeout(Duration::from_secs(60)).redirect(reqwest::redirect::Policy::none()).user_agent("ArcadiaDesktop/0.1").build().map_err(|_|ModelRouterError::ProviderUnavailable)?;
+    let http={crate::infrastructure::http::init_tls();reqwest::Client::builder()}.timeout(Duration::from_secs(60)).redirect(reqwest::redirect::Policy::none()).user_agent("ArcadiaDesktop/0.1").build().map_err(|_|ModelRouterError::ProviderUnavailable)?;
     let key=std::str::from_utf8(prepared.secret()).map_err(|_|ModelRouterError::ProviderNotConfigured)?;
     let operation=async {
         let mut response=http.post("https://api.openai.com/v1/responses").bearer_auth(key).json(&payload).send().await.map_err(network_error)?;

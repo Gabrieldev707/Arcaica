@@ -6,3 +6,5 @@
 
 /* Focus mode: the context chips (project / room) take the kicker line; hide the kicker under them instead of overlapping it. */
 main:has(> .context-strip) .world-heading .world-kicker{visibility:hidden}
+
+.palette-group>button>span:first-child{min-width:0;overflow-wrap:anywhere}

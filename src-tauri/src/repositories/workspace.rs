@@ -59,6 +59,11 @@ pub fn at_path(c:&Connection,path:&str)->rusqlite::Result<Option<WorkspaceSource
 pub fn bind_project(c:&Connection,source:&str,project:&str,now:&str)->rusqlite::Result<()>{
  c.execute("INSERT OR IGNORE INTO project_sources(project_id,source_id,created_at) VALUES(?1,?2,?3)",params![project,source,now])?;c.execute("UPDATE workspace_sources SET updated_at=?2 WHERE id=?1",params![source,now])?;Ok(())
 }
+pub fn unbind_project(c:&Connection,source:&str,project:&str,now:&str)->rusqlite::Result<bool>{
+ let changed=c.execute("DELETE FROM project_sources WHERE source_id=?1 AND project_id=?2",params![source,project])?==1;
+ if changed{c.execute("UPDATE workspace_sources SET updated_at=?2 WHERE id=?1",params![source,now])?;}
+ Ok(changed)
+}
 pub fn insert(c: &Connection, s: &WorkspaceSource) -> rusqlite::Result<()> {
     let json = serde_json::to_string(&s.exclusions).map_err(|_| rusqlite::Error::InvalidQuery)?;
     c.execute("INSERT INTO workspace_sources(id,display_name,canonical_path,platform,volume,file_identity,status,policy_revision,exclusion_policy_json,created_at,updated_at) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)",params![s.id,s.display_name,s.canonical_path,s.platform,s.volume,s.file_identity,s.status,s.policy_revision,json,s.created_at,s.updated_at])?;

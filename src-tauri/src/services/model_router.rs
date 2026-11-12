@@ -42,7 +42,7 @@ pub trait ProviderAdapter:Send+Sync {
 pub struct OpenAiProvider { http:Client }
 impl OpenAiProvider {
     pub fn new()->Result<Self,ModelRouterError> {
-        let http=Client::builder().timeout(Duration::from_secs(60)).redirect(reqwest::redirect::Policy::none())
+        let http={crate::infrastructure::http::init_tls();Client::builder()}.timeout(Duration::from_secs(60)).redirect(reqwest::redirect::Policy::none())
             .user_agent("ArcadiaDesktop/0.1").build().map_err(|_|ModelRouterError::ProviderUnavailable)?;
         Ok(Self{http})
     }

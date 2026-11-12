@@ -31,3 +31,12 @@ fn malformed_unknown_multi_call_and_replay_are_rejected_before_execution() {
     let overflow=ProviderRound::parse(&json!({"status":"completed","output":[{"type":"function_call","call_id":"call_extra","name":"task_read","arguments":"{}"}],"usage":{"input_tokens":1,"output_tokens":1}})).unwrap();
     assert!(turn.accept(overflow).is_err());
 }
+#[test]
+fn declared_long_arguments_fit_the_provider_protocol() {
+    use arcadia_lib::services::model_turn::{ModelToolCall,MAX_ARGUMENT_BYTES};
+    let message=serde_json::json!({"to":"demo","text":"x".repeat(1800)}).to_string();
+    assert!(ModelToolCall::validate("long_message","agent_message",&message).is_ok());
+    let input=serde_json::json!({"capability":"world.synthetic","tool":"echo","input":serde_json::json!({"text":"x".repeat(4000)}).to_string()}).to_string();
+    assert!(ModelToolCall::validate("long_input","capability_call",&input).is_ok());
+    assert!(ModelToolCall::validate("oversized","capability_call",&"x".repeat(MAX_ARGUMENT_BYTES+1)).is_err());
+}

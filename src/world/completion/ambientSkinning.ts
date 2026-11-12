@@ -1,4 +1,4 @@
-import {BufferGeometry,Float32BufferAttribute,Matrix4,Mesh,Object3D,Material} from 'three';
+import {BufferGeometry,Float32BufferAttribute,Matrix3,Matrix4,Mesh,Object3D,Material} from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 const articulated=new Set(['BodyMotionRoot','HeadPivot','ArmLeft','ArmRight','FlipperLeft','FlipperRight','RotorLeft','RotorRight','RotorLeftSpinPivot','RotorRightSpinPivot','WheelLeft','WheelRight']);
 export type SkinBatch={geometry:BufferGeometry;source:Mesh;initialMaterial:Mesh['material'];castShadow:boolean};
@@ -22,13 +22,20 @@ export function skinAmbientParts(root:Object3D,parts:readonly Mesh[]){
   if(bucket.geometries.length>1)bucket.geometries.forEach(g=>g.dispose());batches.push({geometry:merged,source:bucket.source,initialMaterial:bucket.source.material,castShadow:bucket.castShadow});
  }return{batches,joints};
 }
+type PackedPose={frame:number;pose:Float32Array;normal:Float32Array;scratch:Matrix3};
+const packedPoseCache=new WeakMap<Matrix4[],PackedPose>();
+function packPose(matrices:Matrix4[],packed:PackedPose){for(let i=0;i<matrices.length;i++){packed.pose.set(matrices[i].elements,i*16);packed.normal.set(packed.scratch.getNormalMatrix(matrices[i]).elements,i*9);}}
 export function ambientSkinMaterial<T extends Material>(base:T,matrices:Matrix4[],jointCount:number):T{
  const material=base.clone(),previous=base.onBeforeCompile,cache=base.customProgramCacheKey.bind(base);
+ let packed=packedPoseCache.get(matrices);if(!packed){packed={frame:-1,pose:new Float32Array(matrices.length*16),normal:new Float32Array(matrices.length*9),scratch:new Matrix3()};packPose(matrices,packed);packedPoseCache.set(matrices,packed);}const pose=packed;
+ const previousRender=material.onBeforeRender;
+ // Share GPU-ready buffers across color/depth materials; pack once per rendered frame.
+ material.onBeforeRender=(...args)=>{previousRender.call(material,...args);const frame=args[0].info.render.frame;if(pose.frame===frame)return;pose.frame=frame;packPose(matrices,pose);};
  material.onBeforeCompile=(shader,renderer)=>{
-  previous.call(material,shader,renderer);shader.uniforms.completionPose={value:matrices};
-  shader.vertexShader=`attribute float completionJoint;\nuniform mat4 completionPose[${matrices.length}];\nmat4 completionMatrix(){return completionPose[int(completionJoint)+gl_InstanceID*${jointCount}];}\n`+shader.vertexShader;
-  shader.vertexShader=shader.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nobjectNormal=transpose(inverse(mat3(completionMatrix())))*objectNormal;');
+  previous.call(material,shader,renderer);shader.uniforms.completionPose={value:pose.pose};shader.uniforms.completionNormalPose={value:pose.normal};
+  shader.vertexShader=`attribute float completionJoint;\nuniform mat4 completionPose[${matrices.length}];\nuniform mat3 completionNormalPose[${matrices.length}];\nmat4 completionMatrix(){return completionPose[int(completionJoint)+gl_InstanceID*${jointCount}];}\n`+shader.vertexShader;
+  shader.vertexShader=shader.vertexShader.replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>\nobjectNormal=completionNormalPose[int(completionJoint)+gl_InstanceID*${jointCount}]*objectNormal;`);
   shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed=(completionMatrix()*vec4(transformed,1.)).xyz;');
  };
- material.customProgramCacheKey=()=>`${cache()}/completion-rigid-skin-v1/${jointCount}/${matrices.length}`;return material;
+ material.customProgramCacheKey=()=>`${cache()}/completion-rigid-skin-v2/${jointCount}/${matrices.length}`;return material;
 }

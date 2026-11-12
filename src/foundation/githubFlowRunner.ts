@@ -52,7 +52,7 @@ export async function runGithubFlows(repos = {good: ['microsoft', 'vscode'], mis
   const distToLot = () => {const p = gitBotWorld(); return p ? +Math.hypot(p[0] - lot[0], p[1] - lot[2]).toFixed(2) : null;};
 
   // binding for the good repo: reuse an active one, otherwise create it
-  let bindings = await arcadiaApi.github.bindings(projectId);
+  const bindings = await arcadiaApi.github.bindings(projectId);
   let good = bindings.find(b => b.status === 'ACTIVE' && b.owner === repos.good[0] && b.repo === repos.good[1]);
   if (!good) {good = await arcadiaApi.github.bind(projectId, repos.good[0], repos.good[1]); created.push({projectId, bindingId: good.id});}
 

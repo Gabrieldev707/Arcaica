@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "axes": [
+    {
+      "id": "projects",
+      "title": "Projects e pastas",
+      "gate": "Conectar, importar contrato e desvincular A sem afetar B.",
+      "kind": "rust",
+      "targets": [
+        "project_connection",
+        "project_detach",
+        "project_manifest",
+        "validation"
+      ]
+    },
+    {
+      "id": "permissions",
+      "title": "Permissões e isolamento",
+      "gate": "Bloquear acesso fora do escopo, leitura sem consentimento e entradas inválidas.",
+      "kind": "rust",
+      "targets": [
+        "permission",
+        "capabilities",
+        "workspace_access",
+        "negative_matrix",
+        "read_tools",
+        "ipc_input"
+      ]
+    },
+    {
+      "id": "commands",
+      "title": "Comandos e aprovações",
+      "gate": "Exigir aprovação, limitar saída, paginar histórico e respeitar pausa/revogação.",
+      "kind": "rust",
+      "targets": [
+        "project_command",
+        "project_approvals",
+        "project_execution",
+        "project_execution_scale"
+      ]
+    },
+    {
+      "id": "health",
+      "title": "Saúde e concorrência",
+      "gate": "Sondar fora do mutex e descartar observações obsoletas sem corromper transações.",
+      "kind": "rust",
+      "targets": [
+        "project_health",
+        "concurrency",
+        "atomic_runtime"
+      ]
+    },
+    {
+      "id": "persistence",
+      "title": "SQLite e recuperação",
+      "gate": "Migrar, preservar dados e recuperar estado após reabrir.",
+      "kind": "rust",
+      "targets": [
+        "migration",
+        "repository",
+        "restart",
+        "startup_preservation",
+        "history",
+        "pagination_product",
+        "ipc"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "title": "Índice, busca e memória",
+      "gate": "Indexar somente fontes autorizadas, preservar exclusões e consultar memória/grafo.",
+      "kind": "rust",
+      "targets": [
+        "workspace_index",
+        "workspace_monitoring",
+        "index_coverage",
+        "knowledge_activity",
+        "knowledge_graph_contract",
+        "knowledge_graph_repository",
+        "knowledge_graph",
+        "knowledge_search",
+        "memory_confidence",
+        "memory_performance",
+        "project_memory",
+        "personal_memory",
+        "passive"
+      ]
+    },
+    {
+      "id": "agents",
+      "title": "Habilidades e fluxo de Agents",
+      "gate": "Persistir habilidades, construir contexto e executar tools com escopo de Agent.",
+      "kind": "rust",
+      "targets": [
+        "agent_mail",
+        "agent_turn_flow",
+        "conversation_runtime",
+        "context_builder",
+        "embodiment",
+        "project_agent",
+        "skills"
+      ]
+    },
+    {
+      "id": "models",
+      "title": "Roteamento e modelo/tools",
+      "gate": "Validar adaptador suportado, credenciais, respostas, limites e aprovações.",
+      "kind": "rust",
+      "targets": [
+        "model_router",
+        "model_tool_loop",
+        "model_turn_approval",
+        "model_turn_view"
+      ]
+    },
+    {
+      "id": "mcp",
+      "title": "MCP e limites de transporte",
+      "gate": "Inicializar subprocessos locais e limitar stdout/respostas/tempo; unidades do runtime.",
+      "kind": "rust",
+      "targets": [
+        "@lib"
+      ]
+    },
+    {
+      "id": "connectors",
+      "title": "Conectores e OAuth isolados",
+      "gate": "Exercitar auth, sync, credenciais, expiração/revogação e descartar refresh tardio.",
+      "kind": "rust",
+      "targets": [
+        "calendar_connection_schema",
+        "calendar_pins_reminders",
+        "connection_runtime",
+        "github_public",
+        "gmail_metadata",
+        "google_auth_state",
+        "google_calendar_sync",
+        "google_drive_sync",
+        "google_oauth",
+        "google_shared_auth",
+        "notification_delivery",
+        "personal_ecosystem",
+        "secret_store",
+        "usability"
+      ]
+    },
+    {
+      "id": "frontend",
+      "title": "Fluxos da interface",
+      "gate": "Executar as suítes frontend atuais, incluindo memória, navegação, Agents e apresentação.",
+      "kind": "frontend",
+      "targets": []
+    }
+  ],
+  "systemSkips": [
+    "native_connection_secret_survives_db_reopen_then_disconnects_without_db_leak",
+    "native_store_roundtrip_restart_and_isolation",
+    "junction_hardlink_and_root_replacement_are_not_followed",
+    "repo_read_rejects_hardlinked_secret_and_junction",
+    "inaccessible_marker_is_partial_and_never_erases_the_candidate"
+  ]
+}

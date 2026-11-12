@@ -1,4 +1,7 @@
 # Arcádia — Visão de Ecossistema (rascunho para revisão)
+> Conferência 03/11/2026: este rascunho contém estados históricos. O código atual do Nodus já tem serviço MCP com consultas READ de projetos, canvas e sessões. A ponte de observação Nodus → Arcádia ainda não foi implementada. A direção mais recente prioriza espelhar trabalhadores reais no mapa; agentes residentes auxiliam consulta e compreensão, sem assumir o trabalho dos projetos.
+
+
 
 Data: 2026-10-14. Base: leitura de `ARCADIA_CANONICAL_DOCS_v0.1`, `docs/backend-foundation-design.md`, `review/*/REVIEW_STATUS.md`, `src/`, `src-tauri/` e dos READMEs dos projetos irmãos em `C:\Dev`. É uma proposta, não uma decisão.
 

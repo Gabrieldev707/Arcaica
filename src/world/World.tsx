@@ -1,3 +1,7 @@
+import {UltimateNature} from './nature/UltimateNature';
+import {VesselShadowCache} from './VesselShadowCache';
+import {VesselRoomDetail} from './VesselRoomDetail';
+import {ProductionBench} from './ProductionBench';
 import {EmbodimentDiagnostics} from './EmbodimentDiagnostics';
 import {presentationClock} from './presentationClock.mjs';
 import {worldActors} from './embodimentProjection.mjs';
@@ -5,7 +9,7 @@ import {AgentEmbodimentBinding} from './AgentEmbodimentBinding';
 import { Suspense, useEffect, useLayoutEffect, useRef, useMemo } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Stars, RoundedBox } from '@react-three/drei';
-import { DirectionalLight, PerspectiveCamera, Vector3 } from 'three';
+import { DirectionalLight, Object3D, PerspectiveCamera, Vector3 } from 'three';
 import type { OrbitControls as OrbitControlsType } from 'three-stdlib';
 import { actions, useArcadia } from '../core/store';
 import type { Agent, Room, WorldTheme } from '../core/types';
@@ -64,6 +68,7 @@ function RoomGraybox({room,world,agents}:{room:Room;world:WorldTheme;agents:Agen
  {finished?<Suspense fallback={null}><AlphaRoomShell accent={room.accent} template={room.template}/></Suspense>:<><Cylinder radius={2.65} height={.4} y={.05} color={campus?'#ddcfb7':'#a6b5c8'}/><Cylinder radius={2.5} height={.1} y={.3} color={campus?'#f0e2c8':'#e0e7f0'}/><Ring radius={2.5} y={.36} color={room.accent}/></>}
  {finished&&<Suspense fallback={null}><RoomAccessArt roomId={room.id}/></Suspense>}
  {!finished&&(!campus||room.template!=='ACADEMY')&&<><Box size={[4.3,1.65,.3]} position={[0,1.18,-1.8]} color={campus?'#ece1cf':'#dbe4ef'}/><Box size={[.22,1.4,2.5]} position={[-2.1,1.08,-.5]} color={campus?'#e9dfcd':'#c6d3e4'}/><Box size={[.22,1.4,2.5]} position={[2.1,1.08,-.5]} color={campus?'#e9dfcd':'#c6d3e4'}/></>}
+ <VesselRoomDetail roomId={room.id}>
  {room.template==='COMMAND'&&<><Screen position={[0,1.45,-1.6]} wide/><Cylinder radius={1.02} height={.18} y={.9}/><Cylinder radius={.35} height={.5} y={.59} color="#667d96"/><Ring radius={.8} y={1.01} color={room.accent}/><mesh position={[0,1.28,0]}><sphereGeometry args={[.24,20,20]}/><meshStandardMaterial color={room.accent} wireframe emissive={room.accent} emissiveIntensity={1}/></mesh></>}
  {finished&&room.template==='LAB'&&<Suspense fallback={null}><LabRoomArt room={room}/></Suspense>}
  {!finished&&room.template==='LAB'&&<><Cylinder radius={.65} height={.2} y={.6}/><mesh position={[0,1.35,0]}><cylinderGeometry args={[.52,.52,1.4,32,1,true]}/><meshPhysicalMaterial color={room.accent} transparent opacity={.2} roughness={.1} side={2}/></mesh><Ring radius={.58} y={2.08} color={room.accent}/><Ring radius={.58} y={.7} color={room.accent}/><Box position={[-1.25,.75,.1]} size={[.7,.8,1.6]}/><Screen position={[1.2,1.25,-1.6]}/></>}
@@ -76,6 +81,7 @@ function RoomGraybox({room,world,agents}:{room:Room;world:WorldTheme;agents:Agen
  {campus&&room.template==='LAB'&&<group position={[0,0,-1.4]}><mesh position={[0,2.65,0]} castShadow><cylinderGeometry args={[.65,.8,2.9,12]}/><meshStandardMaterial color="#eee4d3"/></mesh><mesh position={[0,4.25,0]}><sphereGeometry args={[.9,16,12,0,Math.PI*2,0,Math.PI/2]}/><meshStandardMaterial color="#76afd3" metalness={.45} roughness={.22}/></mesh><Ring radius={.95} y={4.2}/></group>}
  {!(world==='VESSEL'&&visualStage==='integrated')&&[-1.7,1.7].map(x=><Plant key={x} position={[x,.35,-1.1]}/>)}
  {agents.map((agent,i)=><BoundAgent key={agent.id} agent={agent}>{finished&&(room.template==='ACADEMY'||room.template==='WORKSHOP'||room.template==='LAB'||room.template==='STUDIO')?<RoomAgentRoutine key={agent.id} agent={agent} index={Math.max(0,room.agentIds.indexOf(agent.id))} template={room.template}/>:<AgentProxy key={agent.id} agent={agent} position={[i===0?-.8:.9,.45,1]} scale={.85}/>}</BoundAgent>)}
+ </VesselRoomDetail>
  </group>
 
  </group>;
@@ -119,6 +125,7 @@ function Scene({labelNodes}:{labelNodes:LabelNodes}){const {core:domainCore,sett
  {campus?<Suspense fallback={null}><ReinoMarket/></Suspense>:(visualStage==='integrated')?<Suspense fallback={null}><AlphaHabitat/><PressureShell/><DomeFront/></Suspense>:<><mesh rotation={[-Math.PI/2,0,0]} position={[0,-.25,0]} receiveShadow><circleGeometry args={[campus?35:17,96]}/><meshStandardMaterial color={campus?(night?'#405b51':'#8fa98a'):'#263c58'} roughness={.65}/></mesh>
  {!campus&&<><Ring radius={15} y={-.2} color="#5f8ab6"/><Ring radius={16} y={-.2} color="#426289"/>{[0,1,2,3,4,5,6,7].map(i=><mesh key={i} rotation={[0,i*Math.PI/4,0]} position={[Math.sin(i*Math.PI/4)*15,3,Math.cos(i*Math.PI/4)*15]}><boxGeometry args={[.15,6,.15]}/><meshStandardMaterial color="#49617e" metalness={.5}/></mesh>)}</>}
  {core.rooms.map(room=>{const length=Math.hypot(room.position[0],room.position[2]);return <group key={`path-${room.id}`} position={[room.position[0]/2,-.03,room.position[2]/2]} rotation={[0,Math.atan2(room.position[0],room.position[2]),0]}><Box size={[1.3,.18,length]} color={campus?'#ddd4bd':'#aebed3'}/></group>;})}</>}
+ {(campus||production)&&<Suspense fallback={null}><UltimateNature world={settings.worldTheme} graphics={settings.graphics}/></Suspense>}
  {core.rooms.map(room=><RoomProxy key={room.id} room={room} world={settings.worldTheme} agents={core.agents.filter(a=>a.roomId===room.id&&(!production||!circulationIds.some(id=>id===a.id))&&(!campus||!campusIds.includes(a.id)))}/>)}
  {production&&circulationIds.map(id=>{const agent=core.agents.find(a=>a.id===id);return agent&&<BoundAgent key={id} agent={agent}><HabitatCirculatingAgent agent={agent} lane={circulationLanes[id]}/></BoundAgent>;})}
  {production&&<Suspense fallback={null}><SupportWorld/></Suspense>}
@@ -126,22 +133,23 @@ function Scene({labelNodes}:{labelNodes:LabelNodes}){const {core:domainCore,sett
  {campus&&campusIds.map((id,index)=>{const agent=core.agents.find(a=>a.id===id);const room=agent&&core.rooms.find(r=>r.id===agent.roomId);return agent&&room?<BoundAgent key={id} agent={agent}><ReinoCirculatingAgent agent={agent} index={index} home={roomPosition(room,'CAMPUS',true)}><AgentProxy agent={agent} position={[0,.05,0]} scale={.85}/></ReinoCirculatingAgent></BoundAgent>:null;})}
  {!campus&&(visualStage==='integrated'?<Suspense fallback={<Nucleus campus={campus} onOpen={()=>actions.navigate('nucleus')}/>}><CanonicalNucleus campus={campus} onOpen={()=>actions.navigate('nucleus')}/></Suspense>:<Nucleus campus={campus} onOpen={()=>actions.navigate('nucleus')}/>)}
  </group><Suspense fallback={null}>{navigation.page==='agents'&&<AgentStudioScene/>}</Suspense>
- {visualStage!=='graybox'&&!campus&&<ManagedStudioEnvironment/>}<VisualTelemetry/><QualityGovernor graphics={settings.graphics}/><ShadowThrottle/>{import.meta.env.DEV&&<FrameCpuProbe/>}
+ {visualStage!=='graybox'&&!campus&&<ManagedStudioEnvironment/>}<VisualTelemetry/>{import.meta.env.VITE_ARCADIA_BENCH==='1'&&<ProductionBench/>}<QualityGovernor graphics={settings.graphics}/>{campus?<ShadowThrottle/>:<VesselShadowCache/>}{import.meta.env.DEV&&<FrameCpuProbe/>}
  <EmbodimentDiagnostics/><WorldLifeDirector active={production&&navigation.page!=='agents'}/><CameraRig/><LabelProjection nodes={labelNodes}/>
  </>;
 }
 type LabelNodes = {current: Record<string, HTMLDivElement | null>};
 function LabelProjection({nodes}:{nodes:LabelNodes}){
  const {core:domainCore,settings,navigation,dataSource}=useArcadia();const core={...domainCore,agents:worldActors(domainCore.agents,dataSource==='SQLITE')};const {camera,size,scene}=useThree();const point=useRef(new Vector3());const gate=useRef(new TagMotion());
+ const routines=useMemo(()=>new Map<string,Object3D>(),[scene,settings.worldTheme]);
+ useEffect(()=>{const ids=new Set(core.agents.map(a=>a.id));for(const id of routines.keys())if(!ids.has(id))routines.delete(id);},[routines,core.agents]);
  const anchors=useMemo(()=>{
   const agents=core.rooms.flatMap(room=>core.agents.filter(a=>a.roomId===room.id).map((agent,i)=>{const canonical=!['graybox','agent'].includes(visualStage)&&settings.worldTheme==='VESSEL'&&room.template==='COMMAND';const anchor=canonical?commandAgentPositions[i%commandAgentPositions.length]:[i===0?-.8:.9,.45,1];const position=roomPosition(room,settings.worldTheme,visualStage==='integrated');return {id:agent.id,roomId:room.id,agent:true,position:[position[0]+anchor[0],1.4,position[2]+anchor[2]]};}));
   return [...core.rooms.map(room=>{const position=roomPosition(room,settings.worldTheme,visualStage==='integrated');return {id:room.id,roomId:room.id,agent:false,position:[position[0],settings.worldTheme==='CAMPUS'&&room.template==='LAB'?5.5:2.8,position[2]]};}),{id:'nucleus',roomId:undefined,agent:false,position:settings.worldTheme==='VESSEL'&&visualStage==='integrated'?[0,4.05,0]:[0,.3,2.3]},...agents];
  },[core.rooms,core.agents,settings.worldTheme]);
  useFrame(({clock})=>{
   const moving=gate.current.update(clock.elapsedTime,camera.position.toArray(),camera.quaternion.toArray(),camera instanceof PerspectiveCamera?camera.fov:40);
-  anchors.forEach(({id,position,roomId,agent})=>{const node=nodes.current[id];if(!node)return;point.current.set(position[0],position[1],position[2]);if(agent&&settings.worldTheme==='VESSEL'&&visualStage==='integrated'){const routine=scene.getObjectByName(`CommandRoutine-${id}`)||scene.getObjectByName(`RoomRoutine-${id}`)||scene.getObjectByName(`Circulation-${id}`);if(routine){routine.getWorldPosition(point.current);point.current.y+=1.35;}}const distance=point.current.distanceTo(camera.position);point.current.project(camera);const x=(point.current.x*.5+.5)*size.width;const y=(-point.current.y*.5+.5)*size.height;
+  anchors.forEach(({id,position,roomId,agent})=>{const node=nodes.current[id];if(!node)return;const contextual=agent?navigation.mode==='ROOM'&&roomId===navigation.roomId:navigation.mode==='PANORAMA'||navigation.mode==='FOCUS'&&id!=='nucleus';if(navigation.page!=='home'||!contextual){node.style.visibility='hidden';node.inert=true;return;}point.current.set(position[0],position[1],position[2]);if(agent&&settings.worldTheme==='VESSEL'&&visualStage==='integrated'){let routine=routines.get(id);let owner=routine;while(owner?.parent)owner=owner.parent;if(owner!==scene){routine=scene.getObjectByName(`CommandRoutine-${id}`)||scene.getObjectByName(`RoomRoutine-${id}`)||scene.getObjectByName(`Circulation-${id}`);if(routine)routines.set(id,routine);else routines.delete(id);}if(routine){routine.getWorldPosition(point.current);point.current.y+=1.35;}}const distance=point.current.distanceTo(camera.position);point.current.project(camera);const x=(point.current.x*.5+.5)*size.width;const y=(-point.current.y*.5+.5)*size.height;
    node.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;
-   const contextual=agent?navigation.mode==='ROOM'&&roomId===navigation.roomId:navigation.mode==='PANORAMA'||navigation.mode==='FOCUS'&&id!=='nucleus';
    const visible=navigation.page==='home'&&contextual&&point.current.z<1&&point.current.z>-1&&x>65&&x<size.width-65&&y>55&&y<size.height-65;
    node.style.visibility=visible?'visible':'hidden';
    const flag=(name:string,value:boolean)=>{const next=String(value);if(node.getAttribute(name)!==next)node.setAttribute(name,next);};

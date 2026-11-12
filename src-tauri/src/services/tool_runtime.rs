@@ -243,9 +243,28 @@ impl ToolRuntime {
             _=>return Err(AppError::InvalidInput),
         };
         let mut bounded=Vec::new();
-        for item in items {
-            bounded.push(item);
-            if serde_json::to_vec(&bounded).map_err(|_|AppError::Internal)?.len()>16384 { bounded.pop(); break; }
+        // Reserve the complete protocol envelope, not just the item array.
+        let budget=super::model_turn::MAX_TOOL_BYTES-512;
+        if key == "agent.inbox" {
+            // Mail receipts are transactional with this payload. Never replace acknowledged items.
+            // Fail closed (rolling the transaction back) if a future inbox change exceeds the envelope.
+            if serde_json::to_vec(&items).map_err(|_|AppError::Internal)?.len() > budget { return Err(AppError::Internal); }
+            bounded = items;
+        } else {
+            for mut item in items {
+                if serde_json::to_vec(&item).map_err(|_|AppError::Internal)?.len()>budget/2 {
+                    if let Some(content)=item.get_mut("content").filter(|v|v.is_string()) {
+                        let text=content.as_str().unwrap_or_default().chars().take(1000).collect::<String>();*content=serde_json::Value::String(text);
+                        item["truncated"]=serde_json::json!(true);
+                    } else {item=serde_json::json!({"kind":"TRUNCATED","note":"Result item exceeded the output budget; narrow the request."});}
+                }
+                bounded.push(item);
+                if serde_json::to_vec(&bounded).map_err(|_|AppError::Internal)?.len()>budget {
+                    bounded.pop();
+                    while serde_json::to_vec(&bounded).map_err(|_|AppError::Internal)?.len()>budget-256 {bounded.pop();}
+                    bounded.push(serde_json::json!({"kind":"TRUNCATED","note":"More items are available; narrow the request."}));break;
+                }
+            }
         }
         let now=chrono::Utc::now().to_rfc3339();
         permission::finish_intent(tx,&context.operation_id,"COMPLETED",&now)?;

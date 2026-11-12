@@ -167,3 +167,21 @@ async fn in_a_conversation_the_agent_reads_its_repo_and_asks_for_a_command() {
     let runs = db.with_conn(|c| ProjectCommandService::list(c, &project, 5)).unwrap();
     assert_eq!((runs.len(), runs[0].status.as_str(), runs[0].requested_by.as_str()), (1, "PENDING_APPROVAL", agent.as_str()));
 }
+#[cfg(windows)]
+#[test]
+fn repo_read_rejects_hardlinked_secret_and_junction() {
+    let (root,db,_project,agent)=setup();
+    let dir=root.path().join("Demo");
+    fs::hard_link(dir.join(".env"),dir.join("alias.txt")).unwrap();
+
+    let result=tool(&db,&agent,"repo.read",Some("alias.txt"));
+    assert_eq!(result.1[0]["kind"],"REFUSED");
+}
+#[test]
+fn oversized_escaped_file_result_is_explicitly_truncated_not_empty() {
+    let (root,db,_project,agent)=setup();
+    fs::write(root.path().join("Demo/large.txt"),"\"".repeat(11000)).unwrap();
+    let result=tool(&db,&agent,"repo.read",Some("large.txt"));
+    assert_eq!(result.0,"READ");assert_eq!(result.1.len(),1);assert_eq!(result.1[0]["kind"],"FILE");assert_eq!(result.1[0]["truncated"],true);assert!(result.1[0]["content"].as_str().unwrap().len()>0);
+    assert!(serde_json::to_vec(&result.1).unwrap().len()<arcadia_lib::services::model_turn::MAX_TOOL_BYTES-512);
+}

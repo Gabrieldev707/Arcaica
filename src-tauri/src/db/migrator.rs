@@ -2,8 +2,8 @@ use chrono::Utc;
 use rusqlite::{params, Connection, OptionalExtension, TransactionBehavior};
 use sha2::{Digest, Sha256};
 
-pub const LATEST_VERSION: i64 = 23;
-const MIGRATIONS: [(i64, &str, &str); 23] = [
+pub const LATEST_VERSION: i64 = 24;
+const MIGRATIONS: [(i64, &str, &str); 24] = [
     (
         1,
         "0001_core.sql",
@@ -79,6 +79,7 @@ const MIGRATIONS: [(i64, &str, &str); 23] = [
     (21,"0021_project_command_runs.sql",include_str!("../../migrations/0021_project_command_runs.sql")),
     (22,"0022_agent_messages.sql",include_str!("../../migrations/0022_agent_messages.sql")),
     (23,"0023_capability_links.sql",include_str!("../../migrations/0023_capability_links.sql")),
+    (24,"0024_project_execution_indexes.sql",include_str!("../../migrations/0024_project_execution_indexes.sql")),
 ];
 
 pub fn migrate_to(conn: &mut Connection, target: i64) -> rusqlite::Result<i64> {

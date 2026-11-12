@@ -7,11 +7,7 @@ import {useArtMaterials} from './RuntimeArt';
 import {useQuietMotion} from './HabitatLife';
 
 /** Curated three botanical pairs, never a radial row of repeated pots. */
-export const botanicalCompositions=[
- [{angle:.26,radius:14.90,scale:1.03},{angle:2.88,radius:14.72,scale:.88}],
- [{angle:.33,radius:15.16,scale:.87},{angle:4.62,radius:14.93,scale:1.02}],
- [{angle:2.96,radius:15.06,scale:.92},{angle:4.70,radius:15.13,scale:1.05}],
-] as const;
+export {botanicalCompositions} from './botanicalLayout';
 
 function matrices(points:readonly {angle:number;radius:number;scale?:number}[],height=0){
  const dummy=new Object3D();return points.map(p=>{dummy.position.set(Math.sin(p.angle)*p.radius,height,Math.cos(p.angle)*p.radius);dummy.rotation.set(0,p.angle,0);dummy.scale.setScalar(p.scale??1);dummy.updateMatrix();return dummy.matrix.clone();});

@@ -1,5 +1,6 @@
 import {useEffect, useMemo, useRef} from 'react';
-import {Raycaster, Vector3} from 'three';
+import {Box3,Raycaster, Vector3} from 'three';
+import {secondaryObstacles} from '../nature/natureLayout';
 import type {Object3D} from 'three';
 import {useFrame, useThree} from '@react-three/fiber';
 import type {OrbitControls as OrbitControlsImpl} from 'three-stdlib';
@@ -15,6 +16,8 @@ export function ReinoCameraGuard() {
   const ray = useMemo(() => new Raycaster(), []), dir = useMemo(() => new Vector3(), []), last = useMemo(() => new Vector3(1e9, 0, 0), []);
   const solids = useRef<{list: Object3D[]; at: number}>({list: [], at: -1}); const frame = useRef(0);
   const controls = useThree(s => s.controls) as unknown as OrbitControlsImpl | null;
+  const vegetation=useMemo(()=>secondaryObstacles().map(p=>new Box3(new Vector3(...p.crown.min),new Vector3(...p.crown.max))),[]);
+  const canopyHit=useMemo(()=>new Vector3(),[]);
   const guard = () => {
     const p = camera.position, r = Math.hypot(p.x, p.z);
     if (r > CAMERA_R) {p.x *= CAMERA_R / r; p.z *= CAMERA_R / r;}
@@ -45,7 +48,9 @@ export function ReinoCameraGuard() {
     dir.subVectors(camera.position, t); const distance = dir.length(); if (distance < .5) return; dir.divideScalar(distance);
     ray.set(t, dir); ray.far = distance; ray.near = .2;
     const hit = ray.intersectObjects(solids.current.list, true).find(h => h.object.visible && !/Glow|Arcane|Crystal|Flag|Cloth/.test(String((h.object as {material?: {name?: string}}).material?.name ?? '')));
-    if (hit) camera.position.copy(t).addScaledVector(dir, Math.max(.6, hit.distance - .45));
+    let nearest=hit?.distance??distance;
+    for(const bounds of vegetation){const point=ray.ray.intersectBox(bounds,canopyHit);if(point){const d=point.distanceTo(t);if(d>.2&&d<nearest)nearest=d;}}
+    if(nearest<distance)camera.position.copy(t).addScaledVector(dir,Math.max(.6,nearest-.45));
     last.copy(camera.position);
   };
   useFrame(({clock}) => {guard(); if (++frame.current % 2 === 0) springArm(clock.elapsedTime);});

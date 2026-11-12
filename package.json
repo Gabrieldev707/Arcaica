@@ -12,7 +12,17 @@
     "qa:nucleus": "node scripts/nucleus-qa.mjs",
     "test:rooms": "node scripts/rooms-engine-tests.mjs",
     "qa:rooms": "node scripts/rooms-qa.mjs",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "test": "node scripts/test-current.mjs",
+    "test:backend": "cargo test --manifest-path src-tauri/Cargo.toml --no-default-features --locked -- --test-threads=1 --skip native_connection_secret_survives_db_reopen_then_disconnects_without_db_leak --skip native_store_roundtrip_restart_and_isolation --skip junction_hardlink_and_root_replacement_are_not_followed --skip repo_read_rejects_hardlinked_secret_and_junction --skip inaccessible_marker_is_partial_and_never_erases_the_candidate",
+    "check": "npm run lint && npm test && npm run build",
+    "bench:3d": "node scripts/benchmark-3d.mjs",
+    "test:backend:system": "node scripts/test-system.mjs",
+    "build:bench": "tsc -b && vite build --mode benchmark",
+    "bench:production": "node scripts/run-production-bench.mjs",
+    "qa:flows": "node scripts/qa-flow-matrix.mjs",
+    "test:nature": "node scripts/ultimate-nature-tests.mjs",
+    "qa:nature": "node scripts/qa-ultimate-nature.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.0",

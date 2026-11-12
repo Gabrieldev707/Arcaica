@@ -68,3 +68,11 @@ pub use search::SearchService;
 pub use skill::SkillService;
 pub mod knowledge_activity;
 pub mod index_coverage;
+
+pub mod project_connection;
+
+pub mod project_health;
+
+pub mod project_execution;
+
+mod project_command_runner;

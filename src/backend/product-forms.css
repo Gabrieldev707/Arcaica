@@ -49,3 +49,5 @@
 .capability-map .capability-tools{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .capability-map code{overflow-wrap:anywhere}
 .capability-map .capability-call[data-status="FAILED"] button{color:#ff8c8c}
+
+.backend-form.project-editor{max-width:none;min-width:0}

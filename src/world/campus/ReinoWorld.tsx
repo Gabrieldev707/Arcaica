@@ -165,6 +165,7 @@ function ReinoClouds({warm}: {warm: boolean}) {
     });
     return m;
   }, []);
+  useEffect(() => () => {geometry.dispose(); material.uniforms.map.value.dispose(); material.dispose();}, [geometry, material]);
   material.uniforms.base.value.set(warm ? '#c9b4a4' : '#b7c3d6'); material.uniforms.top.value.set(warm ? '#fff3e2' : '#ffffff');
   useLayoutEffect(() => {if (!ref.current) return; puffs.forEach((p, i) => ref.current!.setMatrixAt(i, p.m)); ref.current.instanceMatrix.needsUpdate = true;}, [puffs]);
   useFrame((_, dt) => {if (ref.current) ref.current.rotation.y += dt * .003;});
@@ -220,7 +221,7 @@ export function ReinoMarket() {
   useReinoScene(scene, night); useReinoScene(land, night); useReinoScene(vista, night);
   reinoCloud.value = night ? 0 : 1;
   const sails = useMemo(() => land.getObjectByName('ReinoLand_WindmillSails'), [land]);
-  const foliageRoots = useMemo(() => [land, scene, vista], [land, scene, vista]);
+  const foliageRoots = useMemo(() => [scene], [scene]);
   useFrame((_, dt) => {reinoTime.value += dt; if (sails) sails.rotation.z += dt * .45;});
   const three = useThree(st => st.scene);
   useEffect(() => {if (import.meta.env.DEV) Object.assign(window, {__REINO_SCENE__: three});}, [three]);

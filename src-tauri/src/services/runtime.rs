@@ -46,6 +46,8 @@ impl RuntimeService {
         }
         let now = Utc::now().to_rfc3339();
         permission::cancel_agent_operations(&tx, agent_id, &now)?;
+        tx.execute("UPDATE project_command_runs SET status='CANCELLED',finished_at=?2 WHERE requested_by=?1 AND status IN ('PENDING_APPROVAL','APPROVED')",rusqlite::params![agent_id,now])?;
+        tx.execute("UPDATE capability_calls SET status='DENIED',finished_at=?2 WHERE agent_id=?1 AND status IN ('PENDING_APPROVAL','APPROVED')",rusqlite::params![agent_id,now])?;
         agent::set_runtime_presence(&tx, agent_id, "STOPPED", "OFFLINE", "RUNTIME", None, &now)?;
         history::record_change(
             &tx,

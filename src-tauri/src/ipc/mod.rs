@@ -108,3 +108,15 @@ pub struct HealthDto {
     pub db_connected: bool,
 }
 pub mod monitoring_input;
+
+#[cfg(feature="desktop")]
+pub mod project_connection;
+
+#[cfg(feature="desktop")]
+pub mod project_execution;
+
+#[cfg(feature="desktop")]
+pub mod project_commands;
+
+#[cfg(feature="desktop")]
+pub mod connections;

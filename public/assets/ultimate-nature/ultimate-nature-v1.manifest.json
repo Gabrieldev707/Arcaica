@@ -1,0 +1,402 @@
+{
+  "schema": "arcadia.nature-pack.v1",
+  "sourceArchive": "Ultimate Stylized Nature - May 2022-20261102T182950Z-1-001.zip",
+  "sourceArchiveSha256": "0b52ab8f64649a648653c162c62bc3dc22532f9afd347f3b13ee6f0fb72d9309",
+  "license": "CC0 1.0 (see bundled License.txt)",
+  "conversion": "Original meshes translated to a bottom-centred origin; original textures resized; shared materials; alpha cutouts. No new models or painted textures.",
+  "url": "/assets/ultimate-nature/ultimate-nature.glb",
+  "bytes": 7667688,
+  "sha256": "213c8a571334bbc2c8c36cb52a597ab77b06e9a6b3c3751fac585eec91b10113",
+  "models": {
+    "BirchTree_2": {
+      "kind": "tree",
+      "node": "NatureAsset_BirchTree_2",
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/glTF/BirchTree_2.gltf",
+        "sha256": "b5cc615a47f372ed464ef62c4896d9705144dfe8d203f807b8881b59824de55d"
+      },
+      "bounds": {
+        "min": [
+          -1.6732819080352783,
+          0,
+          -1.4064233303070068
+        ],
+        "max": [
+          1.6732819080352783,
+          7.57047176361084,
+          1.4064233303070068
+        ]
+      },
+      "baseRadius": 0.26974821168031665,
+      "triangles": 7660,
+      "primitives": 2
+    },
+    "BirchTree_4": {
+      "kind": "tree",
+      "node": "NatureAsset_BirchTree_4",
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/glTF/BirchTree_4.gltf",
+        "sha256": "164d23579653290ff6b751b61a492f7c99c60a152bed7b5cc129b0f123aee827"
+      },
+      "bounds": {
+        "min": [
+          -1.388159990310669,
+          0,
+          -0.9194257259368896
+        ],
+        "max": [
+          1.388159990310669,
+          4.214986801147461,
+          0.9194257259368896
+        ]
+      },
+      "baseRadius": 0.18751061744295375,
+      "triangles": 3562,
+      "primitives": 2
+    },
+    "MapleTree_3": {
+      "kind": "tree",
+      "node": "NatureAsset_MapleTree_3",
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/glTF/MapleTree_3.gltf",
+        "sha256": "e988b3db822dada94d86de5fe3b0376ab58f222f33ceceeb20c98e4ed33feee6"
+      },
+      "bounds": {
+        "min": [
+          -4.48982048034668,
+          0,
+          -3.3066797256469727
+        ],
+        "max": [
+          4.48982048034668,
+          6.986656188964844,
+          3.3066797256469727
+        ]
+      },
+      "baseRadius": 0.9514240298049634,
+      "triangles": 6678,
+      "primitives": 2
+    },
+    "Bush_Small": {
+      "kind": "bush",
+      "node": "NatureAsset_Bush_Small",
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/glTF/Bush_Small.gltf",
+        "sha256": "fd7e4efb44e897403235c11271a77732b0f552a46060eec0084d36b3c41749ea"
+      },
+      "bounds": {
+        "min": [
+          -0.9515988826751709,
+          0,
+          -0.3619151711463928
+        ],
+        "max": [
+          0.9515988826751709,
+          0.7783695459365845,
+          0.3619151711463928
+        ]
+      },
+      "baseRadius": 0.8684094058117694,
+      "triangles": 190,
+      "primitives": 1
+    },
+    "Bush_Small_Flowers": {
+      "kind": "bush",
+      "node": "NatureAsset_Bush_Small_Flowers",
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/glTF/Bush_Small_Flowers.gltf",
+        "sha256": "a269cb0296f08677b29162aedddc3e23c02302c5582d7a83c8960cc7c547d183"
+      },
+      "bounds": {
+        "min": [
+          -0.9628736972808838,
+          0,
+          -0.38086575269699097
+        ],
+        "max": [
+          0.9628736972808838,
+          0.8168320059776306,
+          0.38086575269699097
+        ]
+      },
+      "baseRadius": 0.9122965019158809,
+      "triangles": 274,
+      "primitives": 2
+    },
+    "Flower_1_Clump": {
+      "kind": "flower",
+      "node": "NatureAsset_Flower_1_Clump",
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/glTF/Flower_1_Clump.gltf",
+        "sha256": "6f5a0e6d00bb1b58a03bcc03bd066ed4720cd6ad15540eb8a861baabdb8fd4ed"
+      },
+      "bounds": {
+        "min": [
+          -0.23556843400001526,
+          0,
+          -0.21759997308254242
+        ],
+        "max": [
+          0.23556843400001526,
+          0.6713448762893677,
+          0.21759997308254242
+        ]
+      },
+      "baseRadius": 0.058353812922509664,
+      "triangles": 620,
+      "primitives": 1
+    },
+    "Flower_2_Clump": {
+      "kind": "flower",
+      "node": "NatureAsset_Flower_2_Clump",
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/glTF/Flower_2_Clump.gltf",
+        "sha256": "1b72869bc54f86bec502051e28ec3e3af0d6d6560c656d83512e5d634cff565d"
+      },
+      "bounds": {
+        "min": [
+          -0.213003009557724,
+          0,
+          -0.1867261826992035
+        ],
+        "max": [
+          0.213003009557724,
+          0.45078831911087036,
+          0.1867261826992035
+        ]
+      },
+      "baseRadius": 0.04748269681268216,
+      "triangles": 136,
+      "primitives": 1
+    },
+    "Grass_Small": {
+      "kind": "grass",
+      "node": "NatureAsset_Grass_Small",
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/glTF/Grass_Small.gltf",
+        "sha256": "0a28c832a5447c443bf83eaa33ca7ee504315b30801abdb8588f16d98498b3ca"
+      },
+      "bounds": {
+        "min": [
+          -0.23502202332019806,
+          0,
+          -0.13876821100711823
+        ],
+        "max": [
+          0.23502202332019806,
+          0.39410051703453064,
+          0.13876821100711823
+        ]
+      },
+      "baseRadius": 0.20159411172741148,
+      "triangles": 58,
+      "primitives": 1
+    },
+    "Rock_1": {
+      "kind": "rock",
+      "node": "NatureAsset_Rock_1",
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/OBJ/Rock_1.obj",
+        "sha256": "86dc7a6b16301f2a8272bb9550d6c4f1484503870d23b31cea813b4afd04822d"
+      },
+      "bounds": {
+        "min": [
+          -0.3553375005722046,
+          0,
+          -0.4436974823474884
+        ],
+        "max": [
+          0.3553375005722046,
+          1.082487940788269,
+          0.4436974823474884
+        ]
+      },
+      "baseRadius": 0.45524354627207,
+      "triangles": 228,
+      "primitives": 1
+    },
+    "Rock_3": {
+      "kind": "rock",
+      "node": "NatureAsset_Rock_3",
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/OBJ/Rock_3.obj",
+        "sha256": "b514c5d225588cf3e0288bf2123be31b5b78960ae927b969556cf53cf7efaef0"
+      },
+      "bounds": {
+        "min": [
+          -0.42181098461151123,
+          0,
+          -0.44858551025390625
+        ],
+        "max": [
+          0.42181098461151123,
+          1.3130799531936646,
+          0.44858551025390625
+        ]
+      },
+      "baseRadius": 0.46822943047726673,
+      "triangles": 712,
+      "primitives": 1
+    },
+    "Rock_5": {
+      "kind": "rock",
+      "node": "NatureAsset_Rock_5",
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/OBJ/Rock_5.obj",
+        "sha256": "03581650b24fb2909a6e30e29de1a161becf43ea9bdeda54e2e561d7983425cc"
+      },
+      "bounds": {
+        "min": [
+          -0.6453484892845154,
+          0,
+          -0.6586589813232422
+        ],
+        "max": [
+          0.6453484892845154,
+          1.6945629119873047,
+          0.6586589813232422
+        ]
+      },
+      "baseRadius": 0.8054773986064608,
+      "triangles": 632,
+      "primitives": 1
+    }
+  },
+  "textures": [
+    {
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/glTF/BirchTree_Bark.jpg",
+        "sha256": "f796f02e47bc5afddd17dc2385bbef53a352628ceb348deb1188ef04fe5deff9",
+        "bytes": 1015231
+      },
+      "originalSize": [
+        2048,
+        2048
+      ],
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/glTF/BirchTree_Bark_Normal.png",
+        "sha256": "e30ee9c7561742523340d5657056f8392bc0f944da5145f0af7690cd1d2e6a11",
+        "bytes": 22721595
+      },
+      "originalSize": [
+        2048,
+        2048
+      ],
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/glTF/BirchTree_Leaves.png",
+        "sha256": "8b674a02017d987f8ec0448bd2a52ad788d1235f91b7f00499b4ca071f8e69fe",
+        "bytes": 77836
+      },
+      "originalSize": [
+        1024,
+        1024
+      ],
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/glTF/MapleTree_Bark.jpg",
+        "sha256": "be9d53e27f5af458a8122bfb6a88c93020fd5707f697d2288ea0af04b3019a97",
+        "bytes": 817140
+      },
+      "originalSize": [
+        2048,
+        2048
+      ],
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/glTF/MapleTree_Bark_Normal.png",
+        "sha256": "2e3d97d57838d6e8203f0fab2858bada8ad1e6d6f240c0e898f8e88c110f2f5d",
+        "bytes": 22064128
+      },
+      "originalSize": [
+        2048,
+        2048
+      ],
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/glTF/MapleTree_Leaves.png",
+        "sha256": "915f0836e9889e28032662c7aa0d0eb9601ba999eda042c9a4e38690786d6c7b",
+        "bytes": 212333
+      },
+      "originalSize": [
+        1024,
+        1024
+      ],
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/glTF/Bush_Leaves.png",
+        "sha256": "9f662296a285ca56b1ed56e952a198b93b466ae39ab7b6ee1c1ac1bd1c46242f",
+        "bytes": 74828
+      },
+      "originalSize": [
+        1024,
+        1024
+      ],
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/glTF/Flowers.png",
+        "sha256": "23673fc87e55d8f7cbc699581a164cffec505376bd8b0b90b593dc387aa569fd",
+        "bytes": 318021
+      },
+      "originalSize": [
+        1024,
+        1024
+      ],
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "source": {
+        "path": "Ultimate Stylized Nature - May 2022/glTF/Grass.png",
+        "sha256": "facde747020acfefdc84d176dd4037282895d200a66fc20b0d9baca470f310f1",
+        "bytes": 734927
+      },
+      "originalSize": [
+        1024,
+        1024
+      ],
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  ]
+}

@@ -6,8 +6,9 @@ use crate::repositories::{agent, history, permission};
 use crate::services::project_manifest::ProjectManifest;
 use rusqlite::{Connection, OptionalExtension, TransactionBehavior};
 use serde_json::{json, Value};
-use std::{fs, io::Read, path::{Component, Path, PathBuf}};
+use std::{fs, path::{Component, Path, PathBuf}};
 use uuid::Uuid;
+use crate::infrastructure::filesystem::{self,SafePath};
 
 /// Default rules of a project Agent: reading its repository is allowed; asking for a command is marked ASK
 /// because the command card is the approval. Messages to other Agents flow (all logged); ASK holds each one.
@@ -54,31 +55,36 @@ pub fn resolve(root: &Path, rel: &str) -> AppResult<PathBuf> {
     let base = fs::canonicalize(root).map_err(|_| AppError::Unavailable)?;
     let real = fs::canonicalize(&path).map_err(|_| AppError::NotFound)?;
     if !real.starts_with(&base) { return Err(AppError::PermissionDenied); }
-    Ok(real)
+    let is_dir=fs::metadata(&real).map_err(|_|AppError::NotFound)?.is_dir();
+    let guard=filesystem::open_checked(&path,is_dir)?;
+    Ok(guard.path)
 }
 
-fn entries(dir: &Path) -> AppResult<Vec<Value>> {
-    let mut out: Vec<(bool, String, u64)> = fs::read_dir(dir).map_err(|_| AppError::NotFound)?.filter_map(Result::ok).filter_map(|e| {
+fn entries(dir: &SafePath) -> AppResult<Vec<Value>> {
+    let mut out: Vec<(bool, String, u64)> = fs::read_dir(&dir.path).map_err(|_| AppError::NotFound)?.filter_map(Result::ok).filter_map(|e| {
         let name = e.file_name().to_string_lossy().to_string();
         if hidden(&name) { return None; }
         let meta = e.metadata().ok()?;
+        let _guard=dir.child(&name,meta.is_dir()).ok()?;
         Some((meta.is_dir(), name, if meta.is_dir() { 0 } else { meta.len() }))
     }).collect();
     out.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.to_lowercase().cmp(&b.1.to_lowercase())));
     Ok(out.into_iter().take(MAX_ENTRIES).map(|(is_dir, name, bytes)| if is_dir { json!({"kind": "DIR", "name": name}) } else { json!({"kind": "FILE", "name": name, "bytes": bytes}) }).collect())
 }
 
-fn text_head(path: &Path, limit: usize) -> AppResult<(String, bool)> {
-    let meta = fs::metadata(path).map_err(|_| AppError::NotFound)?;
-    if !meta.is_file() { return Err(AppError::InvalidInput); }
-    if meta.len() > MAX_FILE_BYTES { return Err(AppError::InvalidInput); }
-    let mut buf = Vec::with_capacity(limit + 1);
-    fs::File::open(path).map_err(|_| AppError::NotFound)?.take(limit as u64 + 1).read_to_end(&mut buf).map_err(|_| AppError::Unavailable)?;
-    if buf.contains(&0) { return Err(AppError::InvalidInput); }
-    let truncated = buf.len() > limit; buf.truncate(limit);
-    let mut text = String::from_utf8_lossy(&buf).to_string();
-    if truncated { while !text.is_empty() && text.ends_with('\u{FFFD}') { text.pop(); } }
-    Ok((text, truncated))
+fn text_head(root:&Path,relative:&str,limit:usize)->AppResult<(String,bool)> {
+    // Validate policy and hold every ancestor through the read; never reopen the resolved path.
+    resolve(root,relative)?;
+    let root=filesystem::open_checked(root,true)?;
+    let normalized=relative.replace('\\',"/");
+    let mut file=root.child(&normalized,false)?;
+    if file.size()?>MAX_FILE_BYTES{return Err(AppError::InvalidInput);}
+    let mut buf=file.read_prefix(limit+1)?;
+    if buf.contains(&0){return Err(AppError::InvalidInput);}
+    let truncated=buf.len()>limit;buf.truncate(limit);
+    let mut text=String::from_utf8_lossy(&buf).to_string();
+    if truncated {while text.ends_with('\u{FFFD}') {text.pop();}}
+    Ok((text,truncated))
 }
 
 pub struct ProjectAgentService;
@@ -116,27 +122,27 @@ impl ProjectAgentService {
     pub fn overview(conn: &Connection, project_id: &str) -> AppResult<Vec<Value>> {
         let (root, m) = repository(conn, project_id)?;
         if !root.is_dir() { return Err(AppError::Unavailable); }
-        let branch = fs::read_to_string(root.join(".git").join("HEAD")).ok().and_then(|h| h.trim().strip_prefix("ref: refs/heads/").map(str::to_string));
+        let branch = filesystem::open_checked(&root,true).ok().and_then(|g|g.child(".git/HEAD",false).ok()).and_then(|mut f|f.read_prefix(256).ok()).and_then(|b|String::from_utf8(b).ok()).and_then(|h| h.trim().strip_prefix("ref: refs/heads/").map(str::to_string));
         let commands: serde_json::Map<String, Value> = m.commands.iter().filter_map(|(k, v)| v.as_ref().map(|line| (k.clone(), json!(line)))).collect();
         let mut items = vec![json!({"kind": "CONTRACT", "name": m.name, "room": m.room, "projectKind": m.kind, "description": m.description, "commands": commands, "gitBranch": branch})];
         if let Some(readme) = ["README.md", "readme.md", "README.MD", "README", "README.txt"].iter().map(|n| root.join(n)).find(|p| p.is_file()) {
-            if let Ok((text, truncated)) = text_head(&readme, 3000) { items.push(json!({"kind": "README", "content": text, "truncated": truncated})); }
+            if let Ok((text, truncated)) = text_head(&root,readme.file_name().and_then(|n|n.to_str()).unwrap_or("README.md"),3000) { items.push(json!({"kind": "README", "content": text, "truncated": truncated})); }
         }
-        items.push(json!({"kind": "FOLDER", "path": "", "entries": entries(&root)?}));
+        items.push(json!({"kind": "FOLDER", "path": "", "entries": entries(&filesystem::open_checked(&root,true)?)?}));
         Ok(items)
     }
     pub fn list(conn: &Connection, project_id: &str, rel: &str) -> AppResult<Vec<Value>> {
         let (root, _) = repository(conn, project_id)?;
         let dir = if rel.trim().is_empty() || rel.trim() == "." { fs::canonicalize(&root).map_err(|_| AppError::Unavailable)? } else { resolve(&root, rel)? };
         if !dir.is_dir() { return Err(AppError::InvalidInput); }
-        Ok(vec![json!({"kind": "FOLDER", "path": rel.trim(), "entries": entries(&dir)?})])
+        Ok(vec![json!({"kind": "FOLDER", "path": rel.trim(), "entries": entries(&filesystem::open_checked(&dir,true)?)?})])
     }
     pub fn read(conn: &Connection, project_id: &str, rel: &str) -> AppResult<Vec<Value>> {
         let (root, _) = repository(conn, project_id)?;
         if rel.trim().is_empty() { return Err(AppError::InvalidInput); }
         let path = resolve(&root, rel)?;
         let bytes = fs::metadata(&path).map_err(|_| AppError::NotFound)?.len();
-        let (content, truncated) = text_head(&path, READ_BYTES)?;
+        let (content, truncated) = text_head(&root,rel,READ_BYTES)?;
         Ok(vec![json!({"kind": "FILE", "path": rel.trim(), "bytes": bytes, "truncated": truncated, "content": content})])
     }
     /// The project's latest contract command runs, newest first, with the end of their output.

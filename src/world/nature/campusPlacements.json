@@ -1,0 +1,3385 @@
+{
+  "terrainSource": "campus-reino-vista-v5.glb",
+  "placements": [
+    {
+      "id": "grove-0-tree-0",
+      "asset": "BirchTree_2",
+      "position": [
+        -56.7,
+        0.9981,
+        15.0
+      ],
+      "scale": 0.85,
+      "rotation": 0.0,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-0-tree-1",
+      "asset": "BirchTree_4",
+      "position": [
+        -52.6,
+        0.4989,
+        18.7
+      ],
+      "scale": 0.94,
+      "rotation": 0.9,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-0-tree-2",
+      "asset": "MapleTree_3",
+      "position": [
+        -54.2,
+        0.2788,
+        11.6
+      ],
+      "scale": 0.76,
+      "rotation": 1.8,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-0-bush-0",
+      "asset": "Bush_Small",
+      "position": [
+        -58.5,
+        1.3279,
+        18.5
+      ],
+      "scale": 0.65,
+      "rotation": 0.0,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-0-rock-0",
+      "asset": "Rock_1",
+      "position": [
+        -57.3,
+        0.9952,
+        19.0
+      ],
+      "scale": 1.1,
+      "rotation": 0.0,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-0-bush-1",
+      "asset": "Bush_Small_Flowers",
+      "position": [
+        -52.0,
+        0.0621,
+        14.2
+      ],
+      "scale": 0.77,
+      "rotation": 1.0,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-0-rock-1",
+      "asset": "Rock_3",
+      "position": [
+        -50.8,
+        -0.0465,
+        14.7
+      ],
+      "scale": 1.7000000000000002,
+      "rotation": 1.0,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-0-grass-0",
+      "asset": "Grass_Small",
+      "position": [
+        -55.0,
+        0.8322,
+        17.5
+      ],
+      "scale": 0.9,
+      "rotation": 0.0,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-0-grass-1",
+      "asset": "Grass_Small",
+      "position": [
+        -53.6138,
+        0.2854,
+        14.4897
+      ],
+      "scale": 1.05,
+      "rotation": 2.399,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-0-grass-2",
+      "asset": "Grass_Small",
+      "position": [
+        -57.5905,
+        1.2309,
+        16.2223
+      ],
+      "scale": 1.2,
+      "rotation": 4.798,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-0-grass-3",
+      "asset": "Grass_Small",
+      "position": [
+        -52.5057,
+        0.4276,
+        17.9238
+      ],
+      "scale": 0.9,
+      "rotation": 7.197,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-0-grass-4",
+      "asset": "Grass_Small",
+      "position": [
+        -55.2556,
+        0.584,
+        14.5219
+      ],
+      "scale": 1.05,
+      "rotation": 9.596,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-0-grass-5",
+      "asset": "Grass_Small",
+      "position": [
+        -56.1086,
+        0.9733,
+        17.7244
+      ],
+      "scale": 1.2,
+      "rotation": 11.995000000000001,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-0-grass-6",
+      "asset": "Grass_Small",
+      "position": [
+        -52.4853,
+        0.1687,
+        15.3396
+      ],
+      "scale": 0.9,
+      "rotation": 14.394,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-0-grass-7",
+      "asset": "Grass_Small",
+      "position": [
+        -57.7856,
+        1.304,
+        14.5293
+      ],
+      "scale": 1.05,
+      "rotation": 16.793,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-0-grass-8",
+      "asset": "Grass_Small",
+      "position": [
+        -54.4963,
+        0.75,
+        17.4129
+      ],
+      "scale": 1.2,
+      "rotation": 19.192,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-0-grass-9",
+      "asset": "Grass_Small",
+      "position": [
+        -54.2014,
+        0.3635,
+        14.1119
+      ],
+      "scale": 0.9,
+      "rotation": 21.591,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-0-flower-0",
+      "asset": "Flower_1_Clump",
+      "position": [
+        -57.0,
+        1.1388,
+        17.4
+      ],
+      "scale": 0.8,
+      "rotation": 0,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-0-flower-1",
+      "asset": "Flower_2_Clump",
+      "position": [
+        -56.3,
+        1.022,
+        17.4
+      ],
+      "scale": 0.8,
+      "rotation": 1,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-0-flower-2",
+      "asset": "Flower_1_Clump",
+      "position": [
+        -55.6,
+        0.8759,
+        17.4
+      ],
+      "scale": 0.8,
+      "rotation": 2,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-1-tree-0",
+      "asset": "BirchTree_4",
+      "position": [
+        53.3,
+        0.5553,
+        15.0
+      ],
+      "scale": 0.85,
+      "rotation": 0.71,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-1-tree-1",
+      "asset": "MapleTree_3",
+      "position": [
+        57.4,
+        2.0226,
+        18.7
+      ],
+      "scale": 0.94,
+      "rotation": 1.6099999999999999,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-1-tree-2",
+      "asset": "BirchTree_2",
+      "position": [
+        55.8,
+        1.3337,
+        11.6
+      ],
+      "scale": 0.76,
+      "rotation": 2.51,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-1-bush-0",
+      "asset": "Bush_Small",
+      "position": [
+        51.5,
+        0.4247,
+        18.5
+      ],
+      "scale": 0.65,
+      "rotation": 0.5,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-1-rock-0",
+      "asset": "Rock_3",
+      "position": [
+        52.7,
+        0.629,
+        19.0
+      ],
+      "scale": 1.1,
+      "rotation": 0.7,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-1-bush-1",
+      "asset": "Bush_Small_Flowers",
+      "position": [
+        58.0,
+        1.6079,
+        14.2
+      ],
+      "scale": 0.77,
+      "rotation": 1.5,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-1-rock-1",
+      "asset": "Rock_5",
+      "position": [
+        59.2,
+        2.0571,
+        14.7
+      ],
+      "scale": 1.7000000000000002,
+      "rotation": 1.7,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-1-grass-0",
+      "asset": "Grass_Small",
+      "position": [
+        56.076,
+        1.303,
+        17.0451
+      ],
+      "scale": 0.9,
+      "rotation": 0.8,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-1-grass-1",
+      "asset": "Grass_Small",
+      "position": [
+        54.8824,
+        0.9127,
+        13.9534
+      ],
+      "scale": 1.05,
+      "rotation": 3.199,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-1-grass-2",
+      "asset": "Grass_Small",
+      "position": [
+        53.3547,
+        0.7139,
+        18.0132
+      ],
+      "scale": 1.2,
+      "rotation": 5.598,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-1-grass-3",
+      "asset": "Grass_Small",
+      "position": [
+        58.1178,
+        1.7622,
+        15.551
+      ],
+      "scale": 0.9,
+      "rotation": 7.997,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-1-grass-4",
+      "asset": "Grass_Small",
+      "position": [
+        53.7616,
+        0.6501,
+        15.1536
+      ],
+      "scale": 1.05,
+      "rotation": 10.396,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-1-grass-5",
+      "asset": "Grass_Small",
+      "position": [
+        55.4646,
+        1.242,
+        17.9967
+      ],
+      "scale": 1.2,
+      "rotation": 12.795000000000002,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-1-grass-6",
+      "asset": "Grass_Small",
+      "position": [
+        56.2782,
+        1.219,
+        13.7359
+      ],
+      "scale": 0.9,
+      "rotation": 15.194,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-1-grass-7",
+      "asset": "Grass_Small",
+      "position": [
+        52.0043,
+        0.4592,
+        16.9736
+      ],
+      "scale": 1.05,
+      "rotation": 17.593,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-1-grass-8",
+      "asset": "Grass_Small",
+      "position": [
+        56.3645,
+        1.3153,
+        16.6231
+      ],
+      "scale": 1.2,
+      "rotation": 19.992,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-1-grass-9",
+      "asset": "Grass_Small",
+      "position": [
+        54.202,
+        0.7579,
+        14.1117
+      ],
+      "scale": 0.9,
+      "rotation": 22.391000000000002,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-1-flower-0",
+      "asset": "Flower_1_Clump",
+      "position": [
+        53.0,
+        0.6466,
+        17.4
+      ],
+      "scale": 0.8,
+      "rotation": 1,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-1-flower-1",
+      "asset": "Flower_2_Clump",
+      "position": [
+        53.7,
+        0.7549,
+        17.4
+      ],
+      "scale": 0.8,
+      "rotation": 2,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-1-flower-2",
+      "asset": "Flower_1_Clump",
+      "position": [
+        54.4,
+        0.8532,
+        17.4
+      ],
+      "scale": 0.8,
+      "rotation": 3,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-2-tree-0",
+      "asset": "MapleTree_3",
+      "position": [
+        -10.7,
+        1.1585,
+        -57.0
+      ],
+      "scale": 0.85,
+      "rotation": 1.42,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-2-tree-1",
+      "asset": "BirchTree_2",
+      "position": [
+        -6.6,
+        0.2798,
+        -53.3
+      ],
+      "scale": 0.94,
+      "rotation": 2.32,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-2-tree-2",
+      "asset": "BirchTree_4",
+      "position": [
+        -8.2,
+        2.4167,
+        -60.4
+      ],
+      "scale": 0.76,
+      "rotation": 3.2199999999999998,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-2-bush-0",
+      "asset": "Bush_Small",
+      "position": [
+        -12.5,
+        0.4686,
+        -53.5
+      ],
+      "scale": 0.65,
+      "rotation": 1.0,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-2-rock-0",
+      "asset": "Rock_5",
+      "position": [
+        -11.3,
+        0.3452,
+        -53.0
+      ],
+      "scale": 1.1,
+      "rotation": 1.4,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-2-bush-1",
+      "asset": "Bush_Small_Flowers",
+      "position": [
+        -6.0,
+        1.8461,
+        -57.8
+      ],
+      "scale": 0.77,
+      "rotation": 2.0,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-2-rock-1",
+      "asset": "Rock_1",
+      "position": [
+        -4.8,
+        1.7472,
+        -57.3
+      ],
+      "scale": 1.7000000000000002,
+      "rotation": 2.4,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-2-grass-0",
+      "asset": "Grass_Small",
+      "position": [
+        -7.5006,
+        1.0174,
+        -56.0438
+      ],
+      "scale": 0.9,
+      "rotation": 1.6,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-2-grass-1",
+      "asset": "Grass_Small",
+      "position": [
+        -10.5501,
+        1.2636,
+        -57.3415
+      ],
+      "scale": 1.05,
+      "rotation": 3.999,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-2-grass-2",
+      "asset": "Grass_Small",
+      "position": [
+        -8.7021,
+        0.3458,
+        -53.4171
+      ],
+      "scale": 1.2,
+      "rotation": 6.398,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-2-grass-3",
+      "asset": "Grass_Small",
+      "position": [
+        -7.1499,
+        2.0433,
+        -58.5494
+      ],
+      "scale": 0.9,
+      "rotation": 8.797,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-2-grass-4",
+      "asset": "Grass_Small",
+      "position": [
+        -10.47,
+        0.8107,
+        -55.7014
+      ],
+      "scale": 1.05,
+      "rotation": 11.196,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-2-grass-5",
+      "asset": "Grass_Small",
+      "position": [
+        -7.244,
+        0.6551,
+        -54.9422
+      ],
+      "scale": 1.2,
+      "rotation": 13.595,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-2-grass-6",
+      "asset": "Grass_Small",
+      "position": [
+        -9.7336,
+        1.6802,
+        -58.4944
+      ],
+      "scale": 0.9,
+      "rotation": 15.994,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-2-grass-7",
+      "asset": "Grass_Small",
+      "position": [
+        -10.3887,
+        0.3603,
+        -53.1726
+      ],
+      "scale": 1.05,
+      "rotation": 18.393,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-2-grass-8",
+      "asset": "Grass_Small",
+      "position": [
+        -7.6024,
+        1.1981,
+        -56.5447
+      ],
+      "scale": 1.2,
+      "rotation": 20.792,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-2-grass-9",
+      "asset": "Grass_Small",
+      "position": [
+        -10.9106,
+        1.0795,
+        -56.7431
+      ],
+      "scale": 0.9,
+      "rotation": 23.191000000000003,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-2-flower-0",
+      "asset": "Flower_1_Clump",
+      "position": [
+        -11.0,
+        0.5921,
+        -54.6
+      ],
+      "scale": 0.8,
+      "rotation": 2,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-2-flower-1",
+      "asset": "Flower_2_Clump",
+      "position": [
+        -10.3,
+        0.5789,
+        -54.6
+      ],
+      "scale": 0.8,
+      "rotation": 3,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-2-flower-2",
+      "asset": "Flower_1_Clump",
+      "position": [
+        -9.6,
+        0.5665,
+        -54.6
+      ],
+      "scale": 0.8,
+      "rotation": 4,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-3-tree-0",
+      "asset": "BirchTree_2",
+      "position": [
+        8.3,
+        2.5902,
+        -58.0
+      ],
+      "scale": 0.85,
+      "rotation": 2.13,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-3-tree-1",
+      "asset": "BirchTree_4",
+      "position": [
+        12.4,
+        1.4576,
+        -54.3
+      ],
+      "scale": 0.94,
+      "rotation": 3.03,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-3-tree-2",
+      "asset": "MapleTree_3",
+      "position": [
+        10.8,
+        3.9072,
+        -61.4
+      ],
+      "scale": 0.76,
+      "rotation": 3.9299999999999997,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-3-bush-0",
+      "asset": "Bush_Small",
+      "position": [
+        6.5,
+        0.9514,
+        -54.5
+      ],
+      "scale": 0.65,
+      "rotation": 1.5,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-3-rock-0",
+      "asset": "Rock_1",
+      "position": [
+        7.7,
+        0.8083,
+        -54.0
+      ],
+      "scale": 1.1,
+      "rotation": 2.0999999999999996,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-3-bush-1",
+      "asset": "Bush_Small_Flowers",
+      "position": [
+        13.0,
+        3.4228,
+        -58.8
+      ],
+      "scale": 0.77,
+      "rotation": 2.5,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-3-rock-1",
+      "asset": "Rock_3",
+      "position": [
+        14.2,
+        3.2214,
+        -58.3
+      ],
+      "scale": 1.7000000000000002,
+      "rotation": 3.0999999999999996,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-3-grass-0",
+      "asset": "Grass_Small",
+      "position": [
+        11.0132,
+        3.0015,
+        -58.1061
+      ],
+      "scale": 0.9,
+      "rotation": 2.4000000000000004,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-3-grass-1",
+      "asset": "Grass_Small",
+      "position": [
+        7.9577,
+        2.2626,
+        -56.8227
+      ],
+      "scale": 1.05,
+      "rotation": 4.799,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-3-grass-2",
+      "asset": "Grass_Small",
+      "position": [
+        12.0604,
+        1.9936,
+        -55.4142
+      ],
+      "scale": 1.2,
+      "rotation": 7.198,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-3-grass-3",
+      "asset": "Grass_Small",
+      "position": [
+        9.4602,
+        3.3472,
+        -60.1034
+      ],
+      "scale": 0.9,
+      "rotation": 9.597000000000001,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-3-grass-4",
+      "asset": "Grass_Small",
+      "position": [
+        9.1901,
+        1.8062,
+        -55.7374
+      ],
+      "scale": 1.05,
+      "rotation": 11.996,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-3-grass-5",
+      "asset": "Grass_Small",
+      "position": [
+        11.9822,
+        2.9017,
+        -57.5227
+      ],
+      "scale": 1.2,
+      "rotation": 14.395000000000001,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-3-grass-6",
+      "asset": "Grass_Small",
+      "position": [
+        7.6996,
+        2.5913,
+        -58.2116
+      ],
+      "scale": 0.9,
+      "rotation": 16.794,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-3-grass-7",
+      "asset": "Grass_Small",
+      "position": [
+        11.0607,
+        1.1812,
+        -54.034
+      ],
+      "scale": 1.05,
+      "rotation": 19.192999999999998,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-3-grass-8",
+      "asset": "Grass_Small",
+      "position": [
+        10.583,
+        3.0462,
+        -58.3821
+      ],
+      "scale": 1.2,
+      "rotation": 21.592,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-3-grass-9",
+      "asset": "Grass_Small",
+      "position": [
+        8.1358,
+        1.9372,
+        -56.1472
+      ],
+      "scale": 0.9,
+      "rotation": 23.991,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-3-flower-0",
+      "asset": "Flower_1_Clump",
+      "position": [
+        8.0,
+        1.6499,
+        -55.6
+      ],
+      "scale": 0.8,
+      "rotation": 3,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-3-flower-1",
+      "asset": "Flower_2_Clump",
+      "position": [
+        8.7,
+        1.7018,
+        -55.6
+      ],
+      "scale": 0.8,
+      "rotation": 4,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-3-flower-2",
+      "asset": "Flower_1_Clump",
+      "position": [
+        9.4,
+        1.7562,
+        -55.6
+      ],
+      "scale": 0.8,
+      "rotation": 5,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-4-tree-0",
+      "asset": "BirchTree_4",
+      "position": [
+        -57.7,
+        3.6301,
+        -33.0
+      ],
+      "scale": 0.85,
+      "rotation": 2.84,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-4-tree-1",
+      "asset": "MapleTree_3",
+      "position": [
+        -53.6,
+        2.8359,
+        -29.3
+      ],
+      "scale": 0.94,
+      "rotation": 3.7399999999999998,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-4-tree-2",
+      "asset": "BirchTree_2",
+      "position": [
+        -55.2,
+        4.0681,
+        -36.4
+      ],
+      "scale": 0.76,
+      "rotation": 4.64,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-4-bush-0",
+      "asset": "Bush_Small",
+      "position": [
+        -59.5,
+        3.2789,
+        -29.5
+      ],
+      "scale": 0.65,
+      "rotation": 2.0,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-4-rock-0",
+      "asset": "Rock_3",
+      "position": [
+        -58.3,
+        3.0237,
+        -29.0
+      ],
+      "scale": 1.1,
+      "rotation": 2.8,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-4-bush-1",
+      "asset": "Bush_Small_Flowers",
+      "position": [
+        -53.0,
+        3.3615,
+        -33.8
+      ],
+      "scale": 0.77,
+      "rotation": 3.0,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-4-rock-1",
+      "asset": "Rock_5",
+      "position": [
+        -51.8,
+        3.2671,
+        -33.3
+      ],
+      "scale": 1.7000000000000002,
+      "rotation": 3.8,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-4-grass-0",
+      "asset": "Grass_Small",
+      "position": [
+        -56.0876,
+        3.6692,
+        -33.4974
+      ],
+      "scale": 0.9,
+      "rotation": 3.2,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-4-grass-1",
+      "asset": "Grass_Small",
+      "position": [
+        -57.2957,
+        3.0907,
+        -30.4114
+      ],
+      "scale": 1.05,
+      "rotation": 5.599,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-4-grass-2",
+      "asset": "Grass_Small",
+      "position": [
+        -53.4269,
+        3.1333,
+        -32.3732
+      ],
+      "scale": 1.2,
+      "rotation": 7.998,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-4-grass-3",
+      "asset": "Grass_Small",
+      "position": [
+        -58.6023,
+        4.1375,
+        -33.7749
+      ],
+      "scale": 0.9,
+      "rotation": 10.397,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-4-grass-4",
+      "asset": "Grass_Small",
+      "position": [
+        -55.6586,
+        3.0807,
+        -30.5394
+      ],
+      "scale": 1.05,
+      "rotation": 12.796,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-4-grass-5",
+      "asset": "Grass_Small",
+      "position": [
+        -54.9939,
+        3.6063,
+        -33.7862
+      ],
+      "scale": 1.2,
+      "rotation": 15.195,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-4-grass-6",
+      "asset": "Grass_Small",
+      "position": [
+        -58.4719,
+        3.223,
+        -31.1939
+      ],
+      "scale": 0.9,
+      "rotation": 17.594,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-4-grass-7",
+      "asset": "Grass_Small",
+      "position": [
+        -53.1333,
+        2.9592,
+        -30.6944
+      ],
+      "scale": 1.05,
+      "rotation": 19.993,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-4-grass-8",
+      "asset": "Grass_Small",
+      "position": [
+        -56.5853,
+        3.6997,
+        -33.3811
+      ],
+      "scale": 1.2,
+      "rotation": 22.392,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-4-grass-9",
+      "asset": "Grass_Small",
+      "position": [
+        -56.687,
+        3.023,
+        -30.0685
+      ],
+      "scale": 0.9,
+      "rotation": 24.791,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-4-flower-0",
+      "asset": "Flower_1_Clump",
+      "position": [
+        -58.0,
+        3.1482,
+        -30.6
+      ],
+      "scale": 0.8,
+      "rotation": 4,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-4-flower-1",
+      "asset": "Flower_2_Clump",
+      "position": [
+        -57.3,
+        3.1127,
+        -30.6
+      ],
+      "scale": 0.8,
+      "rotation": 5,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-4-flower-2",
+      "asset": "Flower_1_Clump",
+      "position": [
+        -56.6,
+        3.1074,
+        -30.6
+      ],
+      "scale": 0.8,
+      "rotation": 6,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-5-tree-0",
+      "asset": "MapleTree_3",
+      "position": [
+        54.3,
+        3.7647,
+        -35.0
+      ],
+      "scale": 0.85,
+      "rotation": 3.55,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-5-tree-1",
+      "asset": "BirchTree_2",
+      "position": [
+        58.4,
+        3.3553,
+        -31.3
+      ],
+      "scale": 0.94,
+      "rotation": 4.45,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-5-tree-2",
+      "asset": "BirchTree_4",
+      "position": [
+        56.8,
+        4.4529,
+        -38.4
+      ],
+      "scale": 0.76,
+      "rotation": 5.35,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-5-bush-0",
+      "asset": "Bush_Small",
+      "position": [
+        52.5,
+        3.3858,
+        -31.5
+      ],
+      "scale": 0.65,
+      "rotation": 2.5,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-5-rock-0",
+      "asset": "Rock_5",
+      "position": [
+        53.7,
+        3.4897,
+        -31.0
+      ],
+      "scale": 1.1,
+      "rotation": 3.5,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-5-bush-1",
+      "asset": "Bush_Small_Flowers",
+      "position": [
+        59.0,
+        4.5714,
+        -35.8
+      ],
+      "scale": 0.77,
+      "rotation": 3.5,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-5-rock-1",
+      "asset": "Rock_1",
+      "position": [
+        60.2,
+        4.5145,
+        -35.3
+      ],
+      "scale": 1.7000000000000002,
+      "rotation": 4.5,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-5-grass-0",
+      "asset": "Grass_Small",
+      "position": [
+        54.8648,
+        3.8296,
+        -34.9805
+      ],
+      "scale": 0.9,
+      "rotation": 4.0,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-5-grass-1",
+      "asset": "Grass_Small",
+      "position": [
+        56.2369,
+        3.4093,
+        -31.9637
+      ],
+      "scale": 1.05,
+      "rotation": 6.399,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-5-grass-2",
+      "asset": "Grass_Small",
+      "position": [
+        57.525,
+        4.3873,
+        -36.1058
+      ],
+      "scale": 1.2,
+      "rotation": 8.798,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-5-grass-3",
+      "asset": "Grass_Small",
+      "position": [
+        52.9137,
+        3.6407,
+        -33.3698
+      ],
+      "scale": 0.9,
+      "rotation": 11.197,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-5-grass-4",
+      "asset": "Grass_Small",
+      "position": [
+        57.2857,
+        3.5403,
+        -33.2273
+      ],
+      "scale": 1.05,
+      "rotation": 13.596,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-5-grass-5",
+      "asset": "Grass_Small",
+      "position": [
+        55.4196,
+        3.9931,
+        -35.9661
+      ],
+      "scale": 1.2,
+      "rotation": 15.995000000000001,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-5-grass-6",
+      "asset": "Grass_Small",
+      "position": [
+        54.8561,
+        3.5499,
+        -31.6652
+      ],
+      "scale": 0.9,
+      "rotation": 18.394,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-5-grass-7",
+      "asset": "Grass_Small",
+      "position": [
+        58.9338,
+        4.2803,
+        -35.1469
+      ],
+      "scale": 1.05,
+      "rotation": 20.793,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-5-grass-8",
+      "asset": "Grass_Small",
+      "position": [
+        54.6015,
+        3.7281,
+        -34.5423
+      ],
+      "scale": 1.2,
+      "rotation": 23.192,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-5-grass-9",
+      "asset": "Grass_Small",
+      "position": [
+        56.9069,
+        3.4252,
+        -32.1615
+      ],
+      "scale": 0.9,
+      "rotation": 25.591,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-5-flower-0",
+      "asset": "Flower_1_Clump",
+      "position": [
+        54.0,
+        3.6109,
+        -32.6
+      ],
+      "scale": 0.8,
+      "rotation": 5,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-5-flower-1",
+      "asset": "Flower_2_Clump",
+      "position": [
+        54.7,
+        3.5763,
+        -32.6
+      ],
+      "scale": 0.8,
+      "rotation": 6,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-5-flower-2",
+      "asset": "Flower_1_Clump",
+      "position": [
+        55.4,
+        3.487,
+        -32.6
+      ],
+      "scale": 0.8,
+      "rotation": 7,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-6-tree-0",
+      "asset": "BirchTree_2",
+      "position": [
+        -32.7,
+        2.5048,
+        55.0
+      ],
+      "scale": 0.85,
+      "rotation": 4.26,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-6-tree-1",
+      "asset": "BirchTree_4",
+      "position": [
+        -28.6,
+        2.9002,
+        58.7
+      ],
+      "scale": 0.94,
+      "rotation": 5.16,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-6-tree-2",
+      "asset": "MapleTree_3",
+      "position": [
+        -30.2,
+        1.8771,
+        51.6
+      ],
+      "scale": 0.76,
+      "rotation": 6.06,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-6-bush-0",
+      "asset": "Bush_Small",
+      "position": [
+        -34.5,
+        3.3914,
+        58.5
+      ],
+      "scale": 0.65,
+      "rotation": 3.0,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-6-rock-0",
+      "asset": "Rock_1",
+      "position": [
+        -33.3,
+        3.7174,
+        59.0
+      ],
+      "scale": 1.1,
+      "rotation": 4.199999999999999,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-6-bush-1",
+      "asset": "Bush_Small_Flowers",
+      "position": [
+        -28.0,
+        1.8668,
+        54.2
+      ],
+      "scale": 0.77,
+      "rotation": 4.0,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-6-rock-1",
+      "asset": "Rock_3",
+      "position": [
+        -26.8,
+        2.107,
+        54.7
+      ],
+      "scale": 1.7000000000000002,
+      "rotation": 5.199999999999999,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-6-grass-0",
+      "asset": "Grass_Small",
+      "position": [
+        -32.4942,
+        2.754,
+        56.1312
+      ],
+      "scale": 0.9,
+      "rotation": 4.800000000000001,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-6-grass-1",
+      "asset": "Grass_Small",
+      "position": [
+        -29.3742,
+        2.6444,
+        57.2487
+      ],
+      "scale": 1.05,
+      "rotation": 7.199000000000001,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-6-grass-2",
+      "asset": "Grass_Small",
+      "position": [
+        -31.4481,
+        1.9085,
+        53.4389
+      ],
+      "scale": 1.2,
+      "rotation": 9.598,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-6-grass-3",
+      "asset": "Grass_Small",
+      "position": [
+        -32.6982,
+        3.5977,
+        58.6531
+      ],
+      "scale": 0.9,
+      "rotation": 11.997,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-6-grass-4",
+      "asset": "Grass_Small",
+      "position": [
+        -29.55,
+        2.0428,
+        55.6161
+      ],
+      "scale": 1.05,
+      "rotation": 14.396,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-6-grass-5",
+      "asset": "Grass_Small",
+      "position": [
+        -32.8148,
+        2.5436,
+        55.0465
+      ],
+      "scale": 1.2,
+      "rotation": 16.795,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-6-grass-6",
+      "asset": "Grass_Small",
+      "position": [
+        -30.122,
+        3.161,
+        58.4473
+      ],
+      "scale": 0.9,
+      "rotation": 19.194000000000003,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-6-grass-7",
+      "asset": "Grass_Small",
+      "position": [
+        -29.7787,
+        1.633,
+        53.0964
+      ],
+      "scale": 1.05,
+      "rotation": 21.593,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-6-grass-8",
+      "asset": "Grass_Small",
+      "position": [
+        -32.3634,
+        2.888,
+        56.6254
+      ],
+      "scale": 1.2,
+      "rotation": 23.992,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-6-grass-9",
+      "asset": "Grass_Small",
+      "position": [
+        -29.0493,
+        2.4144,
+        56.6303
+      ],
+      "scale": 0.9,
+      "rotation": 26.391000000000002,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-6-flower-0",
+      "asset": "Flower_1_Clump",
+      "position": [
+        -33.0,
+        3.1163,
+        57.4
+      ],
+      "scale": 0.8,
+      "rotation": 6,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-6-flower-1",
+      "asset": "Flower_2_Clump",
+      "position": [
+        -32.3,
+        3.1222,
+        57.4
+      ],
+      "scale": 0.8,
+      "rotation": 7,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-6-flower-2",
+      "asset": "Flower_1_Clump",
+      "position": [
+        -31.6,
+        3.0616,
+        57.4
+      ],
+      "scale": 0.8,
+      "rotation": 8,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-7-tree-0",
+      "asset": "BirchTree_4",
+      "position": [
+        30.3,
+        3.899,
+        55.0
+      ],
+      "scale": 0.85,
+      "rotation": 4.97,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-7-tree-1",
+      "asset": "MapleTree_3",
+      "position": [
+        34.4,
+        5.3934,
+        58.7
+      ],
+      "scale": 0.94,
+      "rotation": 5.87,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-7-tree-2",
+      "asset": "BirchTree_2",
+      "position": [
+        32.8,
+        2.9866,
+        51.6
+      ],
+      "scale": 0.76,
+      "rotation": 6.77,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-7-bush-0",
+      "asset": "Bush_Small",
+      "position": [
+        28.5,
+        4.1287,
+        58.5
+      ],
+      "scale": 0.65,
+      "rotation": 3.5,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-7-rock-0",
+      "asset": "Rock_3",
+      "position": [
+        29.7,
+        4.4265,
+        59.0
+      ],
+      "scale": 1.1,
+      "rotation": 4.8999999999999995,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-7-bush-1",
+      "asset": "Bush_Small_Flowers",
+      "position": [
+        35.0,
+        4.6241,
+        54.2
+      ],
+      "scale": 0.77,
+      "rotation": 4.5,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-7-rock-1",
+      "asset": "Rock_5",
+      "position": [
+        36.2,
+        4.9563,
+        54.7
+      ],
+      "scale": 1.7000000000000002,
+      "rotation": 5.8999999999999995,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-7-grass-0",
+      "asset": "Grass_Small",
+      "position": [
+        31.0531,
+        4.4149,
+        57.1633
+      ],
+      "scale": 0.9,
+      "rotation": 5.6000000000000005,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-7-grass-1",
+      "asset": "Grass_Small",
+      "position": [
+        34.0285,
+        5.1136,
+        55.7038
+      ],
+      "scale": 1.05,
+      "rotation": 7.9990000000000006,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-7-grass-2",
+      "asset": "Grass_Small",
+      "position": [
+        29.8506,
+        3.6882,
+        54.5371
+      ],
+      "scale": 1.2,
+      "rotation": 10.398,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-7-grass-3",
+      "asset": "Grass_Small",
+      "position": [
+        32.7201,
+        5.019,
+        59.0666
+      ],
+      "scale": 0.9,
+      "rotation": 12.797,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-7-grass-4",
+      "asset": "Grass_Small",
+      "position": [
+        32.7348,
+        4.4013,
+        54.6923
+      ],
+      "scale": 1.05,
+      "rotation": 15.196000000000002,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-7-grass-5",
+      "asset": "Grass_Small",
+      "position": [
+        30.0517,
+        4.1019,
+        56.6375
+      ],
+      "scale": 1.2,
+      "rotation": 17.595000000000002,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-7-grass-6",
+      "asset": "Grass_Small",
+      "position": [
+        34.3672,
+        5.4373,
+        57.0752
+      ],
+      "scale": 0.9,
+      "rotation": 19.994,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-7-grass-7",
+      "asset": "Grass_Small",
+      "position": [
+        30.768,
+        3.3994,
+        53.1009
+      ],
+      "scale": 1.05,
+      "rotation": 22.393,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-7-grass-8",
+      "asset": "Grass_Small",
+      "position": [
+        31.4987,
+        4.5569,
+        57.4138
+      ],
+      "scale": 1.2,
+      "rotation": 24.792,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "grove-7-grass-9",
+      "asset": "Grass_Small",
+      "position": [
+        33.8112,
+        4.8648,
+        55.0398
+      ],
+      "scale": 0.9,
+      "rotation": 27.191000000000003,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-7-flower-0",
+      "asset": "Flower_1_Clump",
+      "position": [
+        30.0,
+        4.2175,
+        57.4
+      ],
+      "scale": 0.8,
+      "rotation": 7,
+      "role": "forest",
+      "tier": 0
+    },
+    {
+      "id": "grove-7-flower-1",
+      "asset": "Flower_2_Clump",
+      "position": [
+        30.7,
+        4.3475,
+        57.4
+      ],
+      "scale": 0.8,
+      "rotation": 8,
+      "role": "forest",
+      "tier": 1
+    },
+    {
+      "id": "grove-7-flower-2",
+      "asset": "Flower_1_Clump",
+      "position": [
+        31.4,
+        4.5285,
+        57.4
+      ],
+      "scale": 0.8,
+      "rotation": 9,
+      "role": "forest",
+      "tier": 2
+    },
+    {
+      "id": "meadow-0-grass-0",
+      "asset": "Grass_Small",
+      "position": [
+        -8.5,
+        0.015,
+        16.05
+      ],
+      "scale": 0.65,
+      "rotation": 0.0,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-0-grass-1",
+      "asset": "Grass_Small",
+      "position": [
+        -8.2025,
+        0.015,
+        15.4758
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 2.399,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-0-grass-2",
+      "asset": "Grass_Small",
+      "position": [
+        -9.1277,
+        0.015,
+        15.8539
+      ],
+      "scale": 0.65,
+      "rotation": 4.798,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-0-grass-3",
+      "asset": "Grass_Small",
+      "position": [
+        -8.302,
+        0.015,
+        15.9527
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 7.197,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-0-grass-4",
+      "asset": "Grass_Small",
+      "position": [
+        -8.575,
+        0.015,
+        15.3664
+      ],
+      "scale": 0.65,
+      "rotation": 9.596,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-0-grass-5",
+      "asset": "Grass_Small",
+      "position": [
+        -8.8407,
+        0.015,
+        16.3299
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 11.995000000000001,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-0-grass-6",
+      "asset": "Grass_Small",
+      "position": [
+        -8.2582,
+        0.015,
+        15.7365
+      ],
+      "scale": 0.65,
+      "rotation": 14.394,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-0-flower-0",
+      "asset": "Flower_2_Clump",
+      "position": [
+        -8.75,
+        0.015,
+        15.8
+      ],
+      "scale": 0.6,
+      "rotation": 0,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-0-flower-1",
+      "asset": "Flower_1_Clump",
+      "position": [
+        -8.5,
+        0.015,
+        15.9
+      ],
+      "scale": 0.6,
+      "rotation": 1,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-0-flower-2",
+      "asset": "Flower_2_Clump",
+      "position": [
+        -8.25,
+        0.015,
+        15.8
+      ],
+      "scale": 0.6,
+      "rotation": 2,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-1-grass-0",
+      "asset": "Grass_Small",
+      "position": [
+        8.5,
+        0.015,
+        16.05
+      ],
+      "scale": 0.65,
+      "rotation": 0.0,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-1-grass-1",
+      "asset": "Grass_Small",
+      "position": [
+        8.7975,
+        0.015,
+        15.4758
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 2.399,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-1-grass-2",
+      "asset": "Grass_Small",
+      "position": [
+        7.8723,
+        0.015,
+        15.8539
+      ],
+      "scale": 0.65,
+      "rotation": 4.798,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-1-grass-3",
+      "asset": "Grass_Small",
+      "position": [
+        8.698,
+        0.015,
+        15.9527
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 7.197,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-1-grass-4",
+      "asset": "Grass_Small",
+      "position": [
+        8.425,
+        0.015,
+        15.3664
+      ],
+      "scale": 0.65,
+      "rotation": 9.596,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-1-grass-5",
+      "asset": "Grass_Small",
+      "position": [
+        8.1593,
+        0.015,
+        16.3299
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 11.995000000000001,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-1-grass-6",
+      "asset": "Grass_Small",
+      "position": [
+        8.7418,
+        0.015,
+        15.7365
+      ],
+      "scale": 0.65,
+      "rotation": 14.394,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-1-flower-0",
+      "asset": "Flower_1_Clump",
+      "position": [
+        8.25,
+        0.015,
+        15.8
+      ],
+      "scale": 0.6,
+      "rotation": 1,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-1-flower-1",
+      "asset": "Flower_2_Clump",
+      "position": [
+        8.5,
+        0.015,
+        15.9
+      ],
+      "scale": 0.6,
+      "rotation": 2,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-1-flower-2",
+      "asset": "Flower_1_Clump",
+      "position": [
+        8.75,
+        0.015,
+        15.8
+      ],
+      "scale": 0.6,
+      "rotation": 3,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-2-grass-0",
+      "asset": "Grass_Small",
+      "position": [
+        -11.2,
+        0.015,
+        18.65
+      ],
+      "scale": 0.65,
+      "rotation": 0.0,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-2-grass-1",
+      "asset": "Grass_Small",
+      "position": [
+        -10.9025,
+        0.015,
+        18.0758
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 2.399,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-2-grass-2",
+      "asset": "Grass_Small",
+      "position": [
+        -11.8277,
+        0.015,
+        18.4539
+      ],
+      "scale": 0.65,
+      "rotation": 4.798,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-2-grass-3",
+      "asset": "Grass_Small",
+      "position": [
+        -11.002,
+        0.015,
+        18.5527
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 7.197,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-2-grass-4",
+      "asset": "Grass_Small",
+      "position": [
+        -11.275,
+        0.015,
+        17.9664
+      ],
+      "scale": 0.65,
+      "rotation": 9.596,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-2-grass-5",
+      "asset": "Grass_Small",
+      "position": [
+        -11.5407,
+        0.015,
+        18.9299
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 11.995000000000001,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-2-grass-6",
+      "asset": "Grass_Small",
+      "position": [
+        -10.9582,
+        0.015,
+        18.3365
+      ],
+      "scale": 0.65,
+      "rotation": 14.394,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-2-flower-0",
+      "asset": "Flower_2_Clump",
+      "position": [
+        -11.45,
+        0.015,
+        18.4
+      ],
+      "scale": 0.6,
+      "rotation": 2,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-2-flower-1",
+      "asset": "Flower_1_Clump",
+      "position": [
+        -11.2,
+        0.015,
+        18.5
+      ],
+      "scale": 0.6,
+      "rotation": 3,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-2-flower-2",
+      "asset": "Flower_2_Clump",
+      "position": [
+        -10.95,
+        0.015,
+        18.4
+      ],
+      "scale": 0.6,
+      "rotation": 4,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-3-grass-0",
+      "asset": "Grass_Small",
+      "position": [
+        11.2,
+        0.015,
+        18.65
+      ],
+      "scale": 0.65,
+      "rotation": 0.0,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-3-grass-1",
+      "asset": "Grass_Small",
+      "position": [
+        11.4975,
+        0.015,
+        18.0758
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 2.399,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-3-grass-2",
+      "asset": "Grass_Small",
+      "position": [
+        10.5723,
+        0.015,
+        18.4539
+      ],
+      "scale": 0.65,
+      "rotation": 4.798,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-3-grass-3",
+      "asset": "Grass_Small",
+      "position": [
+        11.398,
+        0.015,
+        18.5527
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 7.197,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-3-grass-4",
+      "asset": "Grass_Small",
+      "position": [
+        11.125,
+        0.015,
+        17.9664
+      ],
+      "scale": 0.65,
+      "rotation": 9.596,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-3-grass-5",
+      "asset": "Grass_Small",
+      "position": [
+        10.8593,
+        0.015,
+        18.9299
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 11.995000000000001,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-3-grass-6",
+      "asset": "Grass_Small",
+      "position": [
+        11.4418,
+        0.015,
+        18.3365
+      ],
+      "scale": 0.65,
+      "rotation": 14.394,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-3-flower-0",
+      "asset": "Flower_1_Clump",
+      "position": [
+        10.95,
+        0.015,
+        18.4
+      ],
+      "scale": 0.6,
+      "rotation": 3,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-3-flower-1",
+      "asset": "Flower_2_Clump",
+      "position": [
+        11.2,
+        0.015,
+        18.5
+      ],
+      "scale": 0.6,
+      "rotation": 4,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-3-flower-2",
+      "asset": "Flower_1_Clump",
+      "position": [
+        11.45,
+        0.015,
+        18.4
+      ],
+      "scale": 0.6,
+      "rotation": 5,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-4-grass-0",
+      "asset": "Grass_Small",
+      "position": [
+        -8.2,
+        0.015,
+        24.35
+      ],
+      "scale": 0.65,
+      "rotation": 0.0,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-4-grass-1",
+      "asset": "Grass_Small",
+      "position": [
+        -7.9025,
+        0.015,
+        23.7758
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 2.399,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-4-grass-2",
+      "asset": "Grass_Small",
+      "position": [
+        -8.8277,
+        0.015,
+        24.1539
+      ],
+      "scale": 0.65,
+      "rotation": 4.798,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-4-grass-3",
+      "asset": "Grass_Small",
+      "position": [
+        -8.002,
+        0.015,
+        24.2527
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 7.197,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-4-grass-4",
+      "asset": "Grass_Small",
+      "position": [
+        -8.275,
+        0.015,
+        23.6664
+      ],
+      "scale": 0.65,
+      "rotation": 9.596,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-4-grass-5",
+      "asset": "Grass_Small",
+      "position": [
+        -8.5407,
+        0.015,
+        24.6299
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 11.995000000000001,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-4-grass-6",
+      "asset": "Grass_Small",
+      "position": [
+        -7.9582,
+        0.015,
+        24.0365
+      ],
+      "scale": 0.65,
+      "rotation": 14.394,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-4-flower-0",
+      "asset": "Flower_2_Clump",
+      "position": [
+        -8.45,
+        0.015,
+        24.1
+      ],
+      "scale": 0.6,
+      "rotation": 4,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-4-flower-1",
+      "asset": "Flower_1_Clump",
+      "position": [
+        -8.2,
+        0.015,
+        24.2
+      ],
+      "scale": 0.6,
+      "rotation": 5,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-4-flower-2",
+      "asset": "Flower_2_Clump",
+      "position": [
+        -7.95,
+        0.015,
+        24.1
+      ],
+      "scale": 0.6,
+      "rotation": 6,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-5-grass-0",
+      "asset": "Grass_Small",
+      "position": [
+        8.2,
+        0.015,
+        24.35
+      ],
+      "scale": 0.65,
+      "rotation": 0.0,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-5-grass-1",
+      "asset": "Grass_Small",
+      "position": [
+        8.4975,
+        0.015,
+        23.7758
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 2.399,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-5-grass-2",
+      "asset": "Grass_Small",
+      "position": [
+        7.5723,
+        0.015,
+        24.1539
+      ],
+      "scale": 0.65,
+      "rotation": 4.798,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-5-grass-3",
+      "asset": "Grass_Small",
+      "position": [
+        8.398,
+        0.015,
+        24.2527
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 7.197,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-5-grass-4",
+      "asset": "Grass_Small",
+      "position": [
+        8.125,
+        0.015,
+        23.6664
+      ],
+      "scale": 0.65,
+      "rotation": 9.596,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-5-grass-5",
+      "asset": "Grass_Small",
+      "position": [
+        7.8593,
+        0.015,
+        24.6299
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 11.995000000000001,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-5-grass-6",
+      "asset": "Grass_Small",
+      "position": [
+        8.4418,
+        0.015,
+        24.0365
+      ],
+      "scale": 0.65,
+      "rotation": 14.394,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-5-flower-0",
+      "asset": "Flower_1_Clump",
+      "position": [
+        7.95,
+        0.015,
+        24.1
+      ],
+      "scale": 0.6,
+      "rotation": 5,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-5-flower-1",
+      "asset": "Flower_2_Clump",
+      "position": [
+        8.2,
+        0.015,
+        24.2
+      ],
+      "scale": 0.6,
+      "rotation": 6,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-5-flower-2",
+      "asset": "Flower_1_Clump",
+      "position": [
+        8.45,
+        0.015,
+        24.1
+      ],
+      "scale": 0.6,
+      "rotation": 7,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-6-grass-0",
+      "asset": "Grass_Small",
+      "position": [
+        -7.8,
+        0.015,
+        -9.15
+      ],
+      "scale": 0.65,
+      "rotation": 0.0,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-6-grass-1",
+      "asset": "Grass_Small",
+      "position": [
+        -7.5025,
+        0.015,
+        -9.7242
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 2.399,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-6-grass-2",
+      "asset": "Grass_Small",
+      "position": [
+        -8.4277,
+        0.015,
+        -9.3461
+      ],
+      "scale": 0.65,
+      "rotation": 4.798,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-6-grass-3",
+      "asset": "Grass_Small",
+      "position": [
+        -7.602,
+        0.015,
+        -9.2473
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 7.197,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-6-grass-4",
+      "asset": "Grass_Small",
+      "position": [
+        -7.875,
+        0.015,
+        -9.8336
+      ],
+      "scale": 0.65,
+      "rotation": 9.596,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-6-grass-5",
+      "asset": "Grass_Small",
+      "position": [
+        -8.1407,
+        0.015,
+        -8.8701
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 11.995000000000001,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-6-grass-6",
+      "asset": "Grass_Small",
+      "position": [
+        -7.5582,
+        0.015,
+        -9.4635
+      ],
+      "scale": 0.65,
+      "rotation": 14.394,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-6-flower-0",
+      "asset": "Flower_2_Clump",
+      "position": [
+        -8.05,
+        0.015,
+        -9.4
+      ],
+      "scale": 0.6,
+      "rotation": 6,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-6-flower-1",
+      "asset": "Flower_1_Clump",
+      "position": [
+        -7.8,
+        0.015,
+        -9.3
+      ],
+      "scale": 0.6,
+      "rotation": 7,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-6-flower-2",
+      "asset": "Flower_2_Clump",
+      "position": [
+        -7.55,
+        0.015,
+        -9.4
+      ],
+      "scale": 0.6,
+      "rotation": 8,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-7-grass-0",
+      "asset": "Grass_Small",
+      "position": [
+        7.8,
+        0.015,
+        -9.15
+      ],
+      "scale": 0.65,
+      "rotation": 0.0,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-7-grass-1",
+      "asset": "Grass_Small",
+      "position": [
+        8.0975,
+        0.015,
+        -9.7242
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 2.399,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-7-grass-2",
+      "asset": "Grass_Small",
+      "position": [
+        7.1723,
+        0.015,
+        -9.3461
+      ],
+      "scale": 0.65,
+      "rotation": 4.798,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-7-grass-3",
+      "asset": "Grass_Small",
+      "position": [
+        7.998,
+        0.015,
+        -9.2473
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 7.197,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-7-grass-4",
+      "asset": "Grass_Small",
+      "position": [
+        7.725,
+        0.015,
+        -9.8336
+      ],
+      "scale": 0.65,
+      "rotation": 9.596,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-7-grass-5",
+      "asset": "Grass_Small",
+      "position": [
+        7.4593,
+        0.015,
+        -8.8701
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 11.995000000000001,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-7-grass-6",
+      "asset": "Grass_Small",
+      "position": [
+        8.0418,
+        0.015,
+        -9.4635
+      ],
+      "scale": 0.65,
+      "rotation": 14.394,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-7-flower-0",
+      "asset": "Flower_1_Clump",
+      "position": [
+        7.55,
+        0.015,
+        -9.4
+      ],
+      "scale": 0.6,
+      "rotation": 7,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-7-flower-1",
+      "asset": "Flower_2_Clump",
+      "position": [
+        7.8,
+        0.015,
+        -9.3
+      ],
+      "scale": 0.6,
+      "rotation": 8,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-7-flower-2",
+      "asset": "Flower_1_Clump",
+      "position": [
+        8.05,
+        0.015,
+        -9.4
+      ],
+      "scale": 0.6,
+      "rotation": 9,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-8-grass-0",
+      "asset": "Grass_Small",
+      "position": [
+        -11.2,
+        0.015,
+        -8.75
+      ],
+      "scale": 0.65,
+      "rotation": 0.0,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-8-grass-1",
+      "asset": "Grass_Small",
+      "position": [
+        -10.9025,
+        0.015,
+        -9.3242
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 2.399,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-8-grass-2",
+      "asset": "Grass_Small",
+      "position": [
+        -11.8277,
+        0.015,
+        -8.9461
+      ],
+      "scale": 0.65,
+      "rotation": 4.798,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-8-grass-3",
+      "asset": "Grass_Small",
+      "position": [
+        -11.002,
+        0.015,
+        -8.8473
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 7.197,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-8-grass-4",
+      "asset": "Grass_Small",
+      "position": [
+        -11.275,
+        0.015,
+        -9.4336
+      ],
+      "scale": 0.65,
+      "rotation": 9.596,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-8-grass-5",
+      "asset": "Grass_Small",
+      "position": [
+        -11.5407,
+        0.015,
+        -8.4701
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 11.995000000000001,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-8-grass-6",
+      "asset": "Grass_Small",
+      "position": [
+        -10.9582,
+        0.015,
+        -9.0635
+      ],
+      "scale": 0.65,
+      "rotation": 14.394,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-8-flower-0",
+      "asset": "Flower_2_Clump",
+      "position": [
+        -11.45,
+        0.015,
+        -9.0
+      ],
+      "scale": 0.6,
+      "rotation": 8,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-8-flower-1",
+      "asset": "Flower_1_Clump",
+      "position": [
+        -11.2,
+        0.015,
+        -8.9
+      ],
+      "scale": 0.6,
+      "rotation": 9,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-8-flower-2",
+      "asset": "Flower_2_Clump",
+      "position": [
+        -10.95,
+        0.015,
+        -9.0
+      ],
+      "scale": 0.6,
+      "rotation": 10,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-9-grass-0",
+      "asset": "Grass_Small",
+      "position": [
+        11.2,
+        0.015,
+        -8.75
+      ],
+      "scale": 0.65,
+      "rotation": 0.0,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-9-grass-1",
+      "asset": "Grass_Small",
+      "position": [
+        11.4975,
+        0.015,
+        -9.3242
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 2.399,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-9-grass-2",
+      "asset": "Grass_Small",
+      "position": [
+        10.5723,
+        0.015,
+        -8.9461
+      ],
+      "scale": 0.65,
+      "rotation": 4.798,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-9-grass-3",
+      "asset": "Grass_Small",
+      "position": [
+        11.398,
+        0.015,
+        -8.8473
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 7.197,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-9-grass-4",
+      "asset": "Grass_Small",
+      "position": [
+        11.125,
+        0.015,
+        -9.4336
+      ],
+      "scale": 0.65,
+      "rotation": 9.596,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-9-grass-5",
+      "asset": "Grass_Small",
+      "position": [
+        10.8593,
+        0.015,
+        -8.4701
+      ],
+      "scale": 0.8500000000000001,
+      "rotation": 11.995000000000001,
+      "role": "meadow",
+      "tier": 2
+    },
+    {
+      "id": "meadow-9-grass-6",
+      "asset": "Grass_Small",
+      "position": [
+        11.4418,
+        0.015,
+        -9.0635
+      ],
+      "scale": 0.65,
+      "rotation": 14.394,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-9-flower-0",
+      "asset": "Flower_1_Clump",
+      "position": [
+        10.95,
+        0.015,
+        -9.0
+      ],
+      "scale": 0.6,
+      "rotation": 9,
+      "role": "meadow",
+      "tier": 0
+    },
+    {
+      "id": "meadow-9-flower-1",
+      "asset": "Flower_2_Clump",
+      "position": [
+        11.2,
+        0.015,
+        -8.9
+      ],
+      "scale": 0.6,
+      "rotation": 10,
+      "role": "meadow",
+      "tier": 1
+    },
+    {
+      "id": "meadow-9-flower-2",
+      "asset": "Flower_1_Clump",
+      "position": [
+        11.45,
+        0.015,
+        -9.0
+      ],
+      "scale": 0.6,
+      "rotation": 11,
+      "role": "meadow",
+      "tier": 2
+    }
+  ]
+}

@@ -148,3 +148,49 @@ fn a_deny_rule_and_model_arguments() {
     assert!(ModelToolCall::validate("c1", "capability_call", r#"{"capability":"world.synthetic","tool":"echo"}"#).is_err());
     assert!(matches!(w.db.with_conn(|c| CapabilityService::link(c, &w.consumer, &w.consumer, "world.synthetic")), Err(AppError::NotFound)));
 }
+#[test]
+fn revoked_link_blocks_a_preapproved_call() {
+    let w=world(None,None);approve_link(&w);
+    let (_,asked)=call(&w,"world.synthetic","echo",r#"{"text":"regression"}"#);
+    let id=asked["id"].as_str().unwrap();
+    w.db.with_conn(|c|CapabilityService::resolve_call(c,id,true)).unwrap();
+    CapabilityService::decide(&w.db,&w.consumer,&w.provider,"world.synthetic",false).unwrap().unwrap();
+    let before=starts(&w);
+    assert!(CapabilityService::run_call(&w.db,id,Arc::new(|_|{})).is_err());
+    assert_eq!(starts(&w),before,"revoked link must not start a server");
+}
+#[test]
+fn paused_provider_and_revoked_agent_rule_block_approved_calls() {
+    let w=world(None,None);approve_link(&w);
+    let (_,asked)=call(&w,"world.synthetic","echo","{}");let id=asked["id"].as_str().unwrap();
+    w.db.with_conn(|c|CapabilityService::resolve_call(c,id,true)).unwrap();
+    w.db.with_conn(|c|PermissionService::set_rule(c,Some(&w.agent),None,"capability.call","","DENY")).unwrap();
+    assert!(CapabilityService::run_call(&w.db,id,Arc::new(|_|{})).is_err());
+    w.db.with_conn(|c|PermissionService::set_rule(c,Some(&w.agent),None,"capability.call","","ASK")).unwrap();
+    let (_,asked)=call(&w,"world.synthetic","echo","{}");let id=asked["id"].as_str().unwrap();
+    w.db.with_conn(|c|CapabilityService::resolve_call(c,id,true)).unwrap();
+    w.db.with_conn(|c|arcadia_lib::services::ProjectService::set_status(c,&w.provider,"PAUSED")).unwrap();
+    assert!(CapabilityService::run_call(&w.db,id,Arc::new(|_|{})).is_err());
+}
+#[test]
+fn stopping_agent_cancels_its_approved_external_call() {
+    let w=world(None,None);approve_link(&w);
+    let (_,asked)=call(&w,"world.synthetic","echo","{}");let id=asked["id"].as_str().unwrap();
+    w.db.with_conn(|c|CapabilityService::resolve_call(c,id,true)).unwrap();
+    w.db.with_conn(|c|RuntimeService::stop(c,&w.agent)).unwrap();
+    assert_eq!(w.db.with_conn(|c|CapabilityService::call(c,id)).unwrap().status,"DENIED");
+    assert!(CapabilityService::run_call(&w.db,id,Arc::new(|_|{})).is_err());
+}
+#[test]
+fn revoking_a_running_call_interrupts_the_response_wait_and_server() {
+    use std::time::{Duration,Instant};
+    let w=world(None,None);approve_link(&w);
+    let (_,asked)=call(&w,"world.synthetic","echo",r#"{"text":"test-only","delaySeconds":3}"#);let id=asked["id"].as_str().unwrap().to_string();
+    w.db.with_conn(|c|CapabilityService::resolve_call(c,&id,true)).unwrap();
+    let (db,key)=(w.db.clone(),id.clone());let worker=std::thread::spawn(move||CapabilityService::run_call(&db,&key,Arc::new(|_|{})));
+    let mark=std::path::PathBuf::from(format!("{}.called",w.marks.display()));let deadline=Instant::now()+Duration::from_secs(5);
+    while !mark.exists()&&Instant::now()<deadline{std::thread::sleep(Duration::from_millis(20));}
+    assert!(mark.exists(),"tool must have started before revocation");let stopped=Instant::now();
+    CapabilityService::decide(&w.db,&w.consumer,&w.provider,"world.synthetic",false).unwrap().unwrap();
+    let result=worker.join().unwrap().unwrap();assert_eq!(result.status,"FAILED");assert!(stopped.elapsed()<Duration::from_secs(2));assert!(result.error.unwrap().contains("revogada"));
+}

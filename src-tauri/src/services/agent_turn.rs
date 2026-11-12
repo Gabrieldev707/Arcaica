@@ -64,7 +64,9 @@ pub async fn drive<S:RoundSource>(db:Db,identity:TurnIdentity,mut turn:ModelTurn
                     }
                     notify(TurnUpdate::Changed);
                     let mut value=json!({"status":tool.status,"items":tool.items,"provenance":"permissioned_read_tool","tool":call.key});
+                    value["truncated"]=json!(false);
                     while serde_json::to_vec(&value).map_err(|_|ModelRouterError::InvalidResponse)?.len()>super::model_turn::MAX_TOOL_BYTES {
+                        value["truncated"]=json!(true);
                         if value["items"].as_array_mut().ok_or(ModelRouterError::InvalidResponse)?.pop().is_none(){return Err(ModelRouterError::ToolLimit);}
                     }
                     turn.return_tool(&call.call_id,value)?;

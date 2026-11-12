@@ -5,6 +5,7 @@ use serde_json::{json,Value};
 use std::collections::HashSet;
 
 pub const MAX_TOOL_ROUNDS:usize=4;
+pub const MAX_ARGUMENT_BYTES:usize=65536;
 pub const MAX_TOOL_BYTES:usize=16384;
 pub const MAX_TOTAL_TOOL_BYTES:usize=65536;
 pub const MAX_TRANSCRIPT_BYTES:usize=262144;
@@ -14,7 +15,7 @@ pub const MAX_TRANSCRIPT_BYTES:usize=262144;
 pub struct ModelToolCall {pub call_id:String,pub name:String,pub key:String,#[serde(default)] pub args:super::tool_runtime::ToolArgs}
 impl ModelToolCall {
     pub fn validate(call_id:&str,name:&str,arguments:&str)->Result<Self,ModelRouterError> {
-        if call_id.is_empty()||call_id.len()>128||!call_id.bytes().all(|b|b.is_ascii_alphanumeric()||b==b'_')||arguments.len()>1024 {
+        if call_id.is_empty()||call_id.len()>128||!call_id.bytes().all(|b|b.is_ascii_alphanumeric()||b==b'_')||arguments.len()>MAX_ARGUMENT_BYTES {
             return Err(ModelRouterError::InvalidToolCall);
         }
         let tool=ToolRuntime::registry().iter().find(|tool|tool.key.replace('.','_'.to_string().as_str())==name).ok_or(ModelRouterError::UnknownTool)?;

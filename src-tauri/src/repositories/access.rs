@@ -65,6 +65,14 @@ pub fn invalidate(c: &Connection, subject: Option<&str>, now: &str) -> rusqlite:
     c.execute("UPDATE subject_approvals SET status='CANCELLED',resolved_at=?2 WHERE consumed_at IS NULL AND status IN ('PENDING','APPROVED') AND operation_id IN (SELECT id FROM subject_operations WHERE (?1 IS NULL OR subject_id=?1) AND status='CANCELLED')",params![subject,now])?;
     Ok(())
 }
+/// Removing one association must not invalidate a subject's operations in other Projects.
+pub fn detach_project_source(c:&Connection,source:&str,project:&str,now:&str)->rusqlite::Result<()>{
+ let scope=crate::domain::access::scope(source,Some(project));
+ c.execute("DELETE FROM subject_rules WHERE scope_key=?1",[scope])?;
+ c.execute("UPDATE subject_operations SET status='CANCELLED',updated_at=?3 WHERE project_id=?1 AND json_extract(target_ref,'$[0]')=?2 AND status IN ('RECEIVED','WAITING_PERMISSION','AUTHORIZED','DISPATCHING')",params![project,source,now])?;
+ c.execute("UPDATE subject_approvals SET status='CANCELLED',resolved_at=?3 WHERE consumed_at IS NULL AND status IN ('PENDING','APPROVED') AND operation_id IN (SELECT id FROM subject_operations WHERE project_id=?1 AND json_extract(target_ref,'$[0]')=?2 AND status='CANCELLED')",params![project,source,now])?;
+ Ok(())
+}
 pub fn grants(
     c: &Connection,
     subject: &str,

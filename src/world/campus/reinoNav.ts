@@ -1,3 +1,4 @@
+import {secondaryObstacles} from '../nature/natureLayout';
 import {Box3,Mesh, Vector3} from 'three';
 import {flightHeight} from './movementPolicy.mjs';
 import {findRoute,pointFree,snapPoint,validateSegments} from './navigationGrid.mjs';
@@ -90,6 +91,16 @@ export function buildReinoNav(roots: Object3D[], ground: Ground, revision = root
         sample((x, z, y) => {const h = y - ground(x, z); if (h > BODY_LO && h < BODY_HI) solid[cellOf(z) * N + cellOf(x)] = 1;});
       }
     });
+  }
+  // Instanced secondary trees are stamped from their real roots, never from the prototype mesh at (0,0).
+  for(const obstacle of secondaryObstacles()){
+    const [x,y,z]=obstacle.position,r=obstacle.radius;
+    airBoxes.push({min:obstacle.bounds.min,max:obstacle.bounds.max});
+    if(obstacle.bounds.max[1]-ground(x,z)<BODY_LO||y-ground(x,z)>BODY_HI)continue;
+    for(let j=cellOf(z-r);j<=cellOf(z+r);j++)for(let i=cellOf(x-r);i<=cellOf(x+r);i++){
+      const px=-HALF+(i+.5)*CELL,pz=-HALF+(j+.5)*CELL;
+      if(Math.hypot(px-x,pz-z)<=r+CELL*.71)solid[j*N+i]=1;
+    }
   }
   // Raw occupancy: the route core applies actor clearance once, per radius/revision.
   const blocked = solid;

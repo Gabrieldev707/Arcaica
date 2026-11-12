@@ -22,6 +22,6 @@ export interface RoomHost {
   reportError(message?: string): void;
 }
 export interface RoomContext {
-  room: Room; agentIds: string[]; missionIds: string[]; taskIds: string[]; permissionIds: string[];
+  room: Room; projectId?:string; projectIds:string[]; agentIds: string[]; missionIds: string[]; taskIds: string[]; permissionIds: string[];
   artifactIds: string[]; findingIds: string[]; blockers: string[]; runIds: string[]; goalId?: string;
 }

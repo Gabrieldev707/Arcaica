@@ -1,3 +1,6 @@
+import {batchImmutableRoomParts} from './immutableRoomBatches';
+import {freezeRoomTransforms} from './roomStaticTransforms';
+import {VesselRoomDetail} from './VesselRoomDetail';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useGLTF, useAnimations, useTexture, Environment, Lightformer } from '@react-three/drei';
@@ -57,13 +60,15 @@ export function CanonicalAgent({agent,position=[0,0,0],scale=1,groundY}:{agent:A
 
 export function CanonicalRoom({room,assetPath,children}:{room:Room;assetPath:string;children:React.ReactNode}) {
   const {scene}=useAsset(assetPath,true);
+  useMemo(()=>freezeRoomTransforms(scene),[scene]);
   useCommandArtwork(scene,room.id);useArtMaterials(scene);
   const {navigation,settings,core}=useArcadia();
+  useEffect(()=>batchImmutableRoomParts(scene),[scene,settings.graphics]);
   const occupiedAnchors=core.agents.filter(agent=>agent.roomId===room.id).map((_,i)=>commandAgentPositions[i%commandAgentPositions.length]);
   const floorMaps=useMemo(()=>{let surface:MeshStandardMaterial|undefined;scene.traverse(o=>{if(o instanceof Mesh&&(o.material as MeshStandardMaterial).name==='FloorSurface')surface=o.material as MeshStandardMaterial;});const clone=(map:Texture|null|undefined)=>{const copy=map?.clone();if(copy){copy.wrapS=copy.wrapT=RepeatWrapping;copy.repeat.set(3.14,3.14);copy.needsUpdate=true;}return copy;};return {map:clone(surface?.map),normalMap:clone(surface?.normalMap),roughnessMap:clone(surface?.roughnessMap)};},[scene]);
   useEffect(()=>()=>Object.values(floorMaps).forEach(map=>map?.dispose()),[floorMaps]);
-  const reflection=navigation.roomId===room.id&&navigation.mode!=='PANORAMA'&&settings.graphics!=='PERFORMANCE';
-  return <group position={room.position} userData={{asset:'room-command',roomId:room.id,reflectionEnabled:reflection}} onClick={e=>{e.stopPropagation();if(e.delta>2)return;if(shouldFocusRoom(navigation,room.id))actions.focusRoom(room.id);}} onPointerOver={()=>{document.body.style.cursor='pointer';}} onPointerOut={()=>{document.body.style.cursor='auto';}}><primitive object={scene} scale={assetScale.command} dispose={null}/><CommandShimmer scene={scene}/>{reflection&&<mesh rotation={[-Math.PI/2,0,0]} position={[0,.329,0]} receiveShadow><circleGeometry args={[3.14,96]}/><ManagedReflection {...floorMaps} normalScale={[.16,.16]} resolution={settings.graphics==='HIGH'?512:256} blur={[160,50]} mixBlur={.7} mixStrength={.38} mirror={.14} depthScale={.3} minDepthThreshold={.7} maxDepthThreshold={1.2} roughness={.32} metalness={.04}/></mesh>}{occupiedAnchors.map(([x,,z],i)=><mesh key={i} position={[x,.332,z]} rotation={[-Math.PI/2,0,0]} raycast={()=>{}}><planeGeometry args={[.82,.70]}/><shaderMaterial transparent depthWrite={false} vertexShader={'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}'} fragmentShader={'varying vec2 vUv; void main(){vec2 p=vUv*2.0-1.0;float a=.22*exp(-dot(p,p)*4.8)*(1.0-smoothstep(.65,1.0,length(p)));gl_FragColor=vec4(0.015,0.025,0.035,a);}'}/></mesh>)}{children}</group>;
+  const reflection=navigation.roomId===room.id&&navigation.mode!=='PANORAMA'&&settings.graphics!=='PERFORMANCE'&&settings.spatialReflections===true;
+  return <group position={room.position} userData={{asset:'room-command',roomId:room.id,reflectionEnabled:reflection}} onClick={e=>{e.stopPropagation();if(e.delta>2)return;if(shouldFocusRoom(navigation,room.id))actions.focusRoom(room.id);}} onPointerOver={()=>{document.body.style.cursor='pointer';}} onPointerOut={()=>{document.body.style.cursor='auto';}}><primitive object={scene} scale={assetScale.command} dispose={null}/><CommandShimmer scene={scene}/>{reflection&&<mesh rotation={[-Math.PI/2,0,0]} position={[0,.329,0]} receiveShadow><circleGeometry args={[3.14,96]}/><ManagedReflection {...floorMaps} normalScale={[.16,.16]} resolution={settings.graphics==='HIGH'?512:256} blur={[160,50]} mixBlur={.7} mixStrength={.38} mirror={.14} depthScale={.3} minDepthThreshold={.7} maxDepthThreshold={1.2} roughness={.32} metalness={.04}/></mesh>}{occupiedAnchors.map(([x,,z],i)=><mesh key={i} position={[x,.332,z]} rotation={[-Math.PI/2,0,0]} raycast={()=>{}}><planeGeometry args={[.82,.70]}/><shaderMaterial transparent depthWrite={false} vertexShader={'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}'} fragmentShader={'varying vec2 vUv; void main(){vec2 p=vUv*2.0-1.0;float a=.22*exp(-dot(p,p)*4.8)*(1.0-smoothstep(.65,1.0,length(p)));gl_FragColor=vec4(0.015,0.025,0.035,a);}'}/></mesh>)}<VesselRoomDetail roomId={room.id}>{children}</VesselRoomDetail></group>;
 }
 
 export function CanonicalNucleus({campus,onOpen}:{campus:boolean;onOpen:()=>void}) {

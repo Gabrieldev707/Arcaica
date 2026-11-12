@@ -230,3 +230,18 @@ fn assert_marker_absent(path: &std::path::Path, marker: &[u8]) {
         }
     }
 }
+
+#[test]
+fn disconnect_and_reconnect_invalidate_pending_oauth_results(){
+ use arcadia_lib::{repositories::connection,services::connections::GoogleConnectionAuthService as Auth};
+ let dir=tempfile::tempdir().unwrap();let mut c=db::open_connection(&dir.path().join("lease.db")).unwrap();db::migrate_to(&mut c,db::LATEST_VERSION).unwrap();
+ let store=FakeStore::default();let runtime=ConnectionRuntime::new(store.clone());
+ let id=Auth::begin(&mut c).unwrap();runtime.stage_oauth(&mut c,id,"google-calendar",b"synthetic-refresh").unwrap();
+ Auth::complete(&mut c,id,&["https://www.googleapis.com/auth/calendar.events.readonly".into()],Some("2000-01-01T00:00:00Z")).unwrap();
+ let lease=connection::get(&c,&id.to_string()).unwrap().unwrap().updated_at;
+ assert!(Auth::require_current(&c,id,&lease).is_ok());runtime.disconnect(&mut c,id).unwrap();
+ assert!(Auth::require_current(&c,id,&lease).is_err());assert!(Auth::error_if_current(&mut c,id,&lease).is_err());assert!(Auth::degraded_if_current(&mut c,id,&lease).is_err());
+ assert_eq!(connection::get(&c,&id.to_string()).unwrap().unwrap().status,"DISCONNECTED");assert!(!store.exists(&SecretRef::connection_oauth(id)).unwrap());
+ assert_eq!(Auth::begin(&mut c).unwrap(),id);assert!(Auth::require_current(&c,id,&lease).is_err());
+ assert_eq!(connection::get(&c,&id.to_string()).unwrap().unwrap().status,"CONNECTING");
+}

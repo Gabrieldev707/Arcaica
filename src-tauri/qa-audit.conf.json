@@ -1,0 +1,21 @@
+{
+  "identifier": "local.arcadia.masterloopqa",
+  "app": {
+    "security": {
+      "capabilities": [
+        {
+          "identifier": "audit-qa-window",
+          "windows": [
+            "main"
+          ],
+          "permissions": [
+            "core:default",
+            "core:window:allow-close",
+            "core:window:allow-set-size",
+            "core:window:allow-set-position"
+          ]
+        }
+      ]
+    }
+  }
+}
